@@ -70,7 +70,7 @@ button{font-family:inherit;cursor:pointer}
 .layout{display:grid;grid-template-columns:218px minmax(0,1fr) 118px;max-width:1600px;margin:26px auto 0;background:#fff;min-height:calc(100vh - 98px);border-top:2px solid #333}
 .left{border-right:2px solid #050505;position:relative;padding:14px 18px;background:white;min-height:900px}
 .our-tide{text-align:center;font-size:clamp(25px,2.8vw,42px);line-height:1.08;color:#d94f89;text-shadow:3px 3px #a92f67,5px 5px #ffe2ed;letter-spacing:-3px;margin:0 0 21px}
-.percent{height:85px;border:4px solid #050505;background:var(--lime);box-shadow:inset 0 0 0 3px white;color:white;text-shadow:3px 3px #526c10;display:grid;place-items:center;font-size:39px;letter-spacing:-3px;margin-bottom:11px}
+.percent{height:85px;border:4px solid #050505;background:var(--lime);box-shadow:inset 0 0 0 3px white;color:white;text-shadow:2px 2px #a92f67;display:grid;place-items:center;font-size:25px;letter-spacing:-1px;margin-bottom:11px}
 /* Шесть кнопок выбора настроения */
 .swatches {
     display: flex;
@@ -136,7 +136,7 @@ button{font-family:inherit;cursor:pointer}
     visibility: visible;
 }
 
-.side-text{text-align:center;font-size:13px;line-height:1.28;margin:176px -5px 200px}
+.side-text{text-align:center;font-size:10px;line-height:1.28;margin:176px -5px 200px;overflow-wrap:anywhere}
 
 .trash {
     width: 60px*2; /* Устанавливаем ширину для кнопки мусора */
@@ -4846,3 +4846,7 @@ button{font-family:inherit;cursor:pointer}
 .outride-admin-tabs{flex-wrap:wrap}
 .outride-admin-tabs button{font-size:8px}
 @media(max-width:900px){.nh-page-host{grid-column:1/-1;padding:16px}.nh-crew-card{grid-template-columns:1fr}.nh-crew-portrait{height:260px}.nh-code-form{flex-direction:column}.nav{height:auto;min-height:63px;padding:10px;gap:8px}.nav button{min-width:130px}}
+
+
+/* Предупреждение о настройке отдельного проекта Supabase */
+.nh-setup-notice{position:sticky;top:0;z-index:99999;background:#ffe2ed;color:#8f2452;border:3px solid #050505;padding:10px 14px;text-align:center;font:10px/1.6 'Press Start 2P',monospace;box-shadow:0 3px 0 #d94f89}
