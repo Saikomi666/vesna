@@ -88,13 +88,13 @@
         </section>
 
         <nav class="nav" aria-label="Разделы сайта">
-            <button type="button" data-nh-page="home" class="active">ГЛАВНАЯ</button>
-            <button type="button" data-nh-page="info">ИНФОРМАЦИЯ</button>
+            <button type="button" data-nh-page="home" class="active">ЧАТ</button>
+            <button type="button" data-nh-page="info">ИНФО</button>
             <button type="button" data-nh-page="crew">ЭКИПАЖ</button>
             <button type="button" data-nh-page="contact">СВЯЗЬ</button>
-            <button type="button" data-nh-page="news">НОВОСТИ</button>
+            <button type="button" data-nh-page="news">ВЕСТЬ</button>
             <button type="button" data-nh-page="clues">УЛИКИ</button>
-            <button type="button" data-nh-page="dev">РАЗРАБОТКА</button>
+            <button type="button" data-nh-page="dev">КОД</button>
         </nav>
 
         <section class="nh-home-news" id="nhHomeNews" aria-live="polite"></section>
@@ -106,9 +106,9 @@
 
                 <div class="paint-title" id="paintTitleBar">
                     <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ" class="paint-title-waves">
-                    <span class="paint-title-text">PAINT CHAT — ЭКИПАЖ LV–01</span>
+                    <span class="paint-title-text">CHAT — ЭКИПАЖ LV–01</span>
                     <div class="win-controls">
-                        <button type="button" id="paintCloseButton" aria-label="Закрыть Paint">×</button>
+                        <button type="button" id="paintCloseButton" aria-label="Закрыть">×</button>
                     </div>
                 </div>
 
@@ -282,16 +282,16 @@
     </div>
 </div>
 
-            <!-- СТАТЬИ: сюда загружаются опубликованные материалы -->
+            <!-- ВЕСТИ: сюда загружаются опубликованные материалы -->
             <aside class="articles" id="articlesList" aria-live="polite">
-                <p class="articles-loading">ЗАГРУЖАЕМ СТАТЬИ...</p>
+                <p class="articles-loading">ЗАГРУЖАЕМ ВЕСТИ...</p>
             </aside>
 
         </section>
 
         <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ НОВОГО ГОРИЗОНТА -->
         <section class="nh-page" id="nh-page-info" hidden>
-            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФОРМАЦИЯ</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
+            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФО</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
             <article id="nhInfoContent" class="nh-info-content">Информация пока не добавлена.</article>
         </section>
         <section class="nh-page" id="nh-page-crew" hidden>
@@ -303,7 +303,7 @@
             <div class="nh-contact-terminal"><div class="nh-noise">NO SIGNAL <small>CHANNEL LOCKED</small><i>ERR_03 // RETRY LATER</i></div><div class="nh-fake-keys" id="nhFakeKeys"></div><p>⌁ ДОСТУП К КАНАЛУ ЗАКРЫТ ⌁</p></div>
         </section>
         <section class="nh-page" id="nh-page-news" hidden>
-            <div class="nh-page-head"><p>PUBLIC ARCHIVE / 04</p><h2>НОВОСТИ</h2><span>ОФИЦИАЛЬНЫЕ ПУБЛИКАЦИИ</span></div>
+            <div class="nh-page-head"><p>PUBLIC ARCHIVE / 04</p><h2>ВЕСТИ</h2><span>ОФИЦИАЛЬНЫЕ ПУБЛИКАЦИИ</span></div>
             <div id="nhNewsGrid" class="nh-news-grid"></div>
         </section>
         <section class="nh-page" id="nh-page-clues" hidden>
@@ -311,7 +311,7 @@
             <div class="nh-clue-actions"><p>Каждый участник может оставить найденную улику. Досье из системы разработки появятся здесь автоматически.</p><button id="nhAddClue" type="button">+ ДОБАВИТЬ УЛИКУ</button></div><div id="nhCluesList" class="nh-clues-list"></div>
         </section>
         <section class="nh-page" id="nh-page-dev" hidden>
-            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>РАЗРАБОТКА</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
+            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>КОД</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
             <div class="nh-console"><div class="nh-console-top">● ● ● <span>LV01://ACCESS_TERMINAL</span> SECURE</div><form id="nhCodeForm"><p>&gt; WAITING FOR AUTHORIZATION CODE_</p><label for="nhAccessCode">ACCESS_CODE =</label><div><input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div><output id="nhCodeResult"></output></form></div>
         </section>
 
