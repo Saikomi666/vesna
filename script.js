@@ -4,15 +4,16 @@
 
 document.querySelectorAll('.nav button').forEach(button => {
     button.addEventListener('click', () => {
-        const page = button.dataset.nhPage || 'home';
+        const page = button.dataset.nhPage || 'chat';
+        const isChat = page === 'chat';
         document.querySelectorAll('.nav button').forEach(item => item.classList.toggle('active', item === button));
         const lower = document.querySelector('.main > .lower');
         const homeNews = document.querySelector('.main > .nh-home-news');
-        if (lower) lower.hidden = page !== 'home';
-        if (homeNews) homeNews.hidden = page !== 'home';
+        if (lower) lower.hidden = !isChat;
+        if (homeNews) homeNews.hidden = !isChat;
         document.querySelectorAll('.main > .nh-page').forEach(item => item.hidden = item.id !== `nh-page-${page}`);
-        if (page === 'home' && typeof loadPublicArticles === 'function') loadPublicArticles();
-        if (typeof window.nhLoadSection === 'function' && page !== 'home') window.nhLoadSection(page);
+        if (isChat && typeof loadPublicArticles === 'function') loadPublicArticles();
+        if (typeof window.nhLoadSection === 'function' && !isChat) window.nhLoadSection(page);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 });
@@ -113,8 +114,8 @@ document.querySelector('.magnify')?.addEventListener('click', () => {
     siteSearchInput = document.createElement('input');
     siteSearchInput.type = 'search';
     siteSearchInput.className = 'site-search';
-    siteSearchInput.placeholder = 'ПОИСК ПО ВСЕМ СТАТЬЯМ...';
-    siteSearchInput.setAttribute('aria-label', 'Поиск по всем статьям');
+    siteSearchInput.placeholder = 'ПОИСК ПО ВСЕМ НОВОСТЯМ...';
+    siteSearchInput.setAttribute('aria-label', 'Поиск по всем новостьм');
     rightPanel.appendChild(siteSearchInput);
     siteSearchInput.focus();
 
@@ -149,7 +150,7 @@ document.querySelector('.pin')?.addEventListener('click', () => {
         updatePinModeHint();
     } else {
         alert(pinModeEnabled
-            ? 'РЕЖИМ ЗАКРЕПЛЕНИЯ ВКЛЮЧЁН. Нажми на карточку статьи.'
+            ? 'РЕЖИМ ЗАКРЕПЛЕНИЯ ВКЛЮЧЁН. Нажми на карточку новости.'
             : 'РЕЖИМ ЗАКРЕПЛЕНИЯ ВЫКЛЮЧЕН.');
     }
 });
@@ -1073,7 +1074,16 @@ const profileAvatar = document.querySelector('#profileAvatar');
 
 const NH_SUPABASE_URL = 'https://vvfqsqchzkddonxdoesy.supabase.co';
 const NH_SUPABASE_KEY = 'sb_publishable_VeuJZcBpjDr-FWWy-gSrxQ_53-zxK9Q';
-const supabaseClient = window.supabase.createClient(NH_SUPABASE_URL, NH_SUPABASE_KEY);
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    console.error('Supabase JS SDK не загрузился. Проверь интернет или доступ к cdn.jsdelivr.net.');
+    document.addEventListener('DOMContentLoaded', () => {
+        const status = document.querySelector('#authStatus');
+        if (status) status.textContent = 'НЕ ЗАГРУЗИЛАСЬ БИБЛИОТЕКА SUPABASE. ПРОВЕРЬ ИНТЕРНЕТ ИЛИ CDN.';
+    });
+}
+const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(NH_SUPABASE_URL, NH_SUPABASE_KEY)
+    : null;
 
 let currentUser = null;
 
@@ -1773,14 +1783,14 @@ const ARTICLE_SECTIONS = {
     wtf: { title: 'WTF', description: 'Странности, непонимание, раздражающие события и возможность высказаться.' }
 };
 
-// Добавляем выбор раздела в форму статьи, не требуя ручного изменения HTML.
+// Добавляем выбор раздела в форму новости, не требуя ручного изменения HTML.
 const articleSectionSelect = document.createElement('select');
 articleSectionSelect.id = 'articleSection';
 articleSectionSelect.required = true;
-articleSectionSelect.setAttribute('aria-label', 'Раздел статьи');
+articleSectionSelect.setAttribute('aria-label', 'Раздел новости');
 articleSectionSelect.className = 'article-section-select';
 articleSectionSelect.style.cssText = 'display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;margin:8px 0 6px;border:3px solid #050505;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:12px;line-height:1.35;';
-articleSectionSelect.innerHTML = '<option value="">ВЫБЕРИ РАЗДЕЛ СТАТЬИ</option>' + Object.entries(ARTICLE_SECTIONS).map(([key, value]) => `<option value="${key}">${value.title} — ${value.description}</option>`).join('');
+articleSectionSelect.innerHTML = '<option value="">ВЫБЕРИ РАЗДЕЛ НОВОСТИ</option>' + Object.entries(ARTICLE_SECTIONS).map(([key, value]) => `<option value="${key}">${value.title} — ${value.description}</option>`).join('');
 Array.from(articleSectionSelect.options).forEach(option => { option.style.fontFamily = 'Arial, sans-serif'; option.style.fontSize = '10px'; });
 const articleCardSettingsElement = document.querySelector('.article-card-settings');
 if (articleCardSettingsElement) {
@@ -1790,12 +1800,12 @@ if (articleCardSettingsElement) {
     const sectionHint = document.createElement('small');
     sectionHint.id = 'articleSectionHint';
     sectionHint.className = 'article-section-hint';
-    sectionHint.textContent = 'Выбери раздел, к которому относится твоя статья.';
+    sectionHint.textContent = 'Выбери раздел, к которому относится твоя новость.';
     articleCardSettingsElement.parentNode.insertBefore(sectionLabel, articleCardSettingsElement);
     articleCardSettingsElement.parentNode.insertBefore(articleSectionSelect, articleCardSettingsElement);
     articleCardSettingsElement.parentNode.insertBefore(sectionHint, articleCardSettingsElement);
     articleSectionSelect.addEventListener('change', () => {
-        sectionHint.textContent = ARTICLE_SECTIONS[articleSectionSelect.value]?.description || 'Выбери раздел, к которому относится твоя статья.';
+        sectionHint.textContent = ARTICLE_SECTIONS[articleSectionSelect.value]?.description || 'Выбери раздел, к которому относится твоя новость.';
     });
 }
 
@@ -1818,10 +1828,10 @@ if (articleCardSettingsElement) {
         </div>
         <div class="section-actions">
             <label class="section-search-wrap">
-                <span class="sr-only">Поиск по статьям раздела</span>
-                <input id="sectionArticleSearch" type="search" placeholder="ПОИСК ПО СТАТЬЯМ...">
+                <span class="sr-only">Поиск по новостьм раздела</span>
+                <input id="sectionArticleSearch" type="search" placeholder="ПОИСК ПО НОВОСТЬМ...">
             </label>
-            <button type="button" id="randomSectionArticle">ПОКАЗАТЬ СЛУЧАЙНУЮ СТАТЬЮ</button>
+            <button type="button" id="randomSectionArticle">ПОКАЗАТЬ СЛУЧАЙНУЮ НОВОСТЬ</button>
         </div>`;
     lower.insertBefore(tools, articles);
 
@@ -1867,7 +1877,7 @@ function renderSectionArticles(query = '') {
     }
     const count = document.createElement('p');
     count.className = 'articles-search-count';
-    count.textContent = `СТАТЕЙ В РАЗДЕЛЕ: ${matches.length}`;
+    count.textContent = `НОВОСТЕЙ В РАЗДЕЛЕ: ${matches.length}`;
     articlesList.append(count);
     matches.forEach(article => articlesList.append(createHomeArticleCard(article)));
 }
@@ -1915,7 +1925,7 @@ function filterArticlesBySection(section) {
 
 function openArticleEditor() {
     if (!currentUser) {
-        alert('Сначала войди в свой аккаунт, чтобы написать статью.');
+        alert('Сначала войди в свой аккаунт, чтобы написать новость.');
         authModal.hidden = false;
         return;
     }
@@ -2079,7 +2089,7 @@ articleMusicInput?.addEventListener('change', () => {
     articleMusicName.textContent = file.name;
 });
 /* =========================================
-   ОЧИСТКА ФОРМЫ СТАТЬИ
+   ОЧИСТКА ФОРМЫ НОВОСТИ
 ========================================= */
 
 function resetArticleForm() {
@@ -2108,7 +2118,7 @@ function resetArticleForm() {
 
 
 /* =========================================
-   ПУБЛИКАЦИЯ СТАТЬИ
+   ПУБЛИКАЦИЯ НОВОСТИ
 ========================================= */
 
 articleForm?.addEventListener('submit', async event => {
@@ -2215,7 +2225,7 @@ articleForm?.addEventListener('submit', async event => {
         const coverImageUrl =
             coverIndex >= 0 ? imageUrls[coverIndex] : null;
 
-        // Сохраняем статью в Supabase
+        // Сохраняем новость в Supabase
         const { error: insertError } = await supabaseClient
             .from('nh_articles')
             .insert({
@@ -2233,7 +2243,7 @@ articleForm?.addEventListener('submit', async event => {
 
         if (insertError) throw insertError;
 
-        articleFormStatus.textContent = 'СТАТЬЯ ОПУБЛИКОВАНА!';
+        articleFormStatus.textContent = 'НОВОСТЬ ОПУБЛИКОВАНА!';
 
         await Promise.all([
             loadPublicArticles(),
@@ -2242,13 +2252,13 @@ articleForm?.addEventListener('submit', async event => {
 
         closeArticleEditor();
 
-        alert('ТВОЯ СТАТЬЯ УСПЕШНО ОПУБЛИКОВАНА!');
+        alert('ТВОЯ НОВОСТЬ УСПЕШНО ОПУБЛИКОВАНА!');
 
     } catch (error) {
-        console.error('Ошибка публикации статьи:', error);
+        console.error('Ошибка публикации новости:', error);
 
         articleFormStatus.textContent =
-            'НЕ УДАЛОСЬ ОПУБЛИКОВАТЬ СТАТЬЮ. ПРОВЕРЬ SUPABASE.';
+            'НЕ УДАЛОСЬ ОПУБЛИКОВАТЬ НОВОСТЬ. ПРОВЕРЬ SUPABASE.';
 
     } finally {
         publishArticleButton.disabled = false;
@@ -2276,7 +2286,7 @@ function setPinnedArticleIds(ids) {
     try {
         localStorage.setItem('outridePinnedArticles', JSON.stringify([...new Set(ids.map(String))]));
     } catch (error) {
-        console.warn('Не удалось сохранить закреплённые статьи:', error);
+        console.warn('Не удалось сохранить закреплённые новости:', error);
     }
 }
 
@@ -2288,7 +2298,7 @@ function updatePinModeHint() {
 
     const notice = document.createElement('div');
     notice.className = 'pin-mode-hint';
-    notice.textContent = 'РЕЖИМ ЗАКРЕПЛЕНИЯ: нажми на карточку статьи';
+    notice.textContent = 'РЕЖИМ ЗАКРЕПЛЕНИЯ: нажми на карточку новости';
     document.body.appendChild(notice);
 }
 
@@ -2380,7 +2390,7 @@ async function searchAllPublicArticles(query) {
 
     const heading = document.createElement('p');
     heading.className = 'articles-search-count';
-    heading.textContent = `НАЙДЕНО СТАТЕЙ: ${matches.length}`;
+    heading.textContent = `НАЙДЕНО НОВОСТЕЙ: ${matches.length}`;
     articlesList.append(heading);
 
     matches.forEach(article => articlesList.append(createHomeArticleCard(article)));
@@ -2388,7 +2398,7 @@ async function searchAllPublicArticles(query) {
 
 
 /* =========================================
-   КАРТОЧКА СТАТЬИ НА ГЛАВНОЙ
+   КАРТОЧКА НОВОСТИ НА ГЛАВНОЙ
 ========================================= */
 
 function createHomeArticleCard(article) {
@@ -2458,14 +2468,14 @@ async function loadPublicArticles() {
         .select('*')
         .order('created_at', { ascending: false });
 
-    console.log('СТАТЬИ, ПОЛУЧЕННЫЕ С SUPABASE:', data);
-    console.log('ОШИБКА ЗАГРУЗКИ СТАТЕЙ:', error);
+    console.log('НОВОСТИ, ПОЛУЧЕННЫЕ С SUPABASE:', data);
+    console.log('ОШИБКА ЗАГРУЗКИ НОВОСТЕЙ:', error);
 
     if (error) {
         console.error('Ошибка загрузки статей:', error.message);
 
         articlesList.innerHTML =
-            '<p class="articles-empty">НЕ УДАЛОСЬ ЗАГРУЗИТЬ СТАТЬИ.</p>';
+            '<p class="articles-empty">НЕ УДАЛОСЬ ЗАГРУЗИТЬ НОВОСТИ.</p>';
 
         return;
     }
@@ -2500,7 +2510,7 @@ async function loadPublicArticles() {
 
 
 /* =========================================
-   ОТКРЫТИЕ ПОЛНОЙ СТАТЬИ
+   ОТКРЫТИЕ ПОЛНОЙ НОВОСТИ
 ========================================= */
 
 
@@ -2513,7 +2523,7 @@ async function openArticleReader(articleId) {
 
     if (!readerTitle || !readerMeta || !readerBody ||
         !readerGallery || !readerAudio) {
-        console.error('Не найдены элементы окна чтения статьи.');
+        console.error('Не найдены элементы окна чтения новости.');
         return;
     }
 
@@ -2536,8 +2546,8 @@ async function openArticleReader(articleId) {
         .single();
 
     if (error || !article) {
-        console.error('Ошибка открытия статьи:', error);
-        readerTitle.textContent = 'НЕ УДАЛОСЬ ЗАГРУЗИТЬ СТАТЬЮ';
+        console.error('Ошибка открытия новости:', error);
+        readerTitle.textContent = 'НЕ УДАЛОСЬ ЗАГРУЗИТЬ НОВОСТЬ';
         readerBody.textContent = 'Не удалось получить публикацию.';
         return;
     }
@@ -2569,12 +2579,12 @@ async function openArticleReader(articleId) {
 
 
 /* =========================================
-   МОИ СТАТЬИ В ПРОФИЛЕ
+   МОИ НОВОСТИ В ПРОФИЛЕ
 ========================================= */
 
 
 /* =========================================
-   МОИ СТАТЬИ В ПРОФИЛЕ
+   МОИ НОВОСТИ В ПРОФИЛЕ
 ========================================= */
 
 function renderMyArticles() {
@@ -2639,7 +2649,7 @@ async function loadMyArticles() {
 
     if (error) {
         console.error('Ошибка загрузки моих статей:', error);
-        myArticlesList.textContent = 'НЕ УДАЛОСЬ ЗАГРУЗИТЬ СТАТЬИ.';
+        myArticlesList.textContent = 'НЕ УДАЛОСЬ ЗАГРУЗИТЬ НОВОСТИ.';
         return;
     }
 
@@ -2669,12 +2679,12 @@ sortPostsButton?.addEventListener('click', async () => {
 
 
 /* =========================================
-   УДАЛЕНИЕ СТАТЬИ
+   УДАЛЕНИЕ НОВОСТИ
 ========================================= */
 
 deletePostButton?.addEventListener('click', async () => {
     if (!currentUser || !selectedArticleId) {
-        alert('СНАЧАЛА ВЫБЕРИ СТАТЬЮ.');
+        alert('СНАЧАЛА ВЫБЕРИ НОВОСТЬ.');
         return;
     }
 
@@ -2684,7 +2694,7 @@ deletePostButton?.addEventListener('click', async () => {
 
     if (!selected) return;
 
-    if (!confirm(`УДАЛИТЬ СТАТЬЮ «${selected.title}»?`)) {
+    if (!confirm(`УДАЛИТЬ НОВОСТЬ «${selected.title}»?`)) {
         return;
     }
 
@@ -2722,8 +2732,8 @@ deletePostButton?.addEventListener('click', async () => {
         .eq('author_id', currentUser.id);
 
     if (error) {
-        console.error('Ошибка удаления статьи:', error);
-        alert('НЕ УДАЛОСЬ УДАЛИТЬ СТАТЬЮ. ПРОВЕРЬ ПРАВА ДОСТУПА.');
+        console.error('Ошибка удаления новости:', error);
+        alert('НЕ УДАЛОСЬ УДАЛИТЬ НОВОСТЬ. ПРОВЕРЬ ПРАВА ДОСТУПА.');
         return;
     }
 
@@ -2734,7 +2744,7 @@ deletePostButton?.addEventListener('click', async () => {
         loadPublicArticles()
     ]);
 
-    alert('СТАТЬЯ УДАЛЕНА.');
+    alert('НОВОСТЬ УДАЛЕНА.');
 });
 
 
@@ -3057,7 +3067,7 @@ function outrideBuildAdminUI() {
         </header>
         <nav class="outride-admin-tabs">
           <button type="button" data-admin-tab="messages">PAINT CHAT</button>
-          <button type="button" data-admin-tab="articles">СТАТЬИ</button>
+          <button type="button" data-admin-tab="articles">НОВОСТИ</button>
           <button type="button" data-admin-tab="broadcast">РАССЫЛКА</button>
         </nav>
         <p class="outride-admin-status" id="outrideAdminStatus" aria-live="polite"></p>
@@ -3126,8 +3136,8 @@ async function outrideAdminTab(tab) {
         });
     } else if (tab === 'articles') {
         const { data, error } = await supabaseClient.from('nh_articles').select('*').order('created_at', { ascending: false }).limit(250);
-        if (error) { outrideStatus('Не удалось загрузить статьи: ' + error.message); return; }
-        outrideStatus(`СТАТЕЙ: ${(data || []).length} · последние 250`);
+        if (error) { outrideStatus('Не удалось загрузить новости: ' + error.message); return; }
+        outrideStatus(`НОВОСТЕЙ: ${(data || []).length} · последние 250`);
         (data || []).forEach(article => {
             const card = outrideEl('article', undefined, 'outride-admin-item');
             card.append(outrideEl('strong', article.title || 'БЕЗ НАЗВАНИЯ'));
@@ -3137,25 +3147,25 @@ async function outrideAdminTab(tab) {
             const edit = outrideEl('button', 'РЕДАКТИРОВАТЬ');
             const del = outrideEl('button', 'УДАЛИТЬ');
             edit.addEventListener('click', async () => {
-                const title = prompt('Заголовок статьи:', article.title || '');
+                const title = prompt('Заголовок новости:', article.title || '');
                 if (title === null) return;
-                const body = prompt('Полный текст статьи:', article.body || '');
+                const body = prompt('Полный текст новости:', article.body || '');
                 if (body === null) return;
                 const excerpt = prompt('Краткое описание:', article.excerpt || '');
                 if (excerpt === null) return;
                 const { error: updateError } = await supabaseClient.from('nh_articles')
                     .update({ title: title.trim(), body: body.trim(), excerpt: excerpt.trim() }).eq('id', article.id);
                 if (updateError) { outrideStatus('Ошибка сохранения: ' + updateError.message); return; }
-                outrideStatus('СТАТЬЯ ОБНОВЛЕНА.');
+                outrideStatus('НОВОСТЬ ОБНОВЛЕНА.');
                 await Promise.all([loadPublicArticles(), loadMyArticles()]);
                 await outrideAdminTab('articles');
             });
             del.addEventListener('click', async () => {
-                if (!confirm(`Удалить статью «${article.title}»?`)) return;
+                if (!confirm(`Удалить новость «${article.title}»?`)) return;
                 const { error: deleteError } = await supabaseClient.from('nh_articles').delete().eq('id', article.id);
                 if (deleteError) { outrideStatus('Ошибка удаления: ' + deleteError.message); return; }
                 await Promise.all([loadPublicArticles(), loadMyArticles()]);
-                outrideStatus('СТАТЬЯ УДАЛЕНА.');
+                outrideStatus('НОВОСТЬ УДАЛЕНА.');
                 await outrideAdminTab('articles');
             });
             actions.append(edit, del); card.append(actions); host.append(card);

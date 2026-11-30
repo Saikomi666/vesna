@@ -36,7 +36,7 @@
     <!-- ЛЕВАЯ ПАНЕЛЬ -->
     <aside class="left">
 
-        <div class="our-tide">OUR<br>TIDE</div>
+        <div class="our-tide">ЭКСПЕДИ<br>ЦИЯ</div>
 
         <div class="percent" aria-live="polite" title="Среднее настроение сообщества">—%</div>
 
@@ -88,13 +88,13 @@
         </section>
 
         <nav class="nav" aria-label="Разделы сайта">
-            <button type="button" data-nh-page="home" class="active">ГЛАВНАЯ</button>
-            <button type="button" data-nh-page="info">ИНФОРМАЦИЯ</button>
+            <button type="button" data-nh-page="chat" class="active">ЧАТ</button>
+            <button type="button" data-nh-page="info">ИНФО</button>
             <button type="button" data-nh-page="crew">ЭКИПАЖ</button>
             <button type="button" data-nh-page="contact">СВЯЗЬ</button>
             <button type="button" data-nh-page="news">НОВОСТИ</button>
             <button type="button" data-nh-page="clues">УЛИКИ</button>
-            <button type="button" data-nh-page="dev">РАЗРАБОТКА</button>
+            <button type="button" data-nh-page="dev">КОД</button>
         </nav>
 
         <section class="nh-home-news" id="nhHomeNews" aria-live="polite"></section>
@@ -282,16 +282,16 @@
     </div>
 </div>
 
-            <!-- СТАТЬИ: сюда загружаются опубликованные материалы -->
+            <!-- НОВОСТИ: сюда загружаются опубликованные материалы -->
             <aside class="articles" id="articlesList" aria-live="polite">
-                <p class="articles-loading">ЗАГРУЖАЕМ СТАТЬИ...</p>
+                <p class="articles-loading">ЗАГРУЖАЕМ НОВОСТИ...</p>
             </aside>
 
         </section>
 
         <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ НОВОГО ГОРИЗОНТА -->
         <section class="nh-page" id="nh-page-info" hidden>
-            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФОРМАЦИЯ</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
+            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФО</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
             <article id="nhInfoContent" class="nh-info-content">Информация пока не добавлена.</article>
         </section>
         <section class="nh-page" id="nh-page-crew" hidden>
@@ -311,7 +311,7 @@
             <div class="nh-clue-actions"><p>Каждый участник может оставить найденную улику. Досье из системы разработки появятся здесь автоматически.</p><button id="nhAddClue" type="button">+ ДОБАВИТЬ УЛИКУ</button></div><div id="nhCluesList" class="nh-clues-list"></div>
         </section>
         <section class="nh-page" id="nh-page-dev" hidden>
-            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>РАЗРАБОТКА</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
+            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>КОД</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
             <div class="nh-console"><div class="nh-console-top">● ● ● <span>LV01://ACCESS_TERMINAL</span> SECURE</div><form id="nhCodeForm"><p>&gt; WAITING FOR AUTHORIZATION CODE_</p><label for="nhAccessCode">ACCESS_CODE =</label><div><input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div><output id="nhCodeResult"></output></form></div>
         </section>
 
@@ -407,7 +407,7 @@
                         <div class="profile-post-tools">
 
                             <button type="button" id="createPostButton">
-                                НАПИСАТЬ СТАТЬЮ
+                                НАПИСАТЬ НОВОСТЬ
                             </button>
 
                             <button type="button" id="sortPostsButton">
@@ -415,7 +415,7 @@
                             </button>
 
                             <button type="button" id="deletePostButton">
-                                УДАЛИТЬ СТАТЬЮ
+                                УДАЛИТЬ НОВОСТЬ
                             </button>
 
                         </div>
@@ -469,7 +469,7 @@
 
 </div>
 
-<!-- ОКНО СОЗДАНИЯ СТАТЬИ -->
+<!-- ОКНО СОЗДАНИЯ НОВОСТИ -->
 <div class="article-modal" id="articleEditorModal" hidden>
     <section class="article-editor-window" role="dialog" aria-modal="true" aria-labelledby="articleEditorTitle">
         <header class="article-window-header">
@@ -478,12 +478,12 @@
         </header>
 
         <form id="articleForm" class="article-editor-content">
-            <h2 id="articleEditorTitle">НОВАЯ СТАТЬЯ</h2>
+            <h2 id="articleEditorTitle">НОВАЯ НОВОСТЬ</h2>
 
-            <label for="articleTitle">ЗАГОЛОВОК СТАТЬИ</label>
-            <input id="articleTitle" name="title" type="text" maxlength="90" placeholder="О чём будет твоя статья?" required>
+            <label for="articleTitle">ЗАГОЛОВОК НОВОСТИ</label>
+            <input id="articleTitle" name="title" type="text" maxlength="90" placeholder="О чём будет твоя новость?" required>
 
-            <label for="articleBody">ТЕКСТ СТАТЬИ</label>
+            <label for="articleBody">ТЕКСТ НОВОСТИ</label>
             <textarea id="articleBody" name="body" rows="10" placeholder="Начни писать здесь..." required></textarea>
 
             <div class="article-upload-grid">
@@ -495,7 +495,7 @@
                 </div>
 
                 <div class="article-upload-field">
-                    <label for="articleMusic">МУЗЫКА К СТАТЬЕ</label>
+                    <label for="articleMusic">МУЗЫКА К НОВОСТИ</label>
                     <input id="articleMusic" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/aac">
                     <small>MP3, WAV, OGG или AAC. До 15 МБ.</small>
                     <p id="articleMusicName" class="article-file-name">МУЗЫКА НЕ ВЫБРАНА</p>
@@ -504,12 +504,12 @@
 
             <div class="article-card-settings">
                 <h3>КАРТОЧКА НА ГЛАВНОЙ СТРАНИЦЕ</h3>
-                <p>Это короткий анонс, который увидят посетители. Полная статья откроется после нажатия «ЧИТАТЬ».</p>
+                <p>Это короткий анонс, который увидят посетители. Полная новость откроется после нажатия «ЧИТАТЬ».</p>
 
                 <input id="articleExcerptLimit" type="number" min="40" max="300" value="140">
 
             
-                <textarea id="articleExcerpt" rows="3" maxlength="140" placeholder="Напиши короткое описание статьи..." required></textarea>
+                <textarea id="articleExcerpt" rows="3" maxlength="140" placeholder="Напиши короткое описание новости..." required></textarea>
                 <div class="article-excerpt-counter"><span id="articleExcerptCount">0</span> / <span id="articleExcerptMax">140</span></div>
 
                 <label for="articleCoverSelect">ФОТО ДЛЯ КАРТОЧКИ</label>
@@ -529,11 +529,11 @@
     </section>
 </div>
 
-<!-- ОКНО ПРОСМОТРА СТАТЬИ -->
+<!-- ОКНО ПРОСМОТРА НОВОСТИ -->
 <div class="article-modal" id="articleReaderModal" hidden>
     <article class="article-reader-window" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
         <header class="article-window-header">
-            <span>НОВЫЙ ГОРИЗОНТ — ARTICLE</span>
+            <span>НОВЫЙ ГОРИЗОНТ — NEWS</span>
             <button type="button" class="article-window-close" id="closeArticleReader" aria-label="Закрыть">×</button>
         </header>
         <div class="article-reader-content">
