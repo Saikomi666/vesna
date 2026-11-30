@@ -4799,16 +4799,3 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:700px){.nh-page{padding:14px}.nh-clue-actions{display:block}.nh-console form>div{flex-direction:column}}
 
 .nh-home-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.nh-home-news[hidden]{display:none}.nh-home-head{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:3px dotted #b94f7e;padding:10px 0;font-size:12px}.nh-home-head span{color:#b94f7e}.nh-home-card{background:#fff;border:4px solid #050505;box-shadow:4px 4px 0 #e7a6c4;padding:12px;min-width:0}.nh-home-card img{width:100%;height:130px;object-fit:cover}.nh-home-card small{color:#9b456d}.nh-home-card h3{font-size:13px}.nh-home-card p{font-size:11px;line-height:1.6}@media(max-width:700px){.nh-home-news{grid-template-columns:1fr}}
-
-/* Папка — на переднем плане главного экрана */
-.hero { position: relative; isolation: isolate; }
-.hero .grid-pattern { z-index: 0; }
-.hero-word { position: relative; z-index: 1; }
-.folder { z-index: 5; pointer-events: none; }
-.folder-icon { position: relative; z-index: 6; }
-@media (max-width: 720px) {
-  .folder { display: block !important; z-index: 5; }
-}
-
-/* Атрибут hidden должен работать и при заданном display в стилях */
-[hidden] { display: none !important; }
