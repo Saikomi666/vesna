@@ -88,12 +88,12 @@
         </section>
 
         <nav class="nav" aria-label="Навигация по сайту">
-            <button type="button" data-nh-page="information">ИНФО</button>
+            <button type="button" data-nh-page="information">ИНФОРМАЦИЯ</button>
             <button type="button" data-nh-page="crew">ЭКИПАЖ</button>
             <button type="button" data-nh-page="connection">СВЯЗЬ</button>
             <button type="button" data-nh-page="news">НОВОСТИ</button>
             <button type="button" data-nh-page="clues">УЛИКИ</button>
-            <button type="button" data-nh-page="development">КОД</button>
+            <button type="button" data-nh-page="development">РАЗРАБОТКА</button>
         </nav>
         <section id="nhPageHost" class="nh-page-host" hidden aria-live="polite"></section>
 
@@ -280,9 +280,9 @@
     </div>
 </div>
 
-            <!-- новости: сюда загружаются опубликованные материалы -->
+            <!-- СТАТЬИ: сюда загружаются опубликованные материалы -->
             <aside class="articles" id="articlesList" aria-live="polite">
-                <p class="articles-loading">ЗАГРУЖАЕМ новости...</p>
+                <p class="articles-loading">ЗАГРУЖАЕМ СТАТЬИ...</p>
             </aside>
 
         </section>
@@ -387,7 +387,7 @@
                             </button>
 
                             <button type="button" id="deletePostButton">
-                                УДАЛИТЬ новость
+                                УДАЛИТЬ СТАТЬЮ
                             </button>
 
                         </div>
@@ -441,7 +441,7 @@
 
 </div>
 
-<!-- ОКНО СОЗДАНИЯ новости -->
+<!-- ОКНО СОЗДАНИЯ СТАТЬИ -->
 <div class="article-modal" id="articleEditorModal" hidden>
     <section class="article-editor-window" role="dialog" aria-modal="true" aria-labelledby="articleEditorTitle">
         <header class="article-window-header">
@@ -467,7 +467,7 @@
                 </div>
 
                 <div class="article-upload-field">
-                    <label for="articleMusic">МУЗЫКА К новости</label>
+                    <label for="articleMusic">МУЗЫКА К СТАТЬЕ</label>
                     <input id="articleMusic" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/aac">
                     <small>MP3, WAV, OGG или AAC. До 15 МБ.</small>
                     <p id="articleMusicName" class="article-file-name">МУЗЫКА НЕ ВЫБРАНА</p>
@@ -476,7 +476,7 @@
 
             <div class="article-card-settings">
                 <h3>КАРТОЧКА НА ГЛАВНОЙ СТРАНИЦЕ</h3>
-                <p>Это короткий анонс, который увидят посетители. Полная новость откроется после нажатия «ЧИТАТЬ».</p>
+                <p>Это короткий анонс, который увидят посетители. Полная статья откроется после нажатия «ЧИТАТЬ».</p>
 
                 <input id="articleExcerptLimit" type="number" min="100" max="100" value="100">
 
@@ -501,7 +501,7 @@
     </section>
 </div>
 
-<!-- ОКНО ПРОСМОТРА новости -->
+<!-- ОКНО ПРОСМОТРА СТАТЬИ -->
 <div class="article-modal" id="articleReaderModal" hidden>
     <article class="article-reader-window" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
         <header class="article-window-header">
