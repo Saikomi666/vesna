@@ -451,7 +451,9 @@ async function addChatMessage(content, type = 'text') {
         renderPaintMessage(data);
     } catch (error) {
         console.error('Ошибка сохранения Paint Chat:', error);
-        alert('Не удалось сохранить сообщение. Проверь подключение и настройки Supabase Storage.');
+        const details = [error?.message, error?.code ? `Код: ${error.code}` : '', error?.hint ? `Подсказка: ${error.hint}` : '']
+            .filter(Boolean).join('\n');
+        alert(`Не удалось сохранить сообщение.${details ? `\n\n${details}` : ' Проверь подключение к Supabase.'}`);
     }
 }
 
@@ -1325,7 +1327,7 @@ function openProfileEditor() {
                 setTimeout(close, 450);
             } catch (error) {
                 console.error('Ошибка сохранения профиля:', error);
-                status.textContent = 'НЕ УДАЛОСЬ СОХРАНИТЬ. ПРОВЕРЬ, ЧТО В profiles ЕСТЬ КОЛОНКА bio.';
+                status.textContent = `НЕ УДАЛОСЬ СОХРАНИТЬ: ${error?.message || 'НЕИЗВЕСТНАЯ ОШИБКА'}${error?.code ? ` [${error.code}]` : ''}`;
             } finally {
                 saveButton.disabled = false;
             }
