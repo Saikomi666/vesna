@@ -1,6 +1,6 @@
 /* НОВЫЙ ГОРИЗОНТ — клиентская логика. Права администратора проверяются сервером через app_metadata.role. */
 const SUPABASE_URL = 'ВСТАВЬТЕ_URL_НОВОГО_SUPABASE_PROJECT';
-const SUPABASE_KEY = 'ВСТАВЬТЕ_PUBLISHABLE_ИЛИ_ANON_KEY_НОВОГО_ПРОЕКТА';
+const SUPABASE_KEY = 'https://vvfqsqchzkddonxdoesy.supabase.co/rest/v1/';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let user = null, isAdmin = false, nickname = '', activePage = 'home', adminTab = 'news';
 const $ = s => document.querySelector(s);
