@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>НОВЫЙ ГОРИЗОНТ — МЕЖЗВЁЗДНАЯ МИССИЯ</title>
+    <title>НОВЫЙ ГОРИЗОНТ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -36,7 +36,7 @@
     <!-- ЛЕВАЯ ПАНЕЛЬ -->
     <aside class="left">
 
-        <div class="our-tide">NEW<br>HORIZON</div>
+        <div class="our-tide">OUR<br>TIDE</div>
 
         <div class="percent" aria-live="polite" title="Среднее настроение сообщества">—%</div>
 
@@ -78,7 +78,7 @@
                 <div class="loader-bg">
                     <img src="loading.png" class="loader" alt="Loading">
                 </div>
-                <h1>НОВЫЙ<br>ГОРИЗОНТ</h1>
+                <h1>НОВЫЙ ГОРИЗОНТ</h1>
             </div>
 
             <div class="folder">
@@ -87,15 +87,17 @@
 
         </section>
 
-        <nav class="nav" aria-label="Навигация по сайту">
-            <button type="button" data-nh-page="information">ИНФОРМАЦИЯ</button>
+        <nav class="nav" aria-label="Разделы сайта">
+            <button type="button" data-nh-page="home" class="active">ГЛАВНАЯ</button>
+            <button type="button" data-nh-page="info">ИНФОРМАЦИЯ</button>
             <button type="button" data-nh-page="crew">ЭКИПАЖ</button>
-            <button type="button" data-nh-page="connection">СВЯЗЬ</button>
+            <button type="button" data-nh-page="contact">СВЯЗЬ</button>
             <button type="button" data-nh-page="news">НОВОСТИ</button>
             <button type="button" data-nh-page="clues">УЛИКИ</button>
-            <button type="button" data-nh-page="development">РАЗРАБОТКА</button>
+            <button type="button" data-nh-page="dev">РАЗРАБОТКА</button>
         </nav>
-        <section id="nhPageHost" class="nh-page-host" hidden aria-live="polite"></section>
+
+        <section class="nh-home-news" id="nhHomeNews" aria-live="polite"></section>
 
         <!-- ГЛАВНАЯ СТРАНИЦА -->
         <section class="lower">
@@ -104,7 +106,7 @@
 
                 <div class="paint-title" id="paintTitleBar">
                     <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ" class="paint-title-waves">
-                    <span class="paint-title-text">ЭКИПАЖ LV–01</span>
+                    <span class="paint-title-text">PAINT CHAT — ЭКИПАЖ LV–01</span>
                     <div class="win-controls">
                         <button type="button" id="paintCloseButton" aria-label="Закрыть Paint">×</button>
                     </div>
@@ -187,11 +189,11 @@
 
                     <button type="button" data-color="#426c19" style="--swatch:#426c19" title="Зелёный"></button>
                     <button type="button" data-color="#b9dc52" style="--swatch:#b9dc52" title="Светло-зелёный"></button>
-                    <button type="button" data-color="#ef9fbd" style="--swatch:#ef9fbd" title="Розовый"></button>
+                    <button type="button" data-color="#a9d21d" style="--swatch:#a9d21d" title="Лаймовый"></button>
                     <button type="button" data-color="#e1efb5" style="--swatch:#e1efb5" title="Салатовый"></button>
-                    <button type="button" data-color="#d94f89" style="--swatch:#d94f89" title="Насыщенный розовый"></button>
-                    <button type="button" data-color="#f6b6d0" style="--swatch:#f6b6d0" title="Светло-розовый"></button>
-                    <button type="button" data-color="#7f234d" style="--swatch:#7f234d" title="Тёмно-розовый"></button>
+                    <button type="button" data-color="#80a8d7" style="--swatch:#80a8d7" title="Голубой"></button>
+                    <button type="button" data-color="#4bc6df" style="--swatch:#4bc6df" title="Бирюзовый"></button>
+                    <button type="button" data-color="#1e4778" style="--swatch:#1e4778" title="Тёмно-синий"></button>
 
                     <button type="button" data-color="#a76d45" style="--swatch:#a76d45" title="Коричневый"></button>
                     <button type="button" data-color="#ffffff" style="--swatch:#ffffff" title="Белый"></button>
@@ -217,7 +219,7 @@
         <div class="drawing-tools">
             <label>
                 Цвет
-                <input type="color" id="drawingColor" value="#ef9fbd">
+                <input type="color" id="drawingColor" value="#a9d21d">
             </label>
 
             <label>
@@ -287,6 +289,32 @@
 
         </section>
 
+        <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ НОВОГО ГОРИЗОНТА -->
+        <section class="nh-page" id="nh-page-info" hidden>
+            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФОРМАЦИЯ</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
+            <article id="nhInfoContent" class="nh-info-content">Информация пока не добавлена.</article>
+        </section>
+        <section class="nh-page" id="nh-page-crew" hidden>
+            <div class="nh-page-head"><p>PERSONNEL FILES / 02</p><h2>ЭКИПАЖ</h2><span>ЛИЧНЫЕ ДЕЛА УЧАСТНИКОВ LV–01</span></div>
+            <div id="nhCrewGrid" class="nh-crew-grid">ДАННЫЕ О СОСТАВЕ ЭКИПАЖА ОТСУТСТВУЮТ.</div>
+        </section>
+        <section class="nh-page" id="nh-page-contact" hidden>
+            <div class="nh-page-head"><p>SIGNAL LOST / 03</p><h2>СВЯЗЬ</h2><span>ВХОДЯЩИЙ КАНАЛ ВРЕМЕННО ЗАБЛОКИРОВАН</span></div>
+            <div class="nh-contact-terminal"><div class="nh-noise">NO SIGNAL <small>CHANNEL LOCKED</small><i>ERR_03 // RETRY LATER</i></div><div class="nh-fake-keys" id="nhFakeKeys"></div><p>⌁ ДОСТУП К КАНАЛУ ЗАКРЫТ ⌁</p></div>
+        </section>
+        <section class="nh-page" id="nh-page-news" hidden>
+            <div class="nh-page-head"><p>PUBLIC ARCHIVE / 04</p><h2>НОВОСТИ</h2><span>ОФИЦИАЛЬНЫЕ ПУБЛИКАЦИИ</span></div>
+            <div id="nhNewsGrid" class="nh-news-grid"></div>
+        </section>
+        <section class="nh-page" id="nh-page-clues" hidden>
+            <div class="nh-page-head"><p>COMMUNITY EVIDENCE / 05</p><h2>УЛИКИ</h2><span>СОБРАННЫЕ СВИДЕТЕЛЬСТВА И РАСКРЫТЫЕ ДОСЬЕ</span></div>
+            <div class="nh-clue-actions"><p>Каждый участник может оставить найденную улику. Досье из системы разработки появятся здесь автоматически.</p><button id="nhAddClue" type="button">+ ДОБАВИТЬ УЛИКУ</button></div><div id="nhCluesList" class="nh-clues-list"></div>
+        </section>
+        <section class="nh-page" id="nh-page-dev" hidden>
+            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>РАЗРАБОТКА</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
+            <div class="nh-console"><div class="nh-console-top">● ● ● <span>LV01://ACCESS_TERMINAL</span> SECURE</div><form id="nhCodeForm"><p>&gt; WAITING FOR AUTHORIZATION CODE_</p><label for="nhAccessCode">ACCESS_CODE =</label><div><input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div><output id="nhCodeResult"></output></form></div>
+        </section>
+
         <!-- ЛИЧНЫЙ ПРОФИЛЬ -->
         <section class="profile-page" id="profilePage" hidden>
 
@@ -296,7 +324,7 @@
 
                                         <div class="profile-name">
                         <h2 id="profileNickname">НИКНЕЙМ</h2>
-                        <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ" class="profile-waves">
+                        <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ waves" class="profile-waves">
                     </div>
 
                     <button type="button" id="editProfileButton">
@@ -368,7 +396,7 @@
 
                 <div class="profile-publications">
 
-                    <h3>МОИ НОВОСТИ</h3>
+                    <h3>МОИ ПУБЛИКАЦИИ</h3>
 
                     <div class="profile-publication-content">
 
@@ -379,7 +407,7 @@
                         <div class="profile-post-tools">
 
                             <button type="button" id="createPostButton">
-                                НАПИСАТЬ НОВОСТЬ
+                                НАПИСАТЬ СТАТЬЮ
                             </button>
 
                             <button type="button" id="sortPostsButton">
@@ -445,17 +473,17 @@
 <div class="article-modal" id="articleEditorModal" hidden>
     <section class="article-editor-window" role="dialog" aria-modal="true" aria-labelledby="articleEditorTitle">
         <header class="article-window-header">
-            <span>НОВЫЙ ГОРИЗОНТ — НОВОСТЬ</span>
+            <span>НОВЫЙ ГОРИЗОНТ — NEW ARTICLE</span>
             <button type="button" class="article-window-close" id="closeArticleEditor" aria-label="Закрыть">×</button>
         </header>
 
         <form id="articleForm" class="article-editor-content">
-            <h2 id="articleEditorTitle">НОВАЯ НОВОСТЬ</h2>
+            <h2 id="articleEditorTitle">НОВАЯ СТАТЬЯ</h2>
 
-            <label for="articleTitle">ЗАГОЛОВОК НОВОСТИ</label>
-            <input id="articleTitle" name="title" type="text" maxlength="90" placeholder="О чём будет новость?" required>
+            <label for="articleTitle">ЗАГОЛОВОК СТАТЬИ</label>
+            <input id="articleTitle" name="title" type="text" maxlength="90" placeholder="О чём будет твоя статья?" required>
 
-            <label for="articleBody">ТЕКСТ НОВОСТИ</label>
+            <label for="articleBody">ТЕКСТ СТАТЬИ</label>
             <textarea id="articleBody" name="body" rows="10" placeholder="Начни писать здесь..." required></textarea>
 
             <div class="article-upload-grid">
@@ -478,11 +506,11 @@
                 <h3>КАРТОЧКА НА ГЛАВНОЙ СТРАНИЦЕ</h3>
                 <p>Это короткий анонс, который увидят посетители. Полная статья откроется после нажатия «ЧИТАТЬ».</p>
 
-                <input id="articleExcerptLimit" type="number" min="100" max="100" value="100">
+                <input id="articleExcerptLimit" type="number" min="40" max="300" value="140">
 
             
-                <textarea id="articleExcerpt" rows="3" maxlength="100" placeholder="Краткое описание новости..." required></textarea>
-                <div class="article-excerpt-counter"><span id="articleExcerptCount">0</span> / <span id="articleExcerptMax">100</span></div>
+                <textarea id="articleExcerpt" rows="3" maxlength="140" placeholder="Напиши короткое описание статьи..." required></textarea>
+                <div class="article-excerpt-counter"><span id="articleExcerptCount">0</span> / <span id="articleExcerptMax">140</span></div>
 
                 <label for="articleCoverSelect">ФОТО ДЛЯ КАРТОЧКИ</label>
                 <select id="articleCoverSelect">
@@ -505,7 +533,7 @@
 <div class="article-modal" id="articleReaderModal" hidden>
     <article class="article-reader-window" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
         <header class="article-window-header">
-            <span>НОВЫЙ ГОРИЗОНТ — НОВОСТЬ</span>
+            <span>НОВЫЙ ГОРИЗОНТ — ARTICLE</span>
             <button type="button" class="article-window-close" id="closeArticleReader" aria-label="Закрыть">×</button>
         </header>
         <div class="article-reader-content">
@@ -521,7 +549,7 @@
 <!-- НОВЫЙ ГОРИЗОНТ: ПОЧТА И ДРУЗЬЯ -->
 <div class="social-modal" id="socialModal" hidden>
   <section class="social-window" role="dialog" aria-modal="true" aria-labelledby="socialTitle">
-    <header class="social-header"><span id="socialTitle">НОВЫЙ ГОРИЗОНТ — СВЯЗЬ</span><button type="button" id="socialClose" aria-label="Закрыть">×</button></header>
+    <header class="social-header"><span id="socialTitle">НОВЫЙ ГОРИЗОНТ — MAIL & FRIENDS</span><button type="button" id="socialClose" aria-label="Закрыть">×</button></header>
     <nav class="social-tabs" aria-label="Разделы почты">
       <button type="button" class="active" data-social-tab="messages">СООБЩЕНИЯ</button>
       <button type="button" data-social-tab="friends">ДРУЗЬЯ</button>
@@ -563,7 +591,7 @@
     <div class="auth-window">
 
         <div class="auth-header">
-            <span>НОВЫЙ ГОРИЗОНТ — ПРОФИЛЬ</span>
+            <span>НОВЫЙ ГОРИЗОНТ — PROFILE</span>
             <button type="button" id="closeAuth">×</button>
         </div>
 
@@ -614,6 +642,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
+<script src="sections.js"></script>
 
 </body>
 </html>

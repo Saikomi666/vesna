@@ -1,5 +1,22 @@
-/* Навигация Нового Горизонта */
-document.querySelectorAll('.nav [data-nh-page]').forEach(button => button.addEventListener('click', () => nhNavigate(button.dataset.nhPage)));
+/* =========================================
+   НАВИГАЦИЯ
+========================================= */
+
+document.querySelectorAll('.nav button').forEach(button => {
+    button.addEventListener('click', () => {
+        const page = button.dataset.nhPage || 'home';
+        document.querySelectorAll('.nav button').forEach(item => item.classList.toggle('active', item === button));
+        const lower = document.querySelector('.main > .lower');
+        const homeNews = document.querySelector('.main > .nh-home-news');
+        if (lower) lower.hidden = page !== 'home';
+        if (homeNews) homeNews.hidden = page !== 'home';
+        document.querySelectorAll('.main > .nh-page').forEach(item => item.hidden = item.id !== `nh-page-${page}`);
+        if (page === 'home' && typeof loadPublicArticles === 'function') loadPublicArticles();
+        if (typeof window.nhLoadSection === 'function' && page !== 'home') window.nhLoadSection(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
 
 /* =========================================
    ПОЧТА
@@ -25,7 +42,7 @@ if (paintWindow && paintCloseButton) {
     const reopenPaintButton = document.createElement('button');
     reopenPaintButton.type = 'button';
     reopenPaintButton.className = 'paint-reopen';
-    reopenPaintButton.textContent = 'ОТКРЫТЬ ЭКИПАЖ LV–01';
+    reopenPaintButton.textContent = 'ОТКРЫТЬ PAINT CHAT';
     reopenPaintButton.hidden = true;
     paintWindow.parentNode.insertBefore(reopenPaintButton, paintWindow);
 
@@ -140,7 +157,7 @@ document.querySelector('.pin')?.addEventListener('click', () => {
 
 document.querySelector('.info')?.addEventListener('click', () => {
     alert(
-        'НОВЫЙ ГОРИЗОНТ\n\n' +
+        'OUTRIDE\n\n' +
         'Личное пространство в интернете.\n' +
         'Здесь собраны заметки, мысли, приключения и немного хаоса.'
     );
@@ -148,7 +165,7 @@ document.querySelector('.info')?.addEventListener('click', () => {
 
 
 /* =========================================
-   НАСТРОЕНИЕ СООБЩЕСТВА НОВЫЙ ГОРИЗОНТ
+   НАСТРОЕНИЕ СООБЩЕСТВА OUTRIDE
    Учитывается последнее настроение каждого пользователя.
 ========================================= */
 
@@ -217,7 +234,7 @@ function subscribeCommunityMood() {
     }
 
     communityMoodChannel = supabaseClient
-        .channel('nh-community-mood')
+        .channel('outride-community-mood')
         .on('postgres_changes', {
             event: '*', schema: 'public', table: 'nh_community_moods'
         }, () => {
@@ -322,7 +339,7 @@ const sendButton = document.querySelector('#sendMessage');
 const userMessages = document.querySelector('.user-messages');
 const colorButtons = document.querySelectorAll('.colors button');
 
-let selectedChatColor = '#ef9fbd';
+let selectedChatColor = '#a9d21d';
 let selectedMessage = null;
 let activeChatTool = '';
 
@@ -330,7 +347,7 @@ let activeChatTool = '';
 /* ЦВЕТ СООБЩЕНИЙ */
 
 document.querySelector(
-    '.colors button[data-color="#ef9fbd"]'
+    '.colors button[data-color="#a9d21d"]'
 )?.classList.add('selected');
 
 
@@ -347,7 +364,7 @@ function renderPaintMessage(row) {
     nick.addEventListener('click', () => openPublicProfile(row.user_id));
     const bubble = document.createElement('div');
     bubble.className = 'user-message';
-    bubble.style.backgroundColor = row.color || '#ef9fbd';
+    bubble.style.backgroundColor = row.color || '#a9d21d';
     const formatting = row.formatting && typeof row.formatting === 'object' ? row.formatting : {};
     item.dataset.formatting = JSON.stringify(formatting);
     if (formatting.italic) bubble.classList.add('message-italic');
@@ -450,7 +467,7 @@ let paintRealtimeChannel = null;
 function subscribePaintMessages() {
     if (!currentUser) return;
     if (paintRealtimeChannel) supabaseClient.removeChannel(paintRealtimeChannel);
-    paintRealtimeChannel = supabaseClient.channel('nh-paint-chat')
+    paintRealtimeChannel = supabaseClient.channel('outride-paint-chat')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'nh_paint_messages' }, payload => {
             if (payload.eventType === 'INSERT') renderPaintMessage(payload.new);
             if (payload.eventType === 'UPDATE') {
@@ -602,7 +619,7 @@ eraserButton?.addEventListener('click', () => {
 
     eraserButton.style.background = isEraser
         ? '#f2a0a0'
-        : '#ef9fbd';
+        : '#a9d21d';
 });
 
 
@@ -885,7 +902,7 @@ async function applyPaintToolToMessage(item, tool) {
             break;
         }
         case 'Очистить оформление':
-            await persistPaintMessage(item, { formatting: {}, color: '#ef9fbd' }, 'Оформление сброшено');
+            await persistPaintMessage(item, { formatting: {}, color: '#a9d21d' }, 'Оформление сброшено');
             break;
         default:
             setPaintToolMessage('Для этого инструмента выбери соответствующее действие');
@@ -1034,7 +1051,7 @@ const profilePage = document.querySelector('#profilePage');
 const homeButton = document.querySelector('#homeButton');
 
 const mainHomeSections = document.querySelectorAll(
-    '.main > .hero, .main > .nav, .main > .lower'
+    '.main > .hero, .main > .nav, .main > .nh-home-news, .main > .lower, .main > .nh-page'
 );
 
 const authEmailGroup = document.querySelector('#authEmailGroup');
@@ -1054,9 +1071,8 @@ const profileLogout = document.querySelector('#profileLogout');
 const avatarUpload = document.querySelector('#avatarUpload');
 const profileAvatar = document.querySelector('#profileAvatar');
 
-// ВАЖНО: укажи URL и publishable/anon key ИМЕННО ОТ ОТДЕЛЬНОГО Supabase-проекта «Новый Горизонт».
-const NH_SUPABASE_URL = 'ВСТАВЬ_URL_НОВОГО_SUPABASE_ПРОЕКТА';
-const NH_SUPABASE_KEY = 'ВСТАВЬ_PUBLISHABLE_ИЛИ_ANON_KEY_НОВОГО_ПРОЕКТА';
+const NH_SUPABASE_URL = 'https://vvfqsqchzkddonxdoesy.supabase.co';
+const NH_SUPABASE_KEY = 'sb_publishable_VeuJZcBpjDr-FWWy-gSrxQ_53-zxK9Q';
 const supabaseClient = window.supabase.createClient(NH_SUPABASE_URL, NH_SUPABASE_KEY);
 
 let currentUser = null;
@@ -1246,7 +1262,7 @@ function openProfileEditor() {
         modal.innerHTML = `
             <section class="profile-edit-window" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
                 <header class="profile-edit-heading">
-                    <strong id="profileEditTitle">НОВЫЙ ГОРИЗОНТ — EDIT PROFILE</strong>
+                    <strong id="profileEditTitle">OUTRIDE — EDIT PROFILE</strong>
                     <button type="button" id="closeProfileEdit" aria-label="Закрыть">×</button>
                 </header>
                 <div class="profile-edit-content">
@@ -1366,8 +1382,9 @@ registerButton.addEventListener('click', () => {
 });
 
 loginButton.addEventListener('click', () => {
-    authEmailGroup.style.display = 'none';
-
+    authEmailGroup.style.display = 'flex';
+    authEmailGroup.style.flexDirection = 'column';
+    authEmailGroup.style.gap = '10px';
     authTitle.textContent = 'ВХОД В ПРОФИЛЬ';
 });
 
@@ -1552,6 +1569,10 @@ avatarUpload?.addEventListener('change', async () => {
 ========================================= */
 
 registerButton.addEventListener('click', async () => {
+    if (NH_SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+        authStatus.textContent = 'СНАЧАЛА ВСТАВЬ URL НОВОГО ПРОЕКТА SUPABASE В script.js.';
+        return;
+    }
     const nickname = authNickname.value.trim();
     const email = authEmail.value.trim();
     const password = authPassword.value;
@@ -1586,7 +1607,7 @@ registerButton.addEventListener('click', async () => {
                 data: {
                     nickname: nickname
                 },
-                emailRedirectTo: 'http://127.0.0.1:5500/index.html'
+                emailRedirectTo: window.location.origin + window.location.pathname
             }
         });
 
@@ -1605,65 +1626,33 @@ registerButton.addEventListener('click', async () => {
 
 
 /* =========================================
-   ВХОД ПО НИКНЕЙМУ И ПАРОЛЮ
+   ВХОД ПО EMAIL И ПАРОЛЮ (без внешней Edge Function)
 ========================================= */
 
 loginButton.addEventListener('click', async () => {
-    const nickname = authNickname.value.trim();
+    const email = authEmail.value.trim();
     const password = authPassword.value;
-
     authStatus.textContent = '';
-
-    if (nickname.length < 2 || password.length < 8) {
-        authStatus.textContent = 'Проверь никнейм и пароль.';
+    if (NH_SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+        authStatus.textContent = 'СНАЧАЛА ВСТАВЬ URL НОВОГО ПРОЕКТА SUPABASE В script.js.';
         return;
     }
-
+    if (!email.includes('@') || password.length < 8) {
+        authStatus.textContent = 'ВВЕДИ EMAIL И ПАРОЛЬ (НЕ МЕНЕЕ 8 СИМВОЛОВ).';
+        return;
+    }
     loginButton.disabled = true;
-    authStatus.textContent = 'Выполняется вход...';
-
+    authStatus.textContent = 'ВЫПОЛНЯЕТСЯ ВХОД...';
     try {
-        const { data, error } =
-            await supabaseClient.functions.invoke(
-                'login-by-nickname',
-                {
-                    body: {
-                        nickname: nickname,
-                        password: password
-                    }
-                }
-            );
-
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
-
-        if (!data?.access_token || !data?.refresh_token) {
-            throw new Error('Не удалось выполнить вход.');
-        }
-
-        const { data: sessionData, error: sessionError } =
-            await supabaseClient.auth.setSession({
-                access_token: data.access_token,
-                refresh_token: data.refresh_token
-            });
-
-        if (sessionError) throw sessionError;
-
-        await loadUserProfile(sessionData.user);
-
-        authStatus.textContent = 'Вход выполнен успешно!';
-
+        await loadUserProfile(data.user);
         authModal.hidden = true;
-
         openProfile();
-
         authPassword.value = '';
-
     } catch (error) {
-        authStatus.textContent =
-            'Ошибка входа. Проверь никнейм и пароль.';
-
         console.error('Ошибка входа:', error);
-
+        authStatus.textContent = error.message || 'НЕ УДАЛОСЬ ВОЙТИ. ПРОВЕРЬ EMAIL И ПАРОЛЬ.';
     } finally {
         loginButton.disabled = false;
     }
@@ -1738,7 +1727,7 @@ profileLogout?.addEventListener('click', logout);
 
 
 /* =========================================
-   НОВЫЙ ГОРИЗОНТ — СОЗДАНИЕ И ПРОСМОТР СТАТЕЙ
+   OUTRIDE — СОЗДАНИЕ И ПРОСМОТР СТАТЕЙ
 ========================================= */
 
 const articlesList = document.querySelector('#articlesList');
@@ -1904,7 +1893,7 @@ function filterArticlesBySection(section) {
 
     if (folderImage) {
         folderImage.src = isHome ? 'folder.png' : `folder-${section}.png`;
-        folderImage.alt = isHome ? 'Папка НОВЫЙ ГОРИЗОНТ' : `Папка раздела ${section.toUpperCase()}`;
+        folderImage.alt = isHome ? 'Папка OUTRIDE' : `Папка раздела ${section.toUpperCase()}`;
         folderImage.onerror = () => { folderImage.onerror = null; folderImage.src = 'folder.png'; };
     }
 
@@ -2435,7 +2424,7 @@ function createHomeArticleCard(article) {
 
     const category = document.createElement('small');
     category.className = 'article-category';
-    category.textContent = ARTICLE_SECTIONS[article.section]?.title || 'НОВЫЙ ГОРИЗОНТ';
+    category.textContent = ARTICLE_SECTIONS[article.section]?.title || 'OUTRIDE';
 
     const author = document.createElement('small');
     author.textContent = `АВТОР: ${article.author_nickname || 'ПОЛЬЗОВАТЕЛЬ'}`;
@@ -2556,7 +2545,7 @@ async function openArticleReader(articleId) {
     readerTitle.textContent = article.title;
 
     readerMeta.textContent =
-        `${ARTICLE_SECTIONS[article.section]?.title || 'НОВЫЙ ГОРИЗОНТ'} · ` +
+        `${ARTICLE_SECTIONS[article.section]?.title || 'OUTRIDE'} · ` +
         `АВТОР: ${article.author_nickname || 'ПОЛЬЗОВАТЕЛЬ'} · ` +
         new Date(article.created_at).toLocaleDateString('ru-RU');
 
@@ -2750,7 +2739,7 @@ deletePostButton?.addEventListener('click', async () => {
 
 
 /* =========================================
-   НОВЫЙ ГОРИЗОНТ: ДРУЗЬЯ И ЛИЧНЫЕ СООБЩЕНИЯ
+   OUTRIDE: ДРУЗЬЯ И ЛИЧНЫЕ СООБЩЕНИЯ
 ========================================= */
 const socialModal = document.querySelector('#socialModal');
 const socialStatus = document.querySelector('#socialStatus');
@@ -2978,7 +2967,7 @@ function subscribeSocialRealtime() {
 
     if (!currentUser) return;
 
-    const requests = supabaseClient.channel('nh-friend-requests-' + currentUser.id)
+    const requests = supabaseClient.channel('outride-friend-requests-' + currentUser.id)
         .on('postgres_changes', {
             event: '*',
             schema: 'public',
@@ -2988,7 +2977,7 @@ function subscribeSocialRealtime() {
             loadFriendRequests();
         }).subscribe();
 
-    const messages = supabaseClient.channel('nh-private-messages-' + currentUser.id)
+    const messages = supabaseClient.channel('outride-private-messages-' + currentUser.id)
         .on('postgres_changes', {
             event: 'INSERT',
             schema: 'public',
@@ -3021,7 +3010,7 @@ function subscribeSocialRealtime() {
             loadConversations();
         }).subscribe();
 
-    const sent = supabaseClient.channel('nh-private-sent-' + currentUser.id)
+    const sent = supabaseClient.channel('outride-private-sent-' + currentUser.id)
         .on('postgres_changes', {
             event: 'INSERT',
             schema: 'public',
@@ -3048,7 +3037,7 @@ loadPublicArticles();
 
 
 /* =========================================================
-   НОВЫЙ ГОРИЗОНТ ADMIN + ОБЩИЕ УВЕДОМЛЕНИЯ
+   OUTRIDE ADMIN + ОБЩИЕ УВЕДОМЛЕНИЯ
    Доступ только при app_metadata.role === 'admin'.
 ========================================================= */
 let outrideIsAdmin = false;
@@ -3058,21 +3047,21 @@ function outrideBuildAdminUI() {
     if (document.querySelector('#outrideAdminModal')) return;
     const modal = document.createElement('div');
     modal.id = 'outrideAdminModal';
-    modal.className = 'nh-admin-modal';
+    modal.className = 'outride-admin-modal';
     modal.hidden = true;
     modal.innerHTML = `
-      <section class="nh-admin-window" role="dialog" aria-modal="true" aria-labelledby="outrideAdminTitle">
-        <header class="nh-admin-head">
-          <h2 id="outrideAdminTitle">НОВЫЙ ГОРИЗОНТ / ADMIN DESK</h2>
+      <section class="outride-admin-window" role="dialog" aria-modal="true" aria-labelledby="outrideAdminTitle">
+        <header class="outride-admin-head">
+          <h2 id="outrideAdminTitle">OUTRIDE / ADMIN DESK</h2>
           <button type="button" id="outrideAdminClose" aria-label="Закрыть">×</button>
         </header>
-        <nav class="nh-admin-tabs">
-          <button type="button" data-admin-tab="messages">ЭКИПАЖ LV–01</button>
+        <nav class="outride-admin-tabs">
+          <button type="button" data-admin-tab="messages">PAINT CHAT</button>
           <button type="button" data-admin-tab="articles">СТАТЬИ</button>
           <button type="button" data-admin-tab="broadcast">РАССЫЛКА</button>
         </nav>
-        <p class="nh-admin-status" id="outrideAdminStatus" aria-live="polite"></p>
-        <div class="nh-admin-content" id="outrideAdminContent"></div>
+        <p class="outride-admin-status" id="outrideAdminStatus" aria-live="polite"></p>
+        <div class="outride-admin-content" id="outrideAdminContent"></div>
       </section>`;
     document.body.append(modal);
     modal.querySelector('#outrideAdminClose').addEventListener('click', () => modal.hidden = true);
@@ -3105,10 +3094,10 @@ async function outrideAdminTab(tab) {
         if (error) { outrideStatus('Не удалось загрузить чат: ' + error.message); return; }
         outrideStatus(`СООБЩЕНИЙ: ${(data || []).length} · последние 250`);
         (data || []).forEach(row => {
-            const card = outrideEl('article', undefined, 'nh-admin-item');
+            const card = outrideEl('article', undefined, 'outride-admin-item');
             const meta = outrideEl('small', `${row.nickname || 'ПОЛЬЗОВАТЕЛЬ'} · ${row.message_type || 'text'} · ${new Date(row.created_at).toLocaleString('ru-RU')}`);
             const body = outrideEl('p', row.message_type === 'image' ? '[ИЗОБРАЖЕНИЕ]' : row.content);
-            const actions = outrideEl('div', undefined, 'nh-admin-actions');
+            const actions = outrideEl('div', undefined, 'outride-admin-actions');
             const edit = outrideEl('button', 'РЕДАКТИРОВАТЬ');
             const del = outrideEl('button', 'УДАЛИТЬ');
             edit.addEventListener('click', async () => {
@@ -3140,11 +3129,11 @@ async function outrideAdminTab(tab) {
         if (error) { outrideStatus('Не удалось загрузить статьи: ' + error.message); return; }
         outrideStatus(`СТАТЕЙ: ${(data || []).length} · последние 250`);
         (data || []).forEach(article => {
-            const card = outrideEl('article', undefined, 'nh-admin-item');
+            const card = outrideEl('article', undefined, 'outride-admin-item');
             card.append(outrideEl('strong', article.title || 'БЕЗ НАЗВАНИЯ'));
             card.append(outrideEl('small', `Автор: ${article.author_nickname || article.author_id} · ${new Date(article.created_at).toLocaleString('ru-RU')}`));
             card.append(outrideEl('p', article.excerpt || ''));
-            const actions = outrideEl('div', undefined, 'nh-admin-actions');
+            const actions = outrideEl('div', undefined, 'outride-admin-actions');
             const edit = outrideEl('button', 'РЕДАКТИРОВАТЬ');
             const del = outrideEl('button', 'УДАЛИТЬ');
             edit.addEventListener('click', async () => {
@@ -3209,10 +3198,10 @@ async function outrideOpenNotifications() {
     if (!modal) {
         modal = document.createElement('div');
         modal.id = 'outrideNotificationsModal';
-        modal.className = 'nh-admin-modal';
-        modal.innerHTML = `<section class="nh-admin-window" role="dialog" aria-modal="true">
-          <header class="nh-admin-head"><h2>УВЕДОМЛЕНИЯ НОВЫЙ ГОРИЗОНТ</h2><button type="button" id="outrideNoticesClose">×</button></header>
-          <div class="nh-admin-content" id="outrideNoticesList"></div></section>`;
+        modal.className = 'outride-admin-modal';
+        modal.innerHTML = `<section class="outride-admin-window" role="dialog" aria-modal="true">
+          <header class="outride-admin-head"><h2>УВЕДОМЛЕНИЯ OUTRIDE</h2><button type="button" id="outrideNoticesClose">×</button></header>
+          <div class="outride-admin-content" id="outrideNoticesList"></div></section>`;
         document.body.append(modal);
         modal.querySelector('#outrideNoticesClose').addEventListener('click', () => modal.hidden = true);
         modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
@@ -3225,14 +3214,14 @@ async function outrideOpenNotifications() {
     if (error) { list.textContent = 'Не удалось загрузить уведомления. Проверь SQL-настройку таблицы.'; return; }
     if (!data?.length) { list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.'; return; }
     data.forEach(item => {
-        const card = outrideEl('article', undefined, 'nh-admin-item');
+        const card = outrideEl('article', undefined, 'outride-admin-item');
         card.append(outrideEl('strong', item.title), outrideEl('p', item.body), outrideEl('small', new Date(item.created_at).toLocaleString('ru-RU')));
         list.append(card);
     });
 }
 function outrideSubscribeNotifications() {
     if (outrideNoticeChannel) supabaseClient.removeChannel(outrideNoticeChannel);
-    outrideNoticeChannel = supabaseClient.channel('nh-admin-notifications')
+    outrideNoticeChannel = supabaseClient.channel('outride-admin-notifications')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'nh_admin_notifications' }, () => {
           document.querySelector('.trash')?.classList.add('has-admin-notice');
       }).subscribe();
@@ -3247,84 +3236,4 @@ loadUserProfile = async function(user) {
     outrideIsAdmin = user?.app_metadata?.role === 'admin';
     document.querySelector('.trash')?.setAttribute('title', outrideIsAdmin ? 'Админ-панель / уведомления' : 'Уведомления');
     outrideSubscribeNotifications();
-};
-
-/* ===== НОВЫЙ ГОРИЗОНТ: разделы и расширения ===== */
-const nhPageHost=document.querySelector('#nhPageHost');
-let nhCurrentPage='home';
-function nhNode(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
-function nhPage(title,sub){const p=nhNode('section',null,'nh-page'),h=nhNode('header',null,'nh-page-heading');h.append(nhNode('p','МЕЖЗВЁЗДНАЯ МИССИЯ / LV–01','nh-eyebrow'),nhNode('h2',title),nhNode('p',sub||'','nh-page-subtitle'));p.append(h);const back=nhNode('button','← НА ГЛАВНУЮ','nh-back-button');back.onclick=()=>nhNavigate('home');p.append(back);return p;}
-function nhSwitch(page){nhCurrentPage=page;const home=page==='home';document.querySelectorAll('.main > .hero,.main > .nav,.main > .lower').forEach(x=>x.style.display=home?'':'none');nhPageHost.hidden=home;nhPageHost.replaceChildren();document.querySelectorAll('.nav [data-nh-page]').forEach(b=>b.classList.toggle('active',b.dataset.nhPage===page));}
-async function nhNavigate(page){nhSwitch(page);if(page==='home')return;if(page==='information')return nhInformation();if(page==='crew')return nhCrew();if(page==='connection')return nhConnection();if(page==='news')return nhNews();if(page==='clues')return nhClues();if(page==='development')return nhDevelopment();}
-document.querySelectorAll('.nav [data-nh-page]').forEach(b=>b.addEventListener('click',()=>nhNavigate(b.dataset.nhPage)));
-function nhAdminHint(p){if(outrideIsAdmin)p.append(nhNode('p','РЕЖИМ АДМИНИСТРАТОРА. Управление содержимым находится в панели разработчика (иконка корзины).','nh-admin-hint'));}
-async function nhInformation(){const p=nhPage('ИНФОРМАЦИЯ','Справочник миссии и материалы проекта.');nhAdminHint(p);const c=nhNode('div','ЗАГРУЗКА...','nh-wiki-content');p.append(c);nhPageHost.append(p);const {data,error}=await supabaseClient.from('nh_pages').select('*').eq('slug','information').maybeSingle();c.replaceChildren();if(error){c.textContent='Не удалось загрузить информацию.';return;}if(!data){c.textContent='ИНФОРМАЦИЯ ПОКА НЕ ДОБАВЛЕНА.';return;}const text=nhNode('div',data.body||'','nh-wiki-text');c.append(text);(data.image_urls||[]).forEach(url=>{const img=document.createElement('img');img.src=url;img.alt='Иллюстрация';c.append(img);});}
-async function nhCrew(){const p=nhPage('ЭКИПАЖ LV–01','Личные дела участников экспедиции.');nhAdminHint(p);const grid=nhNode('div','ЗАГРУЗКА...','nh-crew-grid');p.append(grid);nhPageHost.append(p);const {data,error}=await supabaseClient.from('nh_crew').select('*').order('sort_order');grid.replaceChildren();if(error){grid.textContent='Не удалось загрузить экипаж.';return;}if(!data?.length){grid.textContent='ЛИЧНЫЕ ДЕЛА ПОКА НЕ ДОБАВЛЕНЫ.';return;}data.forEach(person=>{const card=nhNode('article',null,'nh-crew-card'),portrait=nhNode('div',null,'nh-crew-portrait'),info=nhNode('div',null,'nh-crew-info');if(person.image_url){const img=document.createElement('img');img.src=person.image_url;img.alt=person.name;portrait.append(img);}else portrait.textContent='✦';info.append(nhNode('p','PERSONNEL FILE / LV–01','nh-eyebrow'),nhNode('h3',person.name));[['РОСТ',person.height],['ВЕС',person.weight],['РОД ДЕЯТЕЛЬНОСТИ',person.role]].forEach(([k,v])=>{if(v){const d=nhNode('p',null,'nh-crew-detail');d.append(nhNode('b',k),document.createTextNode(v));info.append(d);}});if(person.song_url){const audio=document.createElement('audio');audio.controls=true;audio.src=person.song_url;audio.className='nh-crew-song';info.append(nhNode('small','ТЕМА ПЕРСОНАЖА'),audio);}card.append(portrait,info);grid.append(card);});}
-function nhConnection(){const p=nhPage('СВЯЗЬ','Зашифрованный канал связи с экипажем.'),box=nhNode('div',null,'nh-connection-terminal');box.append(nhNode('p','SIGNAL LOST // CHANNEL LOCKED','nh-terminal-label'),nhNode('div','▓▒░  ░▒▓  ▒░▓  ░▒░','nh-static'),nhNode('h3','КАНАЛ ЗАКРЫТ'),nhNode('p','Ожидание разрешения центрального узла...'));const keys=nhNode('div',null,'nh-fake-keyboard');'QWERTYUIOPASDFGHJKLZXCVBNM'.split('').forEach(k=>keys.append(nhNode('span',k)));keys.append(nhNode('span','ENTER'),nhNode('span','⌫'));keys.setAttribute('aria-disabled','true');box.append(keys,nhNode('small','INPUT DISABLED / ACCESS DENIED'));p.append(box);nhPageHost.append(p);}
-async function nhNews(){const p=nhPage('НОВОСТИ','Официальные сообщения и журналы экспедиции.');nhAdminHint(p);const list=nhNode('div','ЗАГРУЗКА...','nh-news-list');p.append(list);nhPageHost.append(p);const {data,error}=await supabaseClient.from('nh_articles').select('*').order('created_at',{ascending:false});list.replaceChildren();if(error){list.textContent='Не удалось загрузить новости.';return;}if(!data?.length){list.textContent='НОВОСТЕЙ ПОКА НЕТ.';return;}data.forEach(a=>list.append(createHomeArticleCard(a)));}
-function nhOpenClue(){if(!currentUser){openAuthModal();return;}const overlay=nhNode('div',null,'nh-form-overlay'),form=nhNode('form',null,'nh-form-window'),title=document.createElement('input'),body=document.createElement('textarea'),status=nhNode('p','');form.append(nhNode('h3','НОВАЯ УЛИКА'));title.required=true;title.maxLength=120;title.placeholder='Название улики';body.required=true;body.rows=7;body.maxLength=8000;body.placeholder='Опиши, что удалось обнаружить...';const actions=nhNode('div',null,'nh-form-actions'),cancel=nhNode('button','ОТМЕНА'),send=nhNode('button','ОПУБЛИКОВАТЬ');cancel.type='button';send.type='submit';cancel.onclick=()=>overlay.remove();actions.append(cancel,send);form.append(title,body,actions,status);overlay.append(form);document.body.append(overlay);form.onsubmit=async e=>{e.preventDefault();send.disabled=true;const {error}=await supabaseClient.from('nh_clues').insert({title:title.value.trim(),body:body.value.trim(),author_id:currentUser.id,author_nickname:currentNickname||'УЧАСТНИК',dossier_id:null});send.disabled=false;if(error){status.textContent='ОШИБКА: '+error.message;return;}overlay.remove();nhClues();};}
-async function nhClues(){const p=nhPage('УЛИКИ','Собранные сведения, находки и рассекреченные материалы.'),add=nhNode('button',currentUser?'+ ДОБАВИТЬ УЛИКУ':'ВОЙТИ, ЧТОБЫ ДОБАВИТЬ УЛИКУ','nh-action-button');add.onclick=nhOpenClue;p.append(add);const list=nhNode('div','ЗАГРУЗКА...','nh-clue-list');p.append(list);nhPageHost.append(p);const {data,error}=await supabaseClient.from('nh_clues').select('*').order('created_at',{ascending:false});list.replaceChildren();if(error){list.textContent='Не удалось загрузить улики.';return;}if(!data?.length){list.textContent='УЛИКИ ЕЩЁ НЕ ОБНАРУЖЕНЫ.';return;}data.forEach(clue=>{const card=nhNode('article',null,'nh-clue-card');card.append(nhNode('p',clue.dossier_id?'РАССЕКРЕЧЕНО / SYSTEM':'USER ENTRY','nh-eyebrow'),nhNode('h3',clue.title),nhNode('p',clue.body),nhNode('small',`${clue.author_nickname||'СИСТЕМА'} · ${new Date(clue.created_at).toLocaleString('ru-RU')}`));list.append(card);});}
-function nhSystemError(){const t=nhNode('div',null,'nh-error-toast');t.append(nhNode('strong','ОШИБКА СИСТЕМЫ'),nhNode('span','♥'));document.body.append(t);setTimeout(()=>t.remove(),2600);}
-function nhDevelopment(){const p=nhPage('ОТДЕЛ РАЗРАБОТКИ','Технический терминал. Некоторые материалы скрыты.'),box=nhNode('div',null,'nh-dev-terminal'),form=nhNode('form',null,'nh-code-form'),input=document.createElement('input'),button=nhNode('button','EXECUTE'),output=nhNode('div','AWAITING INPUT...','nh-dev-output');box.append(nhNode('p','// NH SYSTEM ACCESS TERMINAL','nh-dev-comment'),nhNode('p','// ВВЕДИ КОД ДОСТУПА ДЛЯ РАССЕКРЕЧИВАНИЯ ДОСЬЕ','nh-dev-comment'));input.placeholder='ENTER ACCESS CODE';input.maxLength=100;button.type='submit';form.append(input,button);box.append(form,output);p.append(box);nhPageHost.append(p);form.onsubmit=async e=>{e.preventDefault();if(!currentUser){output.textContent='AUTH REQUIRED.';openAuthModal();return;}const code=input.value.trim();if(!code)return;button.disabled=true;output.textContent='CHECKING...';const {data,error}=await supabaseClient.rpc('nh_redeem_code',{p_code:code});button.disabled=false;input.value='';if(error||!data?.ok){nhSystemError();output.textContent='SYSTEM ERROR ♥';return;}output.textContent='ACCESS GRANTED ♥ DOSSIER UNLOCKED.';nhClues();};}
-async function nhUpload(file,folder){if(!file||!currentUser||!outrideIsAdmin)throw new Error('Недостаточно прав.');const name=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=`${folder}/${Date.now()}-${crypto.randomUUID()}-${name}`;const {error}=await supabaseClient.storage.from('nh-media').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return supabaseClient.storage.from('nh-media').getPublicUrl(path).data.publicUrl;}
-function nhAdminField(label,el){const wrap=nhNode('label',null,'nh-admin-field');wrap.append(nhNode('span',label),el);return wrap;}
-async function nhAdminTab(tab){if(!outrideIsAdmin||!currentUser)return;const host=document.querySelector('#outrideAdminContent');if(!host)return;host.replaceChildren();outrideStatus('ЗАГРУЗКА...');document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));
-if(tab==='messages'){const {data,error}=await supabaseClient.from('nh_paint_messages').select('id,nickname,content,message_type').order('created_at',{ascending:false}).limit(250);if(error){outrideStatus(error.message);return;}(data||[]).forEach(row=>{const card=nhNode('article',null,'outride-admin-item');card.append(nhNode('strong',row.nickname||'УЧАСТНИК'),nhNode('p',row.message_type==='image'?'[ИЗОБРАЖЕНИЕ]':row.content));const del=nhNode('button','УДАЛИТЬ');del.onclick=async()=>{if(confirm('Удалить сообщение?')){await supabaseClient.from('nh_paint_messages').delete().eq('id',row.id);loadPaintMessages();nhAdminTab('messages');}};card.append(del);host.append(card);});outrideStatus(`СООБЩЕНИЙ: ${(data||[]).length}`);}
-else if(tab==='news'){const create=nhNode('button','+ НАПИСАТЬ НОВОСТЬ','nh-admin-primary');create.onclick=()=>{document.querySelector('#outrideAdminModal').hidden=true;openArticleEditor();};host.append(create);const {data,error}=await supabaseClient.from('nh_articles').select('*').order('created_at',{ascending:false});if(error){outrideStatus(error.message);return;}(data||[]).forEach(a=>{const card=nhNode('article',null,'outride-admin-item');card.append(nhNode('strong',a.title));const del=nhNode('button','УДАЛИТЬ');del.onclick=async()=>{if(confirm('Удалить новость?')){await supabaseClient.from('nh_articles').delete().eq('id',a.id);loadPublicArticles();nhAdminTab('news');}};card.append(del);host.append(card);});}
-else if(tab==='information'){const {data}=await supabaseClient.from('nh_pages').select('*').eq('slug','information').maybeSingle();const body=document.createElement('textarea');body.rows=12;body.value=data?.body||'';body.placeholder='Текст справочника...';const images=document.createElement('input');images.type='file';images.accept='image/png,image/jpeg,image/webp';images.multiple=true;const save=nhNode('button','СОХРАНИТЬ ИНФОРМАЦИЮ','nh-admin-primary'),status=nhNode('p','');host.append(nhAdminField('ТЕКСТ ИНФОРМАЦИИ',body),nhAdminField('ДОБАВИТЬ ИЗОБРАЖЕНИЯ',images),save,status);save.onclick=async()=>{save.disabled=true;try{const urls=[...(data?.image_urls||[])];for(const f of [...images.files])urls.push(await nhUpload(f,'information'));const {error}=await supabaseClient.from('nh_pages').upsert({slug:'information',title:'Информация',body:body.value,image_urls:urls,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'slug'});if(error)throw error;status.textContent='СОХРАНЕНО.';if(nhCurrentPage==='information')nhInformation();}catch(e){status.textContent='ОШИБКА: '+e.message;}save.disabled=false;};}
-else if(tab==='crew'){const fields={name:document.createElement('input'),height:document.createElement('input'),weight:document.createElement('input'),role:document.createElement('input')};fields.name.placeholder='Имя персонажа';fields.height.placeholder='Рост';fields.weight.placeholder='Вес';fields.role.placeholder='Род деятельности';const image=document.createElement('input');image.type='file';image.accept='image/png,image/webp,image/jpeg';const song=document.createElement('input');song.type='file';song.accept='audio/*';const sort=document.createElement('input');sort.type='number';sort.value='0';const add=nhNode('button','ДОБАВИТЬ ПЕРСОНАЖА','nh-admin-primary'),status=nhNode('p','');Object.entries(fields).forEach(([k,v])=>host.append(nhAdminField(k.toUpperCase(),v)));host.append(nhAdminField('ПОРТРЕТ НА ПРОЗРАЧНОМ ФОНЕ',image),nhAdminField('ПЕСНЯ ПЕРСОНАЖА',song),nhAdminField('ПОРЯДОК',sort),add,status);add.onclick=async()=>{if(!fields.name.value.trim())return status.textContent='УКАЖИ ИМЯ.';add.disabled=true;try{const image_url=image.files[0]?await nhUpload(image.files[0],'crew'):null,song_url=song.files[0]?await nhUpload(song.files[0],'crew-audio'):null;const {error}=await supabaseClient.from('nh_crew').insert({name:fields.name.value.trim(),height:fields.height.value,weight:fields.weight.value,role:fields.role.value,image_url,song_url,sort_order:Number(sort.value)||0});if(error)throw error;status.textContent='ПЕРСОНАЖ ДОБАВЛЕН.';if(nhCurrentPage==='crew')nhCrew();}catch(e){status.textContent='ОШИБКА: '+e.message;}add.disabled=false;};const {data}=await supabaseClient.from('nh_crew').select('*').order('sort_order');(data||[]).forEach(person=>{const row=nhNode('div',person.name,'outride-admin-item'),del=nhNode('button','УДАЛИТЬ');del.onclick=async()=>{if(confirm('Удалить персонажа?')){await supabaseClient.from('nh_crew').delete().eq('id',person.id);nhAdminTab('crew');}};row.append(del);host.append(row);});}
-else if(tab==='codes'){const code=document.createElement('input'),title=document.createElement('input'),body=document.createElement('textarea');code.placeholder='Секретный код';title.placeholder='Название досье';body.placeholder='Содержимое досье...';body.rows=8;const add=nhNode('button','СОЗДАТЬ КОД И ДОСЬЕ','nh-admin-primary'),status=nhNode('p','');host.append(nhAdminField('КОД ДОСТУПА',code),nhAdminField('НАЗВАНИЕ ДОСЬЕ',title),nhAdminField('СОДЕРЖИМОЕ ДОСЬЕ',body),add,status);add.onclick=async()=>{add.disabled=true;const {data,error}=await supabaseClient.rpc('nh_admin_create_code',{p_code:code.value.trim(),p_title:title.value.trim(),p_body:body.value.trim()});add.disabled=false;status.textContent=error||!data?.ok?'НЕ УДАЛОСЬ СОЗДАТЬ КОД.':'КОД СОЗДАН. ОН СРАБОТАЕТ ОДИН РАЗ И ДОБАВИТ ДОСЬЕ В УЛИКИ.';if(!error&&data?.ok){code.value='';title.value='';body.value='';}};}
-else if(tab==='broadcast'){const title=document.createElement('input'),body=document.createElement('textarea'),send=nhNode('button','ОТПРАВИТЬ ВСЕМ');title.placeholder='Заголовок';body.placeholder='Сообщение';send.onclick=async()=>{const {error}=await supabaseClient.from('nh_admin_notifications').insert({title:title.value,body:body.value,author_id:currentUser.id});outrideStatus(error?error.message:'ОТПРАВЛЕНО.');};host.append(title,body,send);}}
-function outrideBuildAdminUI(){if(document.querySelector('#outrideAdminModal'))return;const modal=nhNode('div',null,'outride-admin-modal');modal.id='outrideAdminModal';modal.hidden=true;modal.innerHTML=`<section class="outride-admin-window"><header class="outride-admin-head"><h2>НОВЫЙ ГОРИЗОНТ / DEVELOPER DESK</h2><button id="outrideAdminClose" type="button">×</button></header><nav class="outride-admin-tabs"><button data-admin-tab="messages">ЧАТ</button><button data-admin-tab="news">НОВОСТИ</button><button data-admin-tab="information">ИНФОРМАЦИЯ</button><button data-admin-tab="crew">ЭКИПАЖ</button><button data-admin-tab="codes">КОДЫ / ДОСЬЕ</button><button data-admin-tab="broadcast">РАССЫЛКА</button></nav><p class="outride-admin-status" id="outrideAdminStatus"></p><div class="outride-admin-content" id="outrideAdminContent"></div></section>`;document.body.append(modal);modal.querySelector('#outrideAdminClose').onclick=()=>modal.hidden=true;modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});modal.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>nhAdminTab(b.dataset.adminTab));}
-function outrideOpenAdmin(){if(!currentUser){openAuthModal();return;}if(!outrideIsAdmin){outrideOpenNotifications();return;}outrideBuildAdminUI();document.querySelector('#outrideAdminModal').hidden=false;nhAdminTab('news');}
-const nhOldLoadProfile=loadUserProfile;
-loadUserProfile=async function(user){await nhOldLoadProfile(user);outrideIsAdmin=user?.app_metadata?.role==='admin';const create=document.querySelector('#createPostButton');if(create)create.hidden=!outrideIsAdmin;};
-const nhTrash=document.querySelector('.trash');if(nhTrash){nhTrash.onclick=outrideOpenAdmin;}
-const nhOldOpenProfile=openProfile,nhOldCloseProfile=closeProfile;
-openProfile=function(){nhSwitch('home');nhOldOpenProfile();};
-closeProfile=function(){nhOldCloseProfile();nhSwitch('home');};
-document.querySelector('#createPostButton')?.addEventListener('click',e=>{if(!outrideIsAdmin){e.preventDefault();e.stopImmediatePropagation();alert('Публиковать новости может только администратор.');}},true);
-document.querySelector('#articleExcerptLimit')?.setAttribute('disabled','disabled');
-document.querySelector('#articleExcerptLimit')?.setAttribute('value','100');
-document.querySelector('#articleExcerpt')?.setAttribute('maxlength','100');
-document.querySelector('#articleExcerptMax')?.replaceChildren(document.createTextNode('100'));
-
-/* Обновление общего списка улик в реальном времени. */
-if (typeof supabaseClient !== 'undefined') {
-  supabaseClient.channel('nh-clues-live')
-    .on('postgres_changes',{event:'*',schema:'public',table:'nh_clues'},()=>{
-      if(nhCurrentPage==='clues') nhClues();
-    }).subscribe();
-}
-if (typeof nhTrash !== 'undefined' && nhTrash) {
-  nhTrash.onclick=()=>{
-    if(!currentUser){openAuthModal();return;}
-    if(!outrideIsAdmin){outrideOpenNotifications();return;}
-    outrideBuildAdminUI();
-    document.querySelector('#outrideAdminModal').hidden=false;
-    nhAdminTab('news');
-  };
-}
-
-if (typeof ARTICLE_SECTIONS !== 'undefined') {
-  ARTICLE_SECTIONS.news = {title:'НОВОСТИ',description:'Официальные новости миссии «Новый Горизонт».'};
-}
-if (typeof articleSectionSelect !== 'undefined' && articleSectionSelect) {
-  articleSectionSelect.innerHTML='<option value="news">НОВОСТИ</option>';
-  articleSectionSelect.value='news';
-  articleSectionSelect.disabled=true;
-}
-if (typeof nhTrash !== 'undefined' && nhTrash) {
-  nhTrash.removeEventListener('click', outrideOpenAdmin);
-}
-
-/* Ограничиваем инструменты публикации новостей только администратору даже при повторном открытии профиля. */
-const nhOriginalSetOwnControls = setOwnProfileControlsVisible;
-setOwnProfileControlsVisible = function(isOwn) {
-  nhOriginalSetOwnControls(isOwn);
-  if (!outrideIsAdmin) {
-    ['#createPostButton','#sortPostsButton','#deletePostButton'].forEach(sel=>{
-      const el=document.querySelector(sel); if(el)el.hidden=true;
-    });
-  }
 };
