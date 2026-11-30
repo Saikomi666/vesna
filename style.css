@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-:root{--lime:#a9d21d;--blue:#e7a6c4;--black:#050505;--gray:#555}
+:root{--lime:#ef9fbd;--blue:#d94f89;--black:#050505;--gray:#555;--pink-dark:#a92f67;--pink-light:#ffe2ed}
 *{box-sizing:border-box}
 body{margin:0;background:#555;color:#050505;font-family:'Press Start 2P',monospace}
 button{font-family:inherit;cursor:pointer}
@@ -66,10 +66,10 @@ button{font-family:inherit;cursor:pointer}
 
 
 
-.profile{height:46px;width:169px;background:var(--blue);border:4px solid #000;box-shadow:inset 0 0 0 3px #fff0f6;color:#fff;text-shadow:2px 2px #9b456d;font-size:14px}
+.profile{height:46px;width:169px;background:var(--blue);border:4px solid #000;box-shadow:inset 0 0 0 3px #ffe2ed;color:#fff;text-shadow:2px 2px #9d315f;font-size:14px}
 .layout{display:grid;grid-template-columns:218px minmax(0,1fr) 118px;max-width:1600px;margin:26px auto 0;background:#fff;min-height:calc(100vh - 98px);border-top:2px solid #333}
 .left{border-right:2px solid #050505;position:relative;padding:14px 18px;background:white;min-height:900px}
-.our-tide{text-align:center;font-size:clamp(25px,2.8vw,42px);line-height:1.08;color:#e7a6c4;text-shadow:3px 3px #a84f78,5px 5px #f6cfe0;letter-spacing:-3px;margin:0 0 21px}
+.our-tide{text-align:center;font-size:clamp(25px,2.8vw,42px);line-height:1.08;color:#d94f89;text-shadow:3px 3px #a92f67,5px 5px #ffe2ed;letter-spacing:-3px;margin:0 0 21px}
 .percent{height:85px;border:4px solid #050505;background:var(--lime);box-shadow:inset 0 0 0 3px white;color:white;text-shadow:3px 3px #526c10;display:grid;place-items:center;font-size:39px;letter-spacing:-3px;margin-bottom:11px}
 /* Шесть кнопок выбора настроения */
 .swatches {
@@ -305,11 +305,11 @@ button{font-family:inherit;cursor:pointer}
     image-rendering: pixelated;
 }
 .nav{height:63px;display:flex;align-items:center;justify-content:space-around;gap:26px;padding:0 17px;background:var(--lime);border-bottom:12px solid #555}
-.nav button,.article button{height:47px;flex:1;min-width:0;background:var(--blue);border:4px solid #050505;box-shadow:inset 0 0 0 3px #fff0f6;color:white;text-shadow:2px 2px #9b456d;font-size:clamp(11px,1.55vw,22px);padding:3px}
+.nav button,.article button{height:47px;flex:1;min-width:0;background:var(--blue);border:4px solid #050505;box-shadow:inset 0 0 0 3px #ffe2ed;color:white;text-shadow:2px 2px #9d315f;font-size:clamp(11px,1.55vw,22px);padding:3px}
 .nav button:hover,.article button:hover,.profile:hover{filter:brightness(1.12)}
 .lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:19px;padding:13px 16px 0;background:white}
 .paint{border:5px solid #aaa;box-shadow:0 0 0 2px #ddd;background:#c0c0c0;min-width:0;align-self:start}
-.paint-title{height:32px;background:#b94f7e;color:white;display:flex;align-items:center;padding:4px 5px;font: bold 16px Arial,sans-serif;gap:5px}
+.paint-title{height:32px;background:#07558d;color:white;display:flex;align-items:center;padding:4px 5px;font: bold 16px Arial,sans-serif;gap:5px}
 .paint-icon{font-size:18px}.win-controls{margin-left:auto;display:flex;gap:3px}.win-controls i{font: bold 20px Arial,sans-serif;color:#000;background:#ddd;border:2px outset white;width:24px;height:23px;text-align:center;line-height:17px}
 .paint-menu{height:31px;background:#ddd;font:16px Arial,sans-serif;padding:5px 8px;border-bottom:3px solid #888}
 .paint-main{height:432px;display:grid;grid-template-columns:86px minmax(0,1fr) 17px;grid-template-rows:minmax(0,1fr) 17px;border-top:2px solid white;border-left:2px solid white}
@@ -323,7 +323,7 @@ button{font-family:inherit;cursor:pointer}
 .v-scroll{grid-column:3;grid-row:1;background:#ddd;border:2px outset white;position:relative}.v-scroll:before{content:"▲";font:14px Arial;position:absolute;top:1px;left:0}.v-scroll b{display:block;margin-top:26px;height:148px;background:#ddd;border:2px outset white}
 .h-scroll{grid-column:2;grid-row:2;background:#ddd;border:2px outset white;position:relative}.h-scroll:before{content:"◀";font:12px Arial;position:absolute;left:0}.h-scroll b{display:block;margin-left:20px;width:36%;height:100%;background:#ddd;border:2px outset white}
 .colors{height:49px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:5px 3px;border-top:2px solid white;overflow:hidden}
-.colors i{width:22px;height:22px;border:2px solid #777;background:#111;flex:none}.colors i:nth-of-type(3n){background:#9b2525}.colors i:nth-of-type(3n+1){background:#fff}.colors i:nth-of-type(4n){background:#426c19}.colors i:nth-of-type(5n){background:#4bc6df}.colors i:nth-of-type(7n){background:#8070b1}.colors i:nth-of-type(8n){background:#f5e64c}
+.colors i{width:22px;height:22px;border:2px solid #777;background:#111;flex:none}.colors i:nth-of-type(3n){background:#9b2525}.colors i:nth-of-type(3n+1){background:#fff}.colors i:nth-of-type(4n){background:#426c19}.colors i:nth-of-type(5n){background:#f6b6d0}.colors i:nth-of-type(7n){background:#8070b1}.colors i:nth-of-type(8n){background:#f5e64c}
 .color-pair{width:37px;height:36px;position:relative;flex:none}.color-pair span{position:absolute;width:22px;height:22px;border:2px solid #777;background:#fff}.color-pair span:first-child{left:0;top:0;background:#111;z-index:1}.color-pair span:last-child{right:0;bottom:0}
 .paint-status{height:32px;border-top:2px solid #888;background:#ddd;font:14px Arial,sans-serif;padding:6px 5px;white-space:nowrap;overflow:hidden}.paint-status span{float:right}
 .articles{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -733,7 +733,7 @@ button{font-family:inherit;cursor:pointer}
 #authStatus {
     min-height: 15px;
     margin: 5px 0 0;
-    color: #b94f7e;
+    color: #07558d;
     font-family: Arial, sans-serif;
     font-size: 13px;
     line-height: 1.4;
@@ -754,7 +754,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 /* ==================================
-   ЛИЧНЫЙ КАБИНЕТ OUTRIDE
+   ЛИЧНЫЙ КАБИНЕТ НОВЫЙ ГОРИЗОНТ
 ================================== */
 
 .profile-page[hidden] {
@@ -764,9 +764,9 @@ button{font-family:inherit;cursor:pointer}
 .profile-page {
     min-height: calc(100vh - 72px);
     padding: 45px 25px 70px;
-    background-color: #fff3f8;
+    background-color: #edf4fa;
     background-image:
-        radial-gradient(#efbfd3 1.5px, transparent 1.5px);
+        radial-gradient(#c7dced 1.5px, transparent 1.5px);
     background-size: 20px 20px;
     color: var(--black);
 }
@@ -779,7 +779,7 @@ button{font-family:inherit;cursor:pointer}
     padding: 18px 22px;
     background: var(--lime);
     border: 4px solid var(--black);
-    box-shadow: 6px 6px 0 #e7a6c4;
+    box-shadow: 6px 6px 0 #d94f89;
 
     display: flex;
     align-items: center;
@@ -834,24 +834,24 @@ button{font-family:inherit;cursor:pointer}
     background: white;
     border: 5px solid var(--black);
     box-shadow:
-        9px 9px 0 #e7a6c4,
+        9px 9px 0 #d94f89,
         15px 15px 0 rgba(0, 0, 0, .12);
 }
 
 /* Декоративная полоска */
 
 .profile-card::before {
-    content: "USER DATA / OUTRIDE";
+    content: "USER DATA / НОВЫЙ ГОРИЗОНТ";
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     padding: 12px;
-    background: #f7dce8;
+    background: #dceaf6;
     border-bottom: 3px solid var(--black);
     text-align: center;
     font-size: 9px;
-    color: #9b456d;
+    color: #9d315f;
 }
 
 /* Аватар */
@@ -902,7 +902,7 @@ button{font-family:inherit;cursor:pointer}
     max-width: 100%;
     margin: 5px 0;
     padding: 12px 18px;
-    background: #fff3f8;
+    background: #f0f6fc;
     border: 3px dashed var(--blue);
     font-size: clamp(12px, 2vw, 18px);
     line-height: 1.7;
@@ -957,7 +957,7 @@ button{font-family:inherit;cursor:pointer}
     }
 }
 /* ==========================================
-   НОВЫЙ ДИЗАЙН ЛИЧНОГО ПРОФИЛЯ OUTRIDE
+   НОВЫЙ ДИЗАЙН ЛИЧНОГО ПРОФИЛЯ НОВЫЙ ГОРИЗОНТ
 ========================================== */
 
 .profile-page[hidden] {
@@ -970,8 +970,8 @@ button{font-family:inherit;cursor:pointer}
     min-width: 0;
     min-height: calc(100vh - 72px);
     padding: 30px clamp(12px, 3vw, 38px) 45px;
-    background-color: #fff3f8;
-    background-image: radial-gradient(#efbfd3 1.5px, transparent 1.5px);
+    background-color: #edf4fa;
+    background-image: radial-gradient(#c7dced 1.5px, transparent 1.5px);
     background-size: 20px 20px;
     color: var(--black);
 }
@@ -1112,9 +1112,9 @@ button{font-family:inherit;cursor:pointer}
 .profile-publications h3 {
     margin: 0 0 17px;
     padding: 12px 14px;
-    background: #f7dce8;
+    background: #dceaf6;
     border: 2px solid var(--black);
-    color: #a84f78;
+    color: #a92f67;
     font-size: 10px;
     line-height: 1.8;
 }
@@ -1123,7 +1123,7 @@ button{font-family:inherit;cursor:pointer}
     min-height: 75px;
     padding: 14px;
     margin-bottom: 15px;
-    background: #fff3f8;
+    background: #f5f8fc;
     border: 2px dashed var(--blue);
     color: #333;
     font-family: Arial, sans-serif;
@@ -1141,7 +1141,7 @@ button{font-family:inherit;cursor:pointer}
 .profile-facts li {
     padding: 10px 12px;
     margin-bottom: 7px;
-    background: #fff3f8;
+    background: #f0f6fc;
     border-left: 5px solid var(--lime);
     color: #333;
     font-family: Arial, sans-serif;
@@ -1209,7 +1209,7 @@ button{font-family:inherit;cursor:pointer}
 .profile-posts {
     min-height: 180px;
     padding: 18px;
-    background: #fff3f8;
+    background: #f5f8fc;
     border: 3px dashed var(--blue);
 }
 
@@ -1386,7 +1386,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 /* ==========================================
-   OUTRIDE — ПРОФИЛЬ ПО РЕФЕРЕНСУ
+   НОВЫЙ ГОРИЗОНТ — ПРОФИЛЬ ПО РЕФЕРЕНСУ
 ========================================== */
 
 .profile-page[hidden] {
@@ -1443,7 +1443,7 @@ button{font-family:inherit;cursor:pointer}
     box-shadow: inset 0 0 0 5px white;
     color: white;
     font-size: clamp(12px, 1.5vw, 19px);
-    text-shadow: 2px 2px #9b456d;
+    text-shadow: 2px 2px #9d315f;
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
@@ -1773,14 +1773,14 @@ button{font-family:inherit;cursor:pointer}
 .profile-top h2 {
     max-width: min(100%, 420px);
     padding: 12px 22px;
-   background: #c66b93;
+   background: #5f91c8;
     border: 5px solid var(--blue);
     border-radius: 0;
     box-shadow:
         inset 0 0 0 4px #fff,
         6px 6px 0 var(--blue);
     color: #fff;
-    text-shadow: 2px 2px #9b456d;
+    text-shadow: 2px 2px #9d315f;
     line-height: 1.7;
 }
 
@@ -1933,7 +1933,7 @@ button{font-family:inherit;cursor:pointer}
     clip-path: none !important;
     border: 4px solid #050505 !important;
     border-radius: 0 !important;
-    background: #e7a6c4 !important;
+    background: #d94f89 !important;
     box-shadow: inset 0 0 0 3px #fff, 5px 5px 0 #050505 !important;
     color: #fff;
     font-family: inherit;
@@ -1945,7 +1945,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .avatar-upload:hover {
-    background: #a9d21d !important;
+    background: #ef9fbd !important;
     transform: translateY(-2px);
 }
 
@@ -1974,7 +1974,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .profile-post-tools button:hover {
-    background: #e7a6c4 !important;
+    background: #d94f89 !important;
     transform: translateY(-2px);
 }
 
@@ -1988,7 +1988,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 /* ==========================================
-   OUTRIDE — РЕДАКТОР И ЧТЕНИЕ СТАТЕЙ
+   НОВЫЙ ГОРИЗОНТ — РЕДАКТОР И ЧТЕНИЕ СТАТЕЙ
 ========================================== */
 
 .article-modal[hidden] {
@@ -2071,7 +2071,7 @@ button{font-family:inherit;cursor:pointer}
     color: var(--blue);
     font-size: clamp(15px, 2vw, 22px);
     line-height: 1.7;
-    text-shadow: 2px 2px #f7dce8;
+    text-shadow: 2px 2px #d8e6f7;
 }
 
 .article-editor-content label {
@@ -2107,7 +2107,7 @@ button{font-family:inherit;cursor:pointer}
 .article-editor-content textarea:focus,
 .article-editor-content select:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 2px #f7e0e9;
+    box-shadow: 0 0 0 2px #dce9f8;
 }
 
 .article-upload-grid {
@@ -2186,7 +2186,7 @@ button{font-family:inherit;cursor:pointer}
     gap: 9px;
     margin-top: 7px;
     padding: 17px;
-    background: #fff3f8;
+    background: #f4f7fb;
     border: 4px solid #050505;
     box-shadow: inset 0 0 0 3px #fff;
 }
@@ -2306,7 +2306,7 @@ button{font-family:inherit;cursor:pointer}
 .article-no-cover {
     color: var(--blue);
     font-size: 48px;
-    background: #fff3f8 !important;
+    background: #eef4fb !important;
 }
 
 .article-card-description {
@@ -2464,7 +2464,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .profile-article-item.is-selected {
-    background: #fff3f8;
+    background: #eaf2fb;
     border-color: var(--blue);
     box-shadow: inset 0 0 0 2px white;
 }
@@ -2516,7 +2516,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 /* ==========================================
-   OUTRIDE — ДОРАБОТКИ ПРОФИЛЯ И РАЗДЕЛОВ
+   НОВЫЙ ГОРИЗОНТ — ДОРАБОТКИ ПРОФИЛЯ И РАЗДЕЛОВ
 ========================================== */
 
 /* Кнопка возврата на главную в верхней части профиля */
@@ -2785,7 +2785,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* Выделенное сообщение */
 .message-item.message-selected .user-message {
-    outline: 3px dashed #e7a6c4;
+    outline: 3px dashed #d94f89;
     outline-offset: 4px;
 }
 
@@ -2796,7 +2796,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* Ссылки в сообщениях */
 .message-link {
-    color: #6f3451;
+    color: #7f234d;
     text-decoration: underline;
     overflow-wrap: anywhere;
 }
@@ -2832,7 +2832,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* Выбранный инструмент */
 .toolbar button.active {
-    background: #e7a6c4;
+    background: #d94f89;
     outline: 2px solid #050505;
 }
 
@@ -2886,7 +2886,7 @@ button{font-family:inherit;cursor:pointer}
     background: #f4f4f0;
     color: #050505;
     border: 4px solid #050505;
-    box-shadow: 8px 8px 0 #e7a6c4;
+    box-shadow: 8px 8px 0 #d94f89;
     font-family: 'Press Start 2P', cursive;
     font-size: 9px;
     line-height: 1.8;
@@ -2940,7 +2940,7 @@ button{font-family:inherit;cursor:pointer}
 .sticker-url button {
     padding: 10px 13px;
     border: 3px solid #050505;
-    background: #a9d21d;
+    background: #ef9fbd;
     color: #050505;
     font-family: inherit;
     font-size: 8px;
@@ -2965,7 +2965,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .paint-modal-actions button:last-child {
-    background: #e7a6c4;
+    background: #d94f89;
 }
 
 
@@ -3140,7 +3140,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .message-selected .user-message {
-    outline: 3px dashed #e7a6c4;
+    outline: 3px dashed #d94f89;
     outline-offset: 4px;
 }
 
@@ -3162,13 +3162,13 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .message-link {
-    color: #6f3451;
+    color: #7f234d;
     text-decoration: underline;
     overflow-wrap: anywhere;
 }
 
 .toolbar button.active {
-    background: #e7a6c4;
+    background: #d94f89;
     outline: 2px solid #050505;
 }
 
@@ -3249,7 +3249,7 @@ button{font-family:inherit;cursor:pointer}
     justify-content: space-between;
     gap: 12px;
 
-    background: #a9d21d;
+    background: #ef9fbd;
     border-bottom: 3px solid #050505;
 
     font-family: "Press Start 2P", monospace;
@@ -3303,7 +3303,7 @@ button{font-family:inherit;cursor:pointer}
     min-height: 34px;
     padding: 3px 6px;
     gap: 7px;
-    background: #b94f7e;
+    background: #07558d;
     color: #fff;
     border-bottom: 2px solid #333;
     font: bold 14px Arial, sans-serif;
@@ -3350,7 +3350,7 @@ button{font-family:inherit;cursor:pointer}
     min-height: 42px;
     padding: 9px 14px;
     border: 3px outset #fff;
-    background: #b94f7e;
+    background: #07558d;
     color: #fff;
     font: bold 12px Arial, sans-serif;
     cursor: pointer;
@@ -3527,7 +3527,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 /* ==========================================
-   PAINT TITLE BAR — В СТИЛЕ OUTRIDE
+   PAINT TITLE BAR — В СТИЛЕ НОВЫЙ ГОРИЗОНТ
 ========================================== */
 
 .paint-title {
@@ -3538,7 +3538,7 @@ button{font-family:inherit;cursor:pointer}
     align-items: center;
     gap: 9px;
     padding: 3px 6px;
-    background: var(--blue, #e7a6c4) !important;
+    background: var(--blue, #d94f89) !important;
     color: var(--black, #050505) !important;
     border-bottom: 3px solid var(--black, #050505);
     font: bold 13px Arial, sans-serif;
@@ -3562,7 +3562,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .paint-title .win-controls button {
-    background: var(--lime, #a9d21d);
+    background: var(--lime, #ef9fbd);
     color: var(--black, #050505);
     border: 2px outset #f4f4f4;
 }
@@ -3585,7 +3585,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .toolbar button.active {
-    background: var(--blue, #e7a6c4) !important;
+    background: var(--blue, #d94f89) !important;
     border: 2px inset #555;
     outline: 1px solid var(--black, #050505);
 }
@@ -3600,7 +3600,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .message-item.message-selected {
-    outline: 2px dashed var(--blue, #e7a6c4);
+    outline: 2px dashed var(--blue, #d94f89);
     outline-offset: 3px;
 }
 
@@ -3616,7 +3616,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .user-messages .message-item.message-selected {
-    outline: 2px dashed var(--blue, #e7a6c4);
+    outline: 2px dashed var(--blue, #d94f89);
     outline-offset: 3px;
 }
 
@@ -3709,27 +3709,27 @@ button{font-family:inherit;cursor:pointer}
     }
 }
 
-/* OUTRIDE SOCIAL: ПОЧТА, ДРУЗЬЯ И ЛИЧНЫЕ СООБЩЕНИЯ */
+/* НОВЫЙ ГОРИЗОНТ SOCIAL: ПОЧТА, ДРУЗЬЯ И ЛИЧНЫЕ СООБЩЕНИЯ */
 .social-modal[hidden], .social-panel[hidden] { display:none !important; }
 .social-modal { position:fixed; inset:0; z-index:10050; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.62); }
 .social-window { width:min(940px,96vw); max-height:90vh; overflow:auto; background:#fff; border:6px solid #050505; box-shadow:10px 10px 0 #aaa; color:#050505; font-family:inherit; }
-.social-header { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#e7a6c4; border-bottom:5px solid #050505; font-weight:900; }
+.social-header { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#d94f89; border-bottom:5px solid #050505; font-weight:900; }
 .social-header button { width:34px;height:34px;border:3px solid #050505;background:#fff;font-size:25px;line-height:20px;cursor:pointer; }
-.social-tabs { display:flex; gap:8px; padding:12px; border-bottom:3px dotted #e7a6c4; }
-.social-tabs button,.social-search button,.social-compose button,.social-user-row button,.social-dialog-button { border:3px solid #050505; background:#e7a6c4; padding:9px 12px; font-weight:800; cursor:pointer; box-shadow:3px 3px 0 #aaa; }
+.social-tabs { display:flex; gap:8px; padding:12px; border-bottom:3px dotted #d94f89; }
+.social-tabs button,.social-search button,.social-compose button,.social-user-row button,.social-dialog-button { border:3px solid #050505; background:#d94f89; padding:9px 12px; font-weight:800; cursor:pointer; box-shadow:3px 3px 0 #aaa; }
 .social-tabs button.active { background:#555;color:#fff; }
 .social-content { padding:14px; min-height:300px; }
 .social-panel h3 { margin:8px 0 12px; font-size:15px; }
 .social-columns { display:grid; grid-template-columns:minmax(160px, .75fr) minmax(0,2fr); gap:14px; min-height:390px; }
 .social-dialog-list,.social-chat { border:3px solid #050505; padding:10px; min-width:0; }
-.social-dialog-button { display:block;width:100%;margin:7px 0;text-align:left;background:#fff3f8; }
+.social-dialog-button { display:block;width:100%;margin:7px 0;text-align:left;background:#e8f1fb; }
 .social-chat { display:flex;flex-direction:column; }
-.social-chat-heading { font-weight:900;padding:6px;border-bottom:2px dotted #e7a6c4; }
+.social-chat-heading { font-weight:900;padding:6px;border-bottom:2px dotted #d94f89; }
 .social-chat-messages { flex:1;min-height:220px;max-height:48vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#f5f5f5; }
 .private-message { max-width:80%;padding:8px 10px;border:2px solid #050505;overflow-wrap:anywhere; }
 .private-message p { margin:0 0 5px;white-space:pre-wrap; }
 .private-message small { color:#666;font-size:10px; }
-.private-message.mine { align-self:flex-end;background:#fff3f8; }
+.private-message.mine { align-self:flex-end;background:#e8f1fb; }
 .private-message.theirs { align-self:flex-start;background:#fff; }
 .social-compose,.social-search { display:flex;gap:8px;margin-top:10px; }
 .social-compose input,.social-search input { min-width:0;flex:1;padding:10px;border:2px solid #050505;font:inherit; }
@@ -3752,7 +3752,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 /* =========================================
-   OUTRIDE — ИСПРАВЛЕНИЕ PAINT CHAT
+   НОВЫЙ ГОРИЗОНТ — ИСПРАВЛЕНИЕ PAINT CHAT
 ========================================= */
 
 /* Убираем декоративные полосы прокрутки */
@@ -3810,7 +3810,7 @@ button{font-family:inherit;cursor:pointer}
     margin-bottom: 5px;
 }
 
-/* OUTRIDE — уведомление о новом личном сообщении */
+/* НОВЫЙ ГОРИЗОНТ — уведомление о новом личном сообщении */
 
 .mail.has-unread {
     position: relative;
@@ -4005,7 +4005,7 @@ button{font-family:inherit;cursor:pointer}
     pointer-events: none;
 }
 
-/* OUTRIDE — интерактивные ники и мягкий индикатор новых сообщений */
+/* НОВЫЙ ГОРИЗОНТ — интерактивные ники и мягкий индикатор новых сообщений */
 .mail.has-unread .mail-icon {
     filter: sepia(1) saturate(5) hue-rotate(315deg) brightness(.92);
 }
@@ -4051,7 +4051,7 @@ button{font-family:inherit;cursor:pointer}
     min-width: 0;
     overflow-wrap: anywhere;
     border: 2px solid #050505;
-    background: #fff3f8;
+    background: #e8f1fb;
     padding: 9px;
 }
 .social-dialog-row .social-dialog-button {
@@ -4130,7 +4130,7 @@ button{font-family:inherit;cursor:pointer}
     padding: 7px !important;
     box-sizing: border-box !important;
     border: 2px solid #111 !important;
-    background: #f7e0e9 !important;
+    background: #dce8f4 !important;
     box-shadow: 3px 3px 0 #999 !important;
 }
 #socialConversations .mail-friend-profile {
@@ -4141,8 +4141,8 @@ button{font-family:inherit;cursor:pointer}
     box-sizing: border-box !important;
     padding: 7px 9px !important;
     margin: 0 !important;
-    border: 1px solid #c58aa6 !important;
-    background: #fff3f8 !important;
+    border: 1px solid #7898b8 !important;
+    background: #f5f8fc !important;
     color: #101820 !important;
     font: inherit !important;
     font-weight: 900 !important;
@@ -4169,7 +4169,7 @@ button{font-family:inherit;cursor:pointer}
     padding: 6px 9px !important;
     margin: 0 !important;
     border: 2px solid #111 !important;
-    background: #e7a6c4 !important;
+    background: #d94f89 !important;
     color: #101820 !important;
     font: inherit !important;
     font-size: 11px !important;
@@ -4181,7 +4181,7 @@ button{font-family:inherit;cursor:pointer}
     box-shadow: 2px 2px 0 #999 !important;
 }
 #socialConversations .mail-friend-chat:hover {
-    background: #f1c7d9 !important;
+    background: #a9c7e8 !important;
     transform: translate(-1px, -1px) !important;
 }
 
@@ -4211,7 +4211,7 @@ button{font-family:inherit;cursor:pointer}
 .section-intro h2 {
     margin: 0 0 10px;
     color: var(--blue);
-    text-shadow: 2px 2px #a84f78;
+    text-shadow: 2px 2px #a92f67;
     font-size: clamp(17px, 2vw, 25px);
 }
 .section-intro p {
@@ -4230,7 +4230,7 @@ button{font-family:inherit;cursor:pointer}
     width: 100%;
     height: 50px;
     border: 4px solid #050505;
-    box-shadow: inset 0 0 0 3px #fff0f6;
+    box-shadow: inset 0 0 0 3px #ffe2ed;
     padding: 8px 12px;
     font: 10px 'Press Start 2P', monospace;
     background: #fff;
@@ -4239,7 +4239,7 @@ button{font-family:inherit;cursor:pointer}
     min-height: 50px;
     flex: 1 1 250px;
     border: 4px solid #050505;
-    box-shadow: inset 0 0 0 3px #fff0f6;
+    box-shadow: inset 0 0 0 3px #ffe2ed;
     background: var(--lime);
     color: #fff;
     text-shadow: 2px 2px #526c10;
@@ -4251,7 +4251,7 @@ button{font-family:inherit;cursor:pointer}
 #articlesList.section-mode { width: 100%; }
 .lower.section-page-open #articlesList { width: 100%; }
 .lower.section-page-open .article { min-height: 196px; height: auto; }
-.nav button.active { background: #fff; color: var(--blue); text-shadow: 2px 2px #f6cfe0; }
+.nav button.active { background: #fff; color: var(--blue); text-shadow: 2px 2px #ffe2ed; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 @media (max-width: 760px) {
     .section-actions { flex-direction: column; }
@@ -4266,17 +4266,17 @@ button{font-family:inherit;cursor:pointer}
 }
 
 
-/* OUTRIDE ADMIN DESK */
+/* НОВЫЙ ГОРИЗОНТ ADMIN DESK */
 .trash.has-admin-notice .trash-icon { filter: drop-shadow(0 0 5px #d94c87); }
 .outride-admin-modal { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:16px; background:rgba(0,0,0,.72); }
 .outride-admin-modal[hidden] { display:none !important; }
-.outride-admin-window { width:min(900px,96vw); max-height:90vh; overflow:auto; background:#f4f0f0; border:5px solid #050505; box-shadow:8px 8px 0 #e7a6c4; padding:14px; color:#050505; }
-.outride-admin-head { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#a9d21d; border:3px solid #050505; padding:10px; }
+.outride-admin-window { width:min(900px,96vw); max-height:90vh; overflow:auto; background:#f4f0f0; border:5px solid #050505; box-shadow:8px 8px 0 #d94f89; padding:14px; color:#050505; }
+.outride-admin-head { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#ef9fbd; border:3px solid #050505; padding:10px; }
 .outride-admin-head h2 { font-size:clamp(9px,1.5vw,14px); line-height:1.6; margin:0; }
 .outride-admin-head button { font-size:24px; background:#fff; border:2px solid #050505; }
 .outride-admin-tabs,.outride-admin-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-.outride-admin-tabs button,.outride-admin-actions button,.outride-admin-content > button { background:#e7a6c4; color:#fff; border:3px solid #050505; padding:10px; font:8px 'Press Start 2P',monospace; line-height:1.7; }
-.outride-admin-tabs button.active { background:#a9d21d; color:#050505; }
+.outride-admin-tabs button,.outride-admin-actions button,.outride-admin-content > button { background:#d94f89; color:#fff; border:3px solid #050505; padding:10px; font:8px 'Press Start 2P',monospace; line-height:1.7; }
+.outride-admin-tabs button.active { background:#ef9fbd; color:#050505; }
 .outride-admin-status { font:12px Arial,sans-serif; min-height:18px; }
 .outride-admin-content { display:grid; gap:10px; }
 .outride-admin-item { background:#fff; border:3px solid #050505; padding:12px; overflow-wrap:anywhere; }
@@ -4288,7 +4288,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 /* ==========================================
-   OUTRIDE — ДОРАБОТКА АДАПТАЦИИ ДЛЯ ТЕЛЕФОНОВ
+   НОВЫЙ ГОРИЗОНТ — ДОРАБОТКА АДАПТАЦИИ ДЛЯ ТЕЛЕФОНОВ
 ========================================== */
 @media (max-width: 720px) {
     html, body {
@@ -4610,7 +4610,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 /* =====================================================
-   OUTRIDE — MOBILE EXPERIENCE (redesigned)
+   НОВЫЙ ГОРИЗОНТ — MOBILE EXPERIENCE (redesigned)
    Desktop layout remains unchanged.
 ===================================================== */
 @media (max-width: 720px) {
@@ -4662,7 +4662,7 @@ button{font-family:inherit;cursor:pointer}
   .nav button {
     width:100%; min-width:0; height:42px; min-height:42px;
     padding:3px; font-size:clamp(10px,3vw,13px);
-    border-width:3px; box-shadow:inset 0 0 0 2px #fff0f6;
+    border-width:3px; box-shadow:inset 0 0 0 2px #ffe2ed;
   }
 
   .lower {
@@ -4675,7 +4675,7 @@ button{font-family:inherit;cursor:pointer}
   }
   .paint-title {
     height:42px; min-height:42px; padding:5px 8px; gap:7px;
-    background:#e7a6c4; color:#07111b;
+    background:#d94f89; color:#07111b;
   }
   .paint-title-waves { width:25px; height:24px; object-fit:contain; }
   .paint-title-text { font-size:clamp(10px,3.2vw,13px); font-weight:900; }
@@ -4764,7 +4764,7 @@ button{font-family:inherit;cursor:pointer}
   .loader { width:46px; height:46px; }
 }
 
-/* OUTRIDE mobile refinement: compact hero and less dominant tool palette */
+/* НОВЫЙ ГОРИЗОНТ mobile refinement: compact hero and less dominant tool palette */
 @media (max-width: 720px) {
   .hero {
     height: 104px !important;
@@ -4793,9 +4793,56 @@ button{font-family:inherit;cursor:pointer}
   .loader { width: 30px !important; height: 30px !important; }
 }
 
-/* НОВЫЙ ГОРИЗОНТ — дополнительные разделы, поверх исходного OUTRIDE-макета */
-.nh-page{background:#f8edf2;border:5px solid #050505;box-shadow:8px 8px 0 #e7a6c4;padding:clamp(16px,3vw,34px);min-height:520px;margin:18px 0}
-.nh-page[hidden]{display:none!important}.nh-page-head{border-bottom:4px dotted #b94f7e;padding-bottom:18px;margin-bottom:24px}.nh-page-head p{font-size:10px;color:#b94f7e;letter-spacing:2px}.nh-page-head h2{font-size:clamp(22px,4vw,42px);margin:10px 0;color:#050505}.nh-page-head span{font-size:10px;color:#805267}.nh-info-content,.nh-contact-terminal,.nh-console,.nh-clue-card,.nh-news-card,.nh-crew-card{background:#fff;border:4px solid #050505;box-shadow:5px 5px 0 #e7a6c4;padding:18px;margin-bottom:16px}.nh-crew-grid,.nh-news-grid,.nh-clues-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.nh-crew-card img,.nh-news-card img{width:100%;max-height:250px;object-fit:cover}.nh-crew-card h3,.nh-news-card h3,.nh-clue-card h3{margin:10px 0;color:#b94f7e}.nh-contact-terminal{background:#1b1018;color:#ffc9df;text-align:center;padding:30px}.nh-noise{font: bold clamp(24px,5vw,48px) monospace;letter-spacing:5px;text-shadow:2px 0 #e7a6c4,-2px 0 #b94f7e}.nh-noise small,.nh-noise i{display:block;font:12px monospace;margin:14px}.nh-fake-keys{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:24px}.nh-fake-keys span{border:1px solid #e7a6c4;padding:7px 10px;font:12px monospace}.nh-contact-terminal>p{font-size:10px;color:#ffc9df}.nh-clue-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.nh-clue-actions button,.nh-console button{background:#e7a6c4;border:3px solid #050505;padding:12px 16px;font-weight:bold;cursor:pointer}.nh-console{padding:0;background:#171017;color:#f8c5da}.nh-console-top{background:#4b2038;padding:12px;display:flex;justify-content:space-between;font:11px monospace}.nh-console form{padding:22px;font:13px monospace}.nh-console form>div{display:flex;gap:8px}.nh-console input{flex:1;min-width:0;padding:12px;border:2px solid #e7a6c4}.nh-console output{display:block;margin-top:18px;white-space:pre-wrap}.nh-error{color:#ff9ebf;font-weight:bold}.nh-admin-tools{margin:12px 0}.nh-admin-tools button{background:#e7a6c4;border:2px solid #050505;padding:8px;margin:4px;cursor:pointer}
-@media(max-width:700px){.nh-page{padding:14px}.nh-clue-actions{display:block}.nh-console form>div{flex-direction:column}}
-
-.nh-home-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.nh-home-news[hidden]{display:none}.nh-home-head{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:3px dotted #b94f7e;padding:10px 0;font-size:12px}.nh-home-head span{color:#b94f7e}.nh-home-card{background:#fff;border:4px solid #050505;box-shadow:4px 4px 0 #e7a6c4;padding:12px;min-width:0}.nh-home-card img{width:100%;height:130px;object-fit:cover}.nh-home-card small{color:#9b456d}.nh-home-card h3{font-size:13px}.nh-home-card p{font-size:11px;line-height:1.6}@media(max-width:700px){.nh-home-news{grid-template-columns:1fr}}
+/* НОВЫЙ ГОРИЗОНТ — РОЗОВЫЕ РАЗДЕЛЫ */
+.nh-page-host{background:#fff;min-height:650px;padding:28px;grid-column:2}
+.nh-page{max-width:1120px;margin:0 auto}
+.nh-page-heading{padding:24px;border:4px solid #050505;background:linear-gradient(135deg,#ffe5ef,#f4a8c5);box-shadow:8px 8px 0 #a92f67;margin-bottom:24px}
+.nh-eyebrow{font-size:9px;letter-spacing:1px;color:#8f2855}
+.nh-page-heading h2{font-size:clamp(18px,3vw,30px);line-height:1.6;margin:12px 0}
+.nh-page-subtitle{font-size:10px;line-height:2}
+.nh-back-button,.nh-action-button,.nh-admin-primary{background:#d94f89;color:#fff;border:3px solid #050505;padding:12px 16px;box-shadow:inset 0 0 0 2px #ffd9e7;font:10px 'Press Start 2P';margin:0 0 22px}
+.nh-admin-hint{background:#fff0f6;border:2px dashed #d94f89;padding:12px;font-size:9px;line-height:2}
+.nh-wiki-content{background:#fffafd;border:3px solid #111;padding:24px;display:grid;gap:20px;line-height:2;font-size:11px}
+.nh-wiki-content img{max-width:100%;height:auto;object-fit:contain;justify-self:start;border:2px solid #f1a9c5}
+.nh-wiki-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.nh-crew-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.nh-crew-card{display:grid;grid-template-columns:minmax(100px,40%) 1fr;gap:14px;align-items:end;background:#fff3f8;border:3px solid #111;padding:14px;box-shadow:5px 5px 0 #e7a0bd}
+.nh-crew-portrait{height:270px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(#fff,#f8c5d9);border:2px solid #111}
+.nh-crew-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.nh-crew-info h3{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.nh-crew-detail{font:9px/2 Arial,sans-serif;overflow-wrap:anywhere}
+.nh-crew-detail b{display:block;font:8px 'Press Start 2P';color:#a92f67;margin-bottom:4px}
+.nh-crew-song{width:100%;margin-top:8px}
+.nh-connection-terminal{position:relative;overflow:hidden;min-height:470px;padding:35px;background:#1a0611;color:#ff9bc3;border:5px solid #050505;box-shadow:8px 8px 0 #a92f67;text-align:center}
+.nh-connection-terminal:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,130,180,.12) 4px 5px);animation:nhFlicker .12s infinite}
+@keyframes nhFlicker{50%{opacity:.55}}
+.nh-terminal-label,.nh-connection-terminal p,.nh-connection-terminal h3,.nh-static,.nh-fake-keyboard{position:relative;z-index:1}
+.nh-static{font-size:clamp(20px,5vw,45px);margin:65px 0;color:#ffb6d2;animation:nhGlitch .8s infinite}
+@keyframes nhGlitch{0%,100%{transform:translateX(0)}30%{transform:translateX(3px)}65%{transform:translateX(-2px)}}
+.nh-fake-keyboard{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;max-width:560px;margin:35px auto}
+.nh-fake-keyboard span{padding:10px;border:2px solid #8e3158;background:#3a1026;color:#ffb6d2;opacity:.5}
+.nh-news-list,.nh-clue-list{display:grid;gap:16px;margin-top:22px}
+.nh-clue-card{padding:20px;border:3px solid #111;background:#fff5f9;box-shadow:5px 5px 0 #e5a0bc}
+.nh-clue-card h3{font-size:13px;line-height:1.8}
+.nh-clue-card p:not(.nh-eyebrow){font:14px/1.7 Arial,sans-serif;white-space:pre-wrap}
+.nh-clue-card small{font-size:8px;color:#8e3158}
+.nh-dev-terminal{background:#210817;color:#ff9bc5;border:4px solid #050505;padding:28px;box-shadow:8px 8px 0 #a92f67;min-height:380px}
+.nh-dev-comment{font:10px/2.1 monospace;color:#e67ba8}
+.nh-code-form{display:flex;gap:10px;margin:35px 0}
+.nh-code-form input{flex:1;min-width:0;background:#10030b;border:2px solid #bd4d7e;color:#ffc1d9;padding:14px;font:12px monospace}
+.nh-code-form button{background:#c64c83;color:#fff;border:3px solid #050505;padding:12px;font:10px 'Press Start 2P'}
+.nh-dev-output{padding:18px;border:1px dashed #bd4d7e;min-height:65px;font:12px/1.8 monospace;overflow-wrap:anywhere}
+.nh-error-toast{position:fixed;z-index:10000;right:24px;top:24px;background:#ffe4ef;color:#9e2858;border:4px solid #050505;box-shadow:6px 6px 0 #a92f67;padding:18px;display:grid;gap:10px;text-align:center;font-size:10px}
+.nh-error-toast span{font-size:25px}
+.nh-form-overlay{position:fixed;inset:0;z-index:9998;background:#1d0614cc;display:grid;place-items:center;padding:18px}
+.nh-form-window{width:min(600px,100%);background:#fff4f8;border:4px solid #050505;box-shadow:8px 8px 0 #a92f67;padding:22px;display:grid;gap:12px}
+.nh-form-window h3{font-size:13px}
+.nh-form-window input,.nh-form-window textarea,.nh-admin-field input,.nh-admin-field textarea{width:100%;padding:12px;border:2px solid #111;background:#fff;font:12px Arial,sans-serif}
+.nh-form-actions{display:flex;justify-content:flex-end;gap:10px}
+.nh-form-actions button{background:#d94f89;color:#fff;border:3px solid #111;padding:10px;font:9px 'Press Start 2P'}
+.nh-admin-field{display:grid;gap:8px;margin:12px 0;font-size:9px;line-height:1.8}
+.nh-admin-field span{color:#a92f67}
+.nh-admin-primary{margin-top:12px}
+.outride-admin-tabs{flex-wrap:wrap}
+.outride-admin-tabs button{font-size:8px}
+@media(max-width:900px){.nh-page-host{grid-column:1/-1;padding:16px}.nh-crew-card{grid-template-columns:1fr}.nh-crew-portrait{height:260px}.nh-code-form{flex-direction:column}.nav{height:auto;min-height:63px;padding:10px;gap:8px}.nav button{min-width:130px}}

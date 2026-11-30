@@ -269,3 +269,52 @@ do $$ begin alter publication supabase_realtime add table public.nh_paint_messag
 do $$ begin alter publication supabase_realtime add table public.nh_private_messages; exception when duplicate_object then null; when others then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.nh_friend_requests; exception when duplicate_object then null; when others then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.nh_community_moods; exception when duplicate_object then null; when others then null; end $$;
+
+-- НОВЫЙ ГОРИЗОНТ: дополнительные поля и строгие права.
+alter table public.nh_pages add column if not exists image_urls text[] not null default '{}';
+
+-- Новости создаёт и редактирует только администратор.
+drop policy if exists "nh articles own insert" on public.nh_articles;
+drop policy if exists "nh articles own update" on public.nh_articles;
+drop policy if exists "nh articles own delete" on public.nh_articles;
+drop policy if exists "nh admin manages articles" on public.nh_articles;
+create policy "nh admin manages articles" on public.nh_articles
+for all to authenticated using (public.nh_is_admin()) with check (public.nh_is_admin());
+
+-- Улики доступны для чтения всем, добавление — только вошедшим участникам.
+drop policy if exists "authenticated adds clues" on public.nh_clues;
+drop policy if exists "nh authenticated adds clues" on public.nh_clues;
+create policy "nh authenticated adds clues" on public.nh_clues
+for insert to authenticated with check (auth.uid() = author_id and dossier_id is null);
+
+do $$ begin alter publication supabase_realtime add table public.nh_dossiers; exception when duplicate_object then null; when others then null; end $$;
+
+-- Безопасное одноразовое погашение кода: блокируем строку на время транзакции.
+create or replace function public.nh_redeem_code(p_code text)
+returns jsonb language plpgsql security definer set search_path=public, extensions as $$
+declare
+  c public.nh_access_codes%rowtype;
+  d public.nh_dossiers%rowtype;
+  nick text;
+begin
+  if auth.uid() is null then return jsonb_build_object('ok',false); end if;
+  select * into c
+  from public.nh_access_codes
+  where is_active and code_hash=crypt(trim(coalesce(p_code,'')),code_hash)
+  limit 1
+  for update;
+  if c.id is null then return jsonb_build_object('ok',false); end if;
+
+  update public.nh_access_codes set is_active=false where id=c.id and is_active;
+  if not found then return jsonb_build_object('ok',false); end if;
+
+  select nickname into nick from public.nh_profiles where id=auth.uid();
+  insert into public.nh_dossiers(title,body,unlocked_by,unlocked_by_nickname)
+  values(c.title,c.body,auth.uid(),nick) returning * into d;
+  insert into public.nh_clues(title,body,author_id,author_nickname,dossier_id)
+  values(d.title,d.body,auth.uid(),coalesce(nick,'СИСТЕМА'),d.id);
+  return jsonb_build_object('ok',true,'dossier_id',d.id);
+end;
+$$;
+revoke all on function public.nh_redeem_code(text) from public;
+grant execute on function public.nh_redeem_code(text) to authenticated;
