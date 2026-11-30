@@ -1,29 +1,648 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#d94c87"><title>НОВЫЙ ГОРИЗОНТ // LV–01</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="topbar"><a class="brand" href="#home" aria-label="Новый горизонт">НОВЫЙ<br><b>ГОРИЗОНТ</b><span>✦</span></a><div class="top-status"><i></i> СИСТЕМА АКТИВНА <small>LV–01</small></div><div class="top-actions"><button id="mailBtn" class="ghost" title="Сообщения">✉</button><button id="accountBtn" class="pixel-btn">ВОЙТИ</button></div></header>
-<div class="shell"><aside class="side"><div class="side-stamp">LV<br><strong>01</strong></div><div class="side-label">ПРОТОКОЛ ДОСТУПА</div><div class="side-meter"><span></span></div><p class="side-note">НЕ ВСЕ ДВЕРИ<br>ДОЛЖНЫ БЫТЬ<br>ОТКРЫТЫ.</p><div class="side-bottom">N.H. / 2026<br>EST. UNKNOWN</div></aside>
-<main class="main"><section class="hero" id="home"><div class="hero-grid"></div><div class="hero-copy"><p class="eyebrow">АРХИВ НЕИЗВЕСТНОГО · СЕКТОР LV–01</p><h1>НОВЫЙ<br><em>ГОРИЗОНТ</em></h1><p class="hero-sub">Точка входа обнаружена. Данные ожидают изучения.</p><div class="hero-coordinates">55° 45' 00" N <span>///</span> 37° 37' 00" E</div></div><div class="orbit"><div class="orbit-core">LV<br>01</div><span class="orbit-tag">SIGNAL / 001</span></div><div class="hero-foot">ЗАПИСЬ 001 <span>НЕИЗВЕСТНЫЙ ИСТОЧНИК</span></div></section>
-<nav class="nav" aria-label="Основные разделы"><button data-page="info">ИНФОРМАЦИЯ</button><button data-page="crew">ЭКИПАЖ</button><button data-page="contact">СВЯЗЬ</button><button data-page="news">НОВОСТИ</button><button data-page="clues">УЛИКИ</button><button data-page="dev">РАЗРАБОТКА</button></nav>
-<section class="home-content" id="homeContent"><div class="section-heading"><div><p class="eyebrow">LATEST TRANSMISSIONS</p><h2>ПОСЛЕДНИЕ НОВОСТИ</h2></div><span class="counter" id="newsCounter">00 / 00</span></div><div class="news-grid" id="homeNews"><article class="empty-card">ОЖИДАНИЕ ПЕРВОЙ ПЕРЕДАЧИ...</article></div><section class="paint" id="paintPanel"><header class="window-bar"><span>▣</span> PAINT CHAT — ЭКИПАЖ LV–01 <span class="window-state">LIVE CONNECTION</span></header><div class="paint-layout"><aside class="paint-tools"><span>✥</span><span>▧</span><span>✎</span><span>⌕</span><span>♡</span></aside><div class="chat-feed" id="chatFeed"><div class="chat-placeholder">КАНАЛ ОТКРЫТ.<br>ОЖИДАЕМ СООБЩЕНИЯ ЭКИПАЖА...</div></div></div><form class="chat-compose" id="chatForm"><input id="chatInput" maxlength="300" placeholder="Оставить сообщение экипажу..." autocomplete="off" disabled><button class="pixel-btn" type="submit">SEND ↗</button></form><footer class="paint-foot">PAINT CHAT / LV–01 <span>ENCRYPTION: ACTIVE</span></footer></section></section>
-<section class="page" id="page-info" hidden><div class="page-head"><p class="eyebrow">DATABASE / 01</p><h2>ИНФОРМАЦИЯ</h2><p>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</p></div><article class="wiki" id="infoContent"><p class="muted">Информация пока не добавлена.</p></article></section>
-<section class="page" id="page-crew" hidden><div class="page-head"><p class="eyebrow">PERSONNEL FILES / 02</p><h2>ЭКИПАЖ</h2><p>ЛИЧНЫЕ ДЕЛА УЧАСТНИКОВ LV–01</p></div><div class="crew-grid" id="crewGrid"><p class="muted">ДАННЫЕ О СОСТАВЕ ЭКИПАЖА ОТСУТСТВУЮТ.</p></div></section>
-<section class="page" id="page-contact" hidden><div class="page-head"><p class="eyebrow">SIGNAL LOST / 03</p><h2>СВЯЗЬ</h2><p>ВХОДЯЩИЙ КАНАЛ ВРЕМЕННО ЗАБЛОКИРОВАН</p></div><div class="locked-terminal"><div class="static-screen"><div class="scanlines"></div><div class="signal-noise">NO SIGNAL<br><small>CHANNEL LOCKED</small></div><div class="signal-code">ERR_03 // RETRY LATER</div></div><div class="terminal-keyboard" id="fakeKeyboard"></div><div class="locked-label">⌁ ДОСТУП К КАНАЛУ ЗАКРЫТ ⌁</div></div></section>
-<section class="page" id="page-news" hidden><div class="page-head"><p class="eyebrow">PUBLIC ARCHIVE / 04</p><h2>НОВОСТИ</h2><p>ОФИЦИАЛЬНЫЕ ПУБЛИКАЦИИ АДМИНИСТРАТОРА</p></div><div id="allNews" class="all-news"></div></section>
-<section class="page" id="page-clues" hidden><div class="page-head"><p class="eyebrow">COMMUNITY EVIDENCE / 05</p><h2>УЛИКИ</h2><p>СОБРАННЫЕ СВИДЕТЕЛЬСТВА И РАСКРЫТЫЕ ДОСЬЕ</p></div><div class="clue-actions"><p>Каждый участник может оставить найденную улику. Досье, открытые через систему разработки, появляются здесь автоматически.</p><button id="addClueBtn" class="pixel-btn">+ ДОБАВИТЬ УЛИКУ</button></div><div id="cluesList" class="clue-list"></div></section>
-<section class="page" id="page-dev" hidden><div class="page-head dev-head"><p class="eyebrow">DEVELOPER CONSOLE / 06</p><h2>РАЗРАБОТКА</h2><p>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</p></div><div class="dev-console"><div class="console-top"><span>● ● ●</span><span>LV01://ACCESS_TERMINAL</span><span>SECURE</span></div><div class="console-body"><p class="console-line">&gt; INITIALIZING ARCHIVE...</p><p class="console-line dim">&gt; WAITING FOR AUTHORIZATION CODE_</p><form id="codeForm"><label for="accessCode">ACCESS_CODE =</label><div class="code-row"><input id="accessCode" autocomplete="off" spellcheck="false" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div></form><div id="codeResult" aria-live="polite"></div></div></div></section>
-</main><aside class="right-rail"><div class="rail-mark">N<br>H</div><span>HORIZON PROJECT</span><div class="rail-line"></div><span>LV–01</span></aside></div>
-<footer class="site-footer"><span>НОВЫЙ ГОРИЗОНТ © 2026</span><span>СИГНАЛ СТАБИЛЕН <i></i></span><span>ВСЕ ДАННЫЕ ЗАЩИЩЕНЫ</span></footer>
 
-<div class="modal" id="authModal" hidden><section class="modal-window"><header class="modal-title">USER AUTHENTICATION <button data-close="authModal">×</button></header><div class="modal-body"><h3 id="authHeading">ВХОД В СИСТЕМУ</h3><label>НИКНЕЙМ ПРИ РЕГИСТРАЦИИ / EMAIL ПРИ ВХОДЕ</label><input id="authNick" maxlength="24" placeholder="Ваше имя"><label id="emailLabel">EMAIL</label><input id="authEmail" type="email" placeholder="email@example.com"><label>ПАРОЛЬ</label><input id="authPassword" type="password" placeholder="Минимум 8 символов"><div class="modal-actions"><button id="loginBtn" class="pixel-btn">ВОЙТИ</button><button id="registerBtn" class="pixel-btn secondary">РЕГИСТРАЦИЯ</button></div><p id="authStatus" class="status"></p><button type="button" id="logoutBtn" class="pixel-btn secondary" hidden>ВЫЙТИ ИЗ АККАУНТА</button></div></section></div>
-<div class="modal" id="editorModal" hidden><section class="modal-window wide"><header class="modal-title"><span id="editorHeading">НОВАЯ ЗАПИСЬ</span><button data-close="editorModal">×</button></header><form id="editorForm" class="modal-body"><input type="hidden" id="editId"><label>ЗАГОЛОВОК</label><input id="entryTitle" required maxlength="140"><label>ТЕКСТ</label><textarea id="entryBody" rows="9" required></textarea><label>ИЗОБРАЖЕНИЯ (URL, по одному на строку)</label><textarea id="entryImages" rows="3" placeholder="https://..."></textarea><div id="editorExtra"></div><button class="pixel-btn" type="submit">СОХРАНИТЬ</button><p class="status" id="editorStatus"></p></form></section></div>
-<div class="modal" id="detailModal" hidden><article class="modal-window wide"><header class="modal-title"><span>ARCHIVE RECORD</span><button data-close="detailModal">×</button></header><div class="modal-body" id="detailBody"></div></article></div>
-<div class="modal" id="adminModal" hidden><section class="modal-window admin-window"><header class="modal-title">DEVELOPER / ADMIN DESK <span><button type="button" id="adminLogout">ВЫЙТИ</button> <button data-close="adminModal">×</button></span></header><div class="admin-tabs"><button data-admin="news">НОВОСТИ</button><button data-admin="info">ИНФОРМАЦИЯ</button><button data-admin="crew">ЭКИПАЖ</button><button data-admin="codes">КОДЫ ДОСТУПА</button></div><div class="modal-body" id="adminBody"></div></section></div>
-<div class="modal" id="clueModal" hidden><section class="modal-window"><header class="modal-title">НОВАЯ УЛИКА <button data-close="clueModal">×</button></header><form id="clueForm" class="modal-body"><label>НАЗВАНИЕ</label><input id="clueTitle" maxlength="140" required><label>ОПИСАНИЕ</label><textarea id="clueBody" rows="7" required></textarea><button class="pixel-btn">ОПУБЛИКОВАТЬ УЛИКУ</button><p class="status" id="clueStatus"></p></form></section></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script>
-</body></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НОВЫЙ ГОРИЗОНТ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="wordmark">
+        НОВЫЙ ГОРИЗОНТ
+        <img src="waves.png" alt="Лого" class="waves">
+    </div>
+
+    <div class="top-right">
+        <button class="mail" type="button" aria-label="Почта">
+            <img src="mail.png" alt="Письмо" class="mail-icon">
+        </button>
+
+        <button class="profile" id="profileButton" type="button">
+            ПРОФИЛЬ
+        </button>
+
+        <button class="top-logout" id="topLogoutButton" type="button" hidden>
+            ВЫЙТИ
+        </button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+    <aside class="left">
+
+        <div class="our-tide">OUR<br>TIDE</div>
+
+        <div class="percent" aria-live="polite" title="Среднее настроение сообщества">—%</div>
+
+        <div class="swatches" aria-label="Выбор настроения">
+            <button type="button" data-level="1" aria-label="Очень плохое настроение" title="Очень плохое"></button>
+            <button type="button" data-level="2" aria-label="Плохое настроение" title="Плохое"></button>
+            <button type="button" data-level="3" aria-label="Нейтральное настроение" title="Нейтральное"></button>
+            <button type="button" data-level="4" aria-label="Хорошее настроение" title="Хорошее"></button>
+            <button type="button" data-level="5" aria-label="Очень хорошее настроение" title="Очень хорошее"></button>
+            <button type="button" data-level="6" aria-label="Отличное настроение" title="Отличное"></button>
+        </div>
+
+        <p class="side-text">
+            ТУТ Я НЕ<br>
+            ПРИДУМАЛА<br>
+            ЧТО<br>
+            СДЕЛАТЬ<br>
+            НАДО<br>
+            НАПИХАТЬ-<br>
+            ПРИКОЛОВ<br>
+            КАКИХ<br>
+            НИБУДЬ
+        </p>
+
+        <button class="trash" type="button" aria-label="Мусор">
+            <img src="trash.png" alt="" class="trash-icon">
+        </button>
+
+    </aside>
+
+    <!-- ЦЕНТРАЛЬНАЯ ЧАСТЬ -->
+    <main class="main">
+
+        <section class="hero">
+
+            <div class="grid-pattern"></div>
+
+            <div class="hero-word">
+                <div class="loader-bg">
+                    <img src="loading.png" class="loader" alt="Loading">
+                </div>
+                <h1>НОВЫЙ ГОРИЗОНТ</h1>
+            </div>
+
+            <div class="folder">
+                <img src="folder.png" alt="" class="folder-icon">
+            </div>
+
+        </section>
+
+        <nav class="nav" aria-label="Разделы сайта">
+            <button type="button" data-nh-page="home" class="active">ГЛАВНАЯ</button>
+            <button type="button" data-nh-page="info">ИНФОРМАЦИЯ</button>
+            <button type="button" data-nh-page="crew">ЭКИПАЖ</button>
+            <button type="button" data-nh-page="contact">СВЯЗЬ</button>
+            <button type="button" data-nh-page="news">НОВОСТИ</button>
+            <button type="button" data-nh-page="clues">УЛИКИ</button>
+            <button type="button" data-nh-page="dev">РАЗРАБОТКА</button>
+        </nav>
+
+        <section class="nh-home-news" id="nhHomeNews" aria-live="polite"></section>
+
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <section class="lower">
+
+            <div class="paint" id="paintWindow">
+
+                <div class="paint-title" id="paintTitleBar">
+                    <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ" class="paint-title-waves">
+                    <span class="paint-title-text">PAINT CHAT — ЭКИПАЖ LV–01</span>
+                    <div class="win-controls">
+                        <button type="button" id="paintCloseButton" aria-label="Закрыть Paint">×</button>
+                    </div>
+                </div>
+
+                <div class="paint-main">
+
+                    <!-- ИНСТРУМЕНТЫ -->
+                    <div class="toolbar">
+
+                        <button type="button" title="Переместить сообщение">↖</button>
+                        <button type="button" title="Выделить сообщения">▧</button>
+                        <button type="button" title="Изменить фон сообщения">▱</button>
+                        <button type="button" title="Залить выбранным цветом">🪣</button>
+
+                        <button type="button" title="Рисовать от руки">✒</button>
+                        <button type="button" title="Изменить масштаб">⌕</button>
+                        <button type="button" title="Редактировать сообщение">✎</button>
+                        <button type="button" title="Удалить сообщение">⌫</button>
+                      
+                        <button type="button" title="Ответить на сообщение">🖉</button>
+                        <button type="button" title="Изменить текст">A</button>
+                        <button type="button" title="Курсив">／</button>
+                        <button type="button" title="Добавить ссылку">⌁</button>
+
+                        <button type="button" title="Добавить рамку">□</button>
+                        <button type="button" title="Расположение текста">⌑</button>
+                        <button type="button" title="Добавить стикер или GIF">♟</button>
+                        <button type="button" title="Очистить оформление">▢</button>
+
+                        <div class="tool-box">Выбери инструмент</div>
+
+                    </div>
+
+                    <!-- ПОЛЕ СООБЩЕНИЙ -->
+                    <div class="canvas">
+                        <div class="user-messages"></div>
+                    </div>
+
+                    <div class="v-scroll"><b></b></div>
+                    <div class="h-scroll"><b></b></div>
+
+                </div>
+
+                <!-- ВВОД СООБЩЕНИЯ -->
+                <div class="chat-compose">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Напиши сообщение..."
+                        maxlength="180"
+                    >
+
+                    <button type="button" id="sendMessage">SEND</button>
+
+                </div>
+
+                <!-- ПАЛИТРА -->
+                <div class="colors">
+
+                    <div class="color-pair">
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <button type="button" data-color="#050505" style="--swatch:#050505" title="Чёрный"></button>
+                    <button type="button" data-color="#777777" style="--swatch:#777777" title="Серый"></button>
+
+                    <button type="button" data-color="#9b2525" style="--swatch:#9b2525" title="Красный"></button>
+                    <button type="button" data-color="#d94c87" style="--swatch:#d94c87" title="Малиновый"></button>
+                    <button type="button" data-color="#f2a0a0" style="--swatch:#f2a0a0" title="Розовый"></button>
+                    <button type="button" data-color="#e7a6c4" style="--swatch:#e7a6c4" title="Пудровый"></button>
+                    <button type="button" data-color="#a6a0d9" style="--swatch:#a6a0d9" title="Лавандовый"></button>
+                    <button type="button" data-color="#d8b5ed" style="--swatch:#d8b5ed" title="Сиреневый"></button>
+                    <button type="button" data-color="#8070b1" style="--swatch:#8070b1" title="Фиолетовый"></button>
+                    <button type="button" data-color="#f6c66c" style="--swatch:#f6c66c" title="Оранжевый"></button>
+                    <button type="button" data-color="#f5e64c" style="--swatch:#f5e64c" title="Жёлтый"></button>
+                    <button type="button" data-color="#f4e1c1" style="--swatch:#f4e1c1" title="Кремовый"></button>
+
+                    <button type="button" data-color="#426c19" style="--swatch:#426c19" title="Зелёный"></button>
+                    <button type="button" data-color="#b9dc52" style="--swatch:#b9dc52" title="Светло-зелёный"></button>
+                    <button type="button" data-color="#a9d21d" style="--swatch:#a9d21d" title="Лаймовый"></button>
+                    <button type="button" data-color="#e1efb5" style="--swatch:#e1efb5" title="Салатовый"></button>
+                    <button type="button" data-color="#80a8d7" style="--swatch:#80a8d7" title="Голубой"></button>
+                    <button type="button" data-color="#4bc6df" style="--swatch:#4bc6df" title="Бирюзовый"></button>
+                    <button type="button" data-color="#1e4778" style="--swatch:#1e4778" title="Тёмно-синий"></button>
+
+                    <button type="button" data-color="#a76d45" style="--swatch:#a76d45" title="Коричневый"></button>
+                    <button type="button" data-color="#ffffff" style="--swatch:#ffffff" title="Белый"></button>
+
+                </div>
+
+                <div class="paint-status">
+                    For Help, click Help Topics on the Help Menu.
+                    <span>▧</span>
+                </div>
+
+            </div>
+            <!-- ОКНО РИСОВАНИЯ -->
+<div class="paint-modal" id="drawingModal" hidden>
+    <div class="paint-modal-window">
+        <div class="paint-modal-header">
+            <h3>РИСОВАНИЕ</h3>
+            <button type="button" class="paint-modal-close" data-close="drawingModal">×</button>
+        </div>
+
+        <p>Рисуй мышкой или пальцем. Готовый рисунок можно отправить в чат.</p>
+
+        <div class="drawing-tools">
+            <label>
+                Цвет
+                <input type="color" id="drawingColor" value="#a9d21d">
+            </label>
+
+            <label>
+                Размер кисти
+                <input type="range" id="drawingSize" min="1" max="35" value="5">
+            </label>
+
+            <button type="button" id="clearDrawing">ОЧИСТИТЬ</button>
+            <button type="button" id="toggleEraser">ЛАСТИК: ВЫКЛ</button>
+        </div>
+
+        <canvas id="drawingCanvas" width="900" height="500"></canvas>
+
+        <div class="paint-modal-actions">
+            <button type="button" id="sendDrawing">ОТПРАВИТЬ В ЧАТ</button>
+            <button type="button" data-close="drawingModal">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ОКНО СТИКЕРОВ -->
+<div class="paint-modal" id="stickerModal" hidden>
+    <div class="paint-modal-window sticker-window">
+        <div class="paint-modal-header">
+            <h3>СТИКЕРЫ И GIF</h3>
+            <button type="button" class="paint-modal-close" data-close="stickerModal">×</button>
+        </div>
+
+        <p>Выбери реакцию или добавь собственную картинку.</p>
+
+        <div class="sticker-presets">
+            <button type="button" class="preset-sticker">💗</button>
+            <button type="button" class="preset-sticker">⭐</button>
+            <button type="button" class="preset-sticker">🌸</button>
+            <button type="button" class="preset-sticker">🍓</button>
+            <button type="button" class="preset-sticker">🪽</button>
+            <button type="button" class="preset-sticker">🎀</button>
+            <button type="button" class="preset-sticker">🧸</button>
+            <button type="button" class="preset-sticker">✨</button>
+            <button type="button" class="preset-sticker">🐈</button>
+            <button type="button" class="preset-sticker">🍒</button>
+            <button type="button" class="preset-sticker">🫧</button>
+            <button type="button" class="preset-sticker">💌</button>
+        </div>
+
+        <div class="sticker-upload">
+            <label for="stickerFile">ЗАГРУЗИТЬ GIF ИЛИ КАРТИНКУ</label>
+            <input type="file" id="stickerFile" accept="image/*">
+        </div>
+
+        <div class="sticker-url">
+            <input type="url" id="stickerUrl" placeholder="Вставь ссылку на GIF или картинку">
+            <button type="button" id="sendStickerUrl">ДОБАВИТЬ</button>
+        </div>
+
+        <div class="paint-modal-actions">
+            <button type="button" data-close="stickerModal">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+</div>
+
+            <!-- СТАТЬИ: сюда загружаются опубликованные материалы -->
+            <aside class="articles" id="articlesList" aria-live="polite">
+                <p class="articles-loading">ЗАГРУЖАЕМ СТАТЬИ...</p>
+            </aside>
+
+        </section>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ НОВОГО ГОРИЗОНТА -->
+        <section class="nh-page" id="nh-page-info" hidden>
+            <div class="nh-page-head"><p>DATABASE / 01</p><h2>ИНФОРМАЦИЯ</h2><span>БАЗА ЗНАНИЙ О НОВОМ ГОРИЗОНТЕ</span></div>
+            <article id="nhInfoContent" class="nh-info-content">Информация пока не добавлена.</article>
+        </section>
+        <section class="nh-page" id="nh-page-crew" hidden>
+            <div class="nh-page-head"><p>PERSONNEL FILES / 02</p><h2>ЭКИПАЖ</h2><span>ЛИЧНЫЕ ДЕЛА УЧАСТНИКОВ LV–01</span></div>
+            <div id="nhCrewGrid" class="nh-crew-grid">ДАННЫЕ О СОСТАВЕ ЭКИПАЖА ОТСУТСТВУЮТ.</div>
+        </section>
+        <section class="nh-page" id="nh-page-contact" hidden>
+            <div class="nh-page-head"><p>SIGNAL LOST / 03</p><h2>СВЯЗЬ</h2><span>ВХОДЯЩИЙ КАНАЛ ВРЕМЕННО ЗАБЛОКИРОВАН</span></div>
+            <div class="nh-contact-terminal"><div class="nh-noise">NO SIGNAL <small>CHANNEL LOCKED</small><i>ERR_03 // RETRY LATER</i></div><div class="nh-fake-keys" id="nhFakeKeys"></div><p>⌁ ДОСТУП К КАНАЛУ ЗАКРЫТ ⌁</p></div>
+        </section>
+        <section class="nh-page" id="nh-page-news" hidden>
+            <div class="nh-page-head"><p>PUBLIC ARCHIVE / 04</p><h2>НОВОСТИ</h2><span>ОФИЦИАЛЬНЫЕ ПУБЛИКАЦИИ</span></div>
+            <div id="nhNewsGrid" class="nh-news-grid"></div>
+        </section>
+        <section class="nh-page" id="nh-page-clues" hidden>
+            <div class="nh-page-head"><p>COMMUNITY EVIDENCE / 05</p><h2>УЛИКИ</h2><span>СОБРАННЫЕ СВИДЕТЕЛЬСТВА И РАСКРЫТЫЕ ДОСЬЕ</span></div>
+            <div class="nh-clue-actions"><p>Каждый участник может оставить найденную улику. Досье из системы разработки появятся здесь автоматически.</p><button id="nhAddClue" type="button">+ ДОБАВИТЬ УЛИКУ</button></div><div id="nhCluesList" class="nh-clues-list"></div>
+        </section>
+        <section class="nh-page" id="nh-page-dev" hidden>
+            <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>РАЗРАБОТКА</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
+            <div class="nh-console"><div class="nh-console-top">● ● ● <span>LV01://ACCESS_TERMINAL</span> SECURE</div><form id="nhCodeForm"><p>&gt; WAITING FOR AUTHORIZATION CODE_</p><label for="nhAccessCode">ACCESS_CODE =</label><div><input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div><output id="nhCodeResult"></output></form></div>
+        </section>
+
+        <!-- ЛИЧНЫЙ ПРОФИЛЬ -->
+        <section class="profile-page" id="profilePage" hidden>
+
+            <div class="profile-design">
+
+                <div class="profile-top">
+
+                                        <div class="profile-name">
+                        <h2 id="profileNickname">НИКНЕЙМ</h2>
+                        <img src="waves.png" alt="НОВЫЙ ГОРИЗОНТ waves" class="profile-waves">
+                    </div>
+
+                    <button type="button" id="editProfileButton">
+                        РЕДАКТИРОВАТЬ
+                    </button>
+
+                </div>
+
+                <div class="profile-info">
+
+                    <div class="profile-person">
+
+                        <div class="profile-avatar">
+                            <img id="profileAvatar" src="loading.png" alt="Аватар">
+                        </div>
+
+                        <label for="avatarUpload" class="avatar-upload">
+                            ЗАГРУЗИТЬ ФОТО
+                        </label>
+
+                        <input
+                            type="file"
+                            id="avatarUpload"
+                            accept="image/png, image/jpeg, image/webp"
+                            hidden
+                        >
+
+                        <p class="profile-joined">
+                            УЧАСТНИК НОВЫЙ ГОРИЗОНТ С
+                            <span id="profileJoinDate">—</span>
+                        </p>
+
+                    </div>
+
+                    <div class="profile-details">
+
+                        <h3>О СЕБЕ</h3>
+
+                        <div class="profile-bio" id="profileBio">
+                            Пользователь пока ничего не рассказал о себе.
+                        </div>
+
+                        <ul class="profile-facts" id="profileFacts">
+                            <li>Участник НОВЫЙ ГОРИЗОНТ</li>
+                        </ul>
+
+                        <div class="profile-stats">
+
+                            <div class="profile-stat">
+                                <strong id="profilePostCount">0</strong>
+                                <span>публикации</span>
+                            </div>
+
+                            <div class="profile-stat">
+                                <strong id="profileFriendCount">0</strong>
+                                <span>друзья</span>
+                            </div>
+
+                            <div class="profile-stat">
+                                <strong id="profileFavoriteCount">0</strong>
+                                <span>избранное</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-publications">
+
+                    <h3>МОИ ПУБЛИКАЦИИ</h3>
+
+                    <div class="profile-publication-content">
+
+                        <div id="profilePosts" class="profile-posts">
+                            <p>ЗДЕСЬ ПОКА НЕТ ПУБЛИКАЦИЙ...</p>
+                        </div>
+
+                        <div class="profile-post-tools">
+
+                            <button type="button" id="createPostButton">
+                                НАПИСАТЬ СТАТЬЮ
+                            </button>
+
+                            <button type="button" id="sortPostsButton">
+                                СОРТИРОВАТЬ
+                            </button>
+
+                            <button type="button" id="deletePostButton">
+                                УДАЛИТЬ СТАТЬЮ
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-footer">
+
+                    <button type="button" id="homeButton">
+                        НА ГЛАВНУЮ
+                    </button>
+
+                    <button type="button" id="profileLogout">
+                        ВЫЙТИ ИЗ АККАУНТА
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ -->
+    <aside class="right">
+
+        <button class="close" type="button" aria-label="Закрыть">
+            <img src="x.png" alt="">
+        </button>
+
+        <button class="hand" type="button" aria-label="Указатель">
+            <img src="hand.png" alt="">
+        </button>
+
+        <button class="magnify" type="button" aria-label="Поиск">
+            <img src="magnify.png" alt="">
+        </button>
+
+        <button class="pin" type="button" aria-label="Закрепить">
+            <img src="pin.png" alt="">
+        </button>
+
+        <button class="info" type="button" aria-label="Информация">
+            <img src="info.png" alt="">
+        </button>
+
+    </aside>
+
+</div>
+
+<!-- ОКНО СОЗДАНИЯ СТАТЬИ -->
+<div class="article-modal" id="articleEditorModal" hidden>
+    <section class="article-editor-window" role="dialog" aria-modal="true" aria-labelledby="articleEditorTitle">
+        <header class="article-window-header">
+            <span>НОВЫЙ ГОРИЗОНТ — NEW ARTICLE</span>
+            <button type="button" class="article-window-close" id="closeArticleEditor" aria-label="Закрыть">×</button>
+        </header>
+
+        <form id="articleForm" class="article-editor-content">
+            <h2 id="articleEditorTitle">НОВАЯ СТАТЬЯ</h2>
+
+            <label for="articleTitle">ЗАГОЛОВОК СТАТЬИ</label>
+            <input id="articleTitle" name="title" type="text" maxlength="90" placeholder="О чём будет твоя статья?" required>
+
+            <label for="articleBody">ТЕКСТ СТАТЬИ</label>
+            <textarea id="articleBody" name="body" rows="10" placeholder="Начни писать здесь..." required></textarea>
+
+            <div class="article-upload-grid">
+                <div class="article-upload-field">
+                    <label for="articleImages">КАРТИНКИ (МАКСИМУМ 5)</label>
+                    <input id="articleImages" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+                    <small>PNG, JPG, WEBP или GIF. До 5 МБ на изображение.</small>
+                    <div id="articleImagePreview" class="article-image-preview"></div>
+                </div>
+
+                <div class="article-upload-field">
+                    <label for="articleMusic">МУЗЫКА К СТАТЬЕ</label>
+                    <input id="articleMusic" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/aac">
+                    <small>MP3, WAV, OGG или AAC. До 15 МБ.</small>
+                    <p id="articleMusicName" class="article-file-name">МУЗЫКА НЕ ВЫБРАНА</p>
+                </div>
+            </div>
+
+            <div class="article-card-settings">
+                <h3>КАРТОЧКА НА ГЛАВНОЙ СТРАНИЦЕ</h3>
+                <p>Это короткий анонс, который увидят посетители. Полная статья откроется после нажатия «ЧИТАТЬ».</p>
+
+                <input id="articleExcerptLimit" type="number" min="40" max="300" value="140">
+
+            
+                <textarea id="articleExcerpt" rows="3" maxlength="140" placeholder="Напиши короткое описание статьи..." required></textarea>
+                <div class="article-excerpt-counter"><span id="articleExcerptCount">0</span> / <span id="articleExcerptMax">140</span></div>
+
+                <label for="articleCoverSelect">ФОТО ДЛЯ КАРТОЧКИ</label>
+                <select id="articleCoverSelect">
+                    <option value="">Без фотографии</option>
+                </select>
+                <small>Выбери одно из загруженных изображений. Оно будет показано на главной.</small>
+            </div>
+
+            <p id="articleFormStatus" class="article-form-status" aria-live="polite"></p>
+
+            <div class="article-editor-actions">
+                <button type="button" id="cancelArticleButton">ОТМЕНА</button>
+                <button type="submit" id="publishArticleButton">ОПУБЛИКОВАТЬ</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<!-- ОКНО ПРОСМОТРА СТАТЬИ -->
+<div class="article-modal" id="articleReaderModal" hidden>
+    <article class="article-reader-window" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+        <header class="article-window-header">
+            <span>НОВЫЙ ГОРИЗОНТ — ARTICLE</span>
+            <button type="button" class="article-window-close" id="closeArticleReader" aria-label="Закрыть">×</button>
+        </header>
+        <div class="article-reader-content">
+            <p class="article-reader-meta" id="readerMeta"></p>
+            <h2 id="readerTitle"></h2>
+            <audio id="readerAudio" controls hidden></audio>
+            <div id="readerGallery" class="article-reader-gallery"></div>
+            <div id="readerBody" class="article-reader-body"></div>
+        </div>
+    </article>
+</div>
+
+<!-- НОВЫЙ ГОРИЗОНТ: ПОЧТА И ДРУЗЬЯ -->
+<div class="social-modal" id="socialModal" hidden>
+  <section class="social-window" role="dialog" aria-modal="true" aria-labelledby="socialTitle">
+    <header class="social-header"><span id="socialTitle">НОВЫЙ ГОРИЗОНТ — MAIL & FRIENDS</span><button type="button" id="socialClose" aria-label="Закрыть">×</button></header>
+    <nav class="social-tabs" aria-label="Разделы почты">
+      <button type="button" class="active" data-social-tab="messages">СООБЩЕНИЯ</button>
+      <button type="button" data-social-tab="friends">ДРУЗЬЯ</button>
+      <button type="button" data-social-tab="requests">ЗАЯВКИ <span id="friendRequestCount">0</span></button>
+    </nav>
+    <div class="social-content">
+      <section class="social-panel" id="socialMessagesPanel">
+        <div class="social-columns">
+          <aside class="social-dialog-list">
+            <h3>ДИАЛОГИ</h3>
+            <div id="socialConversations"><p>Войди в аккаунт, чтобы увидеть сообщения.</p></div>
+          </aside>
+          <section class="social-chat">
+            <div class="social-chat-heading" id="privateChatHeading">ВЫБЕРИ ДРУГА</div>
+            <div class="social-chat-messages" id="privateChatMessages" aria-live="polite"></div>
+            <form class="social-compose" id="privateMessageForm">
+              <input id="privateMessageInput" maxlength="10000" placeholder="Напиши личное сообщение..." autocomplete="off" disabled>
+              <button type="submit" id="privateMessageSend" disabled>ОТПРАВИТЬ</button>
+            </form>
+          </section>
+        </div>
+      </section>
+      <section class="social-panel" id="socialFriendsPanel" hidden>
+        <h3>НАЙТИ ПОЛЬЗОВАТЕЛЯ</h3>
+        <form class="social-search" id="friendSearchForm"><input id="friendSearchInput" maxlength="20" placeholder="Введи никнейм..."><button type="submit">НАЙТИ</button></form>
+        <div id="friendSearchResults" class="social-user-list"></div>
+        <h3>МОИ ДРУЗЬЯ</h3><div id="socialFriendsList" class="social-user-list"></div>
+      </section>
+      <section class="social-panel" id="socialRequestsPanel" hidden>
+        <h3>ЗАЯВКИ В ДРУЗЬЯ</h3><div id="socialFriendRequests" class="social-user-list"></div>
+      </section>
+    </div>
+    <p class="social-status" id="socialStatus" aria-live="polite"></p>
+  </section>
+</div>
+
+<!-- ОКНО РЕГИСТРАЦИИ И ВХОДА -->
+<div class="auth-modal" id="authModal" hidden>
+    <div class="auth-window">
+
+        <div class="auth-header">
+            <span>НОВЫЙ ГОРИЗОНТ — PROFILE</span>
+            <button type="button" id="closeAuth">×</button>
+        </div>
+
+        <div class="auth-content">
+            <h3>ТВОЙ ПРОФИЛЬ</h3>
+
+            <label for="authNickname">НИКНЕЙМ</label>
+            <input
+                type="text"
+                id="authNickname"
+                placeholder="Придумай ник"
+                maxlength="20"
+                autocomplete="username"
+            >
+
+            <div id="authEmailGroup">
+                <label for="authEmail">ПОЧТА</label>
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                >
+            </div>
+
+            <label for="authPassword">ПАРОЛЬ</label>
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Не менее 8 символов"
+                autocomplete="current-password"
+            >
+
+            <div class="auth-buttons">
+                <button type="button" id="registerButton">РЕГИСТРАЦИЯ</button>
+                <button type="button" id="loginButton">ВОЙТИ</button>
+            </div>
+
+            <p id="authStatus" aria-live="polite"></p>
+
+            <button type="button" id="logoutButton" hidden>
+                ВЫЙТИ ИЗ АККАУНТА
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script src="sections.js"></script>
+
+</body>
+</html>
