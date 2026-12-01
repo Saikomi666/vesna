@@ -1885,12 +1885,14 @@ function filterArticlesBySection(section) {
     activeArticleSection = section;
     const isHome = section === 'all';
     const paint = document.querySelector('#paintWindow');
+    const homeNews = document.querySelector('#nhHomeNews');
     const tools = document.querySelector('#sectionTools');
     const lower = document.querySelector('.lower');
     const folderImage = document.querySelector('.folder-icon');
     const navButtons = document.querySelectorAll('.nav button');
 
     if (paint) paint.hidden = !isHome;
+    if (homeNews) homeNews.hidden = !isHome;
     paint?.classList.toggle('section-chat-hidden', !isHome);
     lower?.classList.toggle('section-page-open', !isHome);
     if (tools) tools.hidden = isHome;

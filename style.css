@@ -4886,3 +4886,60 @@ button{font-family:inherit;cursor:pointer}
 #nhInfoToolbar label{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:bold}
 .outride-delete-global-notice{margin-left:7px!important;background:#f5d6e5!important;border-color:#a22!important;color:#751!important}
 @media(max-width:700px){.lower #nhHomeNews .nh-home-card{grid-template-columns:64px minmax(0,1fr)}.lower #nhHomeNews .nh-home-thumb-wrap{width:64px;height:64px}}
+
+/* v6: полоса последних вестей существует только на главной вкладке «ЧАТ». */
+#nhHomeNews[hidden],
+.lower #nhHomeNews[hidden] { display: none !important; }
+
+/* Вкладка «ВЕСТИ»: одна публикация на строку, без горизонтального переполнения. */
+#nhNewsGrid.nh-news-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+#nhNewsGrid .nh-news-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  line-height: 1.65;
+}
+#nhNewsGrid .nh-news-card h3,
+#nhNewsGrid .nh-news-card p,
+#nhNewsGrid .nh-news-card small {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#nhNewsGrid .nh-news-card img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  margin: 12px auto;
+}
+#nhNewsGrid .nh-news-card video,
+#nhNewsGrid .nh-news-card audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+}
+
+/* Обтекание текста плавающей фотографией в редакторе «ИНФО». */
+.nh-info-rich-editor { overflow: auto; overflow-wrap: anywhere; }
+.nh-info-rich-editor p { min-width: 0; overflow-wrap: anywhere; }
+.nh-info-rich-editor img { max-width: 100%; height: auto; }
+.nh-info-content { overflow-wrap: anywhere; }
+.nh-info-content p { overflow-wrap: anywhere; }
+.nh-info-toolbar [data-image-align="left"],
+.nh-info-toolbar [data-image-align="right"] { white-space: nowrap; }
