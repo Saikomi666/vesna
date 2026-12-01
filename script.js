@@ -7,7 +7,7 @@ document.querySelectorAll('.nav button').forEach(button => {
         const page = button.dataset.nhPage || 'home';
         document.querySelectorAll('.nav button').forEach(item => item.classList.toggle('active', item === button));
         const lower = document.querySelector('.main > .lower');
-        const homeNews = document.querySelector('.main > .nh-home-news');
+        const homeNews = document.querySelector('#nhHomeNews');
         if (lower) lower.hidden = page !== 'home';
         if (homeNews) homeNews.hidden = page !== 'home';
         const paintChat = document.querySelector('#paintWindow');
@@ -1053,7 +1053,7 @@ const profilePage = document.querySelector('#profilePage');
 const homeButton = document.querySelector('#homeButton');
 
 const mainHomeSections = document.querySelectorAll(
-    '.main > .hero, .main > .nav, .main > .nh-home-news, .main > .lower, .main > .nh-page'
+    '.main > .hero, .main > .nav, .main > .lower, .main > .nh-page'
 );
 
 const authEmailGroup = document.querySelector('#authEmailGroup');
@@ -1115,7 +1115,7 @@ function startMailFallbackSync() {
         if (!currentUser) return;
         await refreshUnreadMailNotification();
         if (socialModal && !socialModal.hidden && activePrivateFriend) await loadPrivateMessages();
-    }, 15000);
+    }, 5000);
 }
 window.addEventListener('focus', () => { if (currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
@@ -1190,8 +1190,10 @@ function setOwnProfileControlsVisible(isOwn) {
     if (createButton) createButton.hidden = !(isOwn && typeof outrideIsAdmin !== 'undefined' && outrideIsAdmin);
     const tools = profilePage.querySelector('.profile-post-tools');
     if (tools) tools.hidden = !isOwn;
+    const publications = profilePage.querySelector('.profile-publications');
+    if (publications) publications.hidden = !isOwn;
     const heading = profilePage.querySelector('.profile-publications h3');
-    if (heading) heading.textContent = isOwn ? 'МОИ ПУБЛИКАЦИИ' : 'ПУБЛИКАЦИИ';
+    if (heading) heading.textContent = 'МОИ ПУБЛИКАЦИИ';
 }
 
 async function openPublicProfile(userId) {
@@ -3261,7 +3263,23 @@ async function outrideOpenNotifications() {
             if (!list.querySelector('.outride-notice-row')) list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.';
             await outrideRefreshTrashIndicator();
         });
-        card.append(remove); list.append(card);
+        card.append(remove);
+        if (outrideIsAdmin) {
+            const removeAll = outrideEl('button', 'УДАЛИТЬ У ВСЕХ');
+            removeAll.type = 'button';
+            removeAll.className = 'outride-delete-global-notice';
+            removeAll.addEventListener('click', async () => {
+                if (!confirm('Удалить это уведомление у ВСЕХ пользователей?')) return;
+                removeAll.disabled = true;
+                const { error: deleteError } = await supabaseClient.from('nh_admin_notifications').delete().eq('id', item.id);
+                if (deleteError) { removeAll.disabled = false; outrideStatus('Не удалось удалить у всех: ' + deleteError.message); return; }
+                card.remove();
+                if (!list.querySelector('.outride-notice-row')) list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.';
+                await outrideRefreshTrashIndicator();
+            });
+            card.append(removeAll);
+        }
+        list.append(card);
     });
     if (outrideIsAdmin) {
         const admin = outrideEl('button', 'ОТКРЫТЬ АДМИН-ПАНЕЛЬ');
@@ -3273,7 +3291,7 @@ async function outrideOpenNotifications() {
 function outrideSubscribeNotifications() {
     if (outrideNoticeChannel) supabaseClient.removeChannel(outrideNoticeChannel);
     outrideNoticeChannel = supabaseClient.channel('outride-admin-notifications-' + (currentUser?.id || 'guest'))
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'nh_admin_notifications' }, () => {
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'nh_admin_notifications' }, () => {
           outrideRefreshTrashIndicator();
           const modal = document.querySelector('#outrideNotificationsModal');
           if (modal && !modal.hidden) outrideOpenNotifications();
