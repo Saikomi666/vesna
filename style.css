@@ -4818,3 +4818,8 @@ button{font-family:inherit;cursor:pointer}
 .nh-editor-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .nh-editor-preview img{width:90px;height:75px;object-fit:cover;border:2px solid #111}
 .nh-clue-actions button[hidden]{display:none!important}
+
+/* Вложения аудио и видео в уликах и досье */
+.nh-clue-card audio,.nh-clue-card video{display:block;width:100%;max-width:100%;margin:12px 0;border:2px solid #111;background:#f4f4f4}
+.nh-admin-editor-window audio,.nh-admin-editor-window video{max-width:100%}
+#nhEditorMediaWrap[hidden]{display:none!important}

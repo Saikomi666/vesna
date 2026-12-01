@@ -16,17 +16,27 @@
     const safe = safeImage(url);
     return safe ? `<img src="${esc(safe)}" alt="Изображение к материалу" loading="lazy">` : '';
   }).join('');
+  const mediaMarkup = (urls) => (Array.isArray(urls) ? urls : []).map(url => {
+    const safe = safeImage(url); if (!safe) return '';
+    const path = new URL(safe).pathname.toLowerCase();
+    if (/\.(mp4|webm|mov|m4v|ogv)$/.test(path)) return `<video controls preload="metadata" src="${esc(safe)}"></video>`;
+    if (/\.(mp3|wav|ogg|m4a|aac|flac)$/.test(path)) return `<audio controls preload="metadata" src="${esc(safe)}"></audio>`;
+    return '';
+  }).join('');
 
-  async function uploadImages(files) {
+  async function uploadFiles(files, mode='image') {
     const urls = [];
     for (const file of Array.from(files || [])) {
-      if (!file.type.startsWith('image/')) throw new Error('Можно загружать только изображения.');
-      if (file.size > 5 * 1024 * 1024) throw new Error('Размер одного изображения — не более 5 МБ.');
-      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g,'') || 'png';
+      const image = file.type.startsWith('image/');
+      const audio = file.type.startsWith('audio/');
+      const video = file.type.startsWith('video/');
+      if (mode === 'image' && !image) throw new Error('Выбери изображения.');
+      if (mode === 'media' && !(audio || video)) throw new Error('Можно загружать только аудио- и видеофайлы.');
+      const max = image ? 5 : 50;
+      if (file.size > max * 1024 * 1024) throw new Error(`Размер файла не должен превышать ${max} МБ.`);
+      const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g,'') || 'bin';
       const path = `${currentUser.id}/sections/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-      const { error } = await db().storage.from('nh-article-media').upload(path, file, {
-        contentType: file.type, upsert: false
-      });
+      const { error } = await db().storage.from('nh-article-media').upload(path, file, { contentType: file.type, upsert: false });
       if (error) throw error;
       urls.push(db().storage.from('nh-article-media').getPublicUrl(path).data.publicUrl);
     }
@@ -74,6 +84,7 @@
         <small>${c.dossier_id?'РАСКРЫТОЕ ДОСЬЕ':'УЛИКА'} · ${date(c.created_at)}</small>
         <h3>${esc(c.title)}</h3><p>${esc(c.body).replace(/\n/g,'<br>')}</p>
         ${imagesMarkup(c.image_urls)}
+        ${mediaMarkup(c.media_urls)}
         <small>${esc(c.author_nickname||'АРХИВ')}</small>
         ${isAdmin()?`<div class="nh-card-actions"><button data-nh-edit-clue="${esc(c.id)}">РЕДАКТИРОВАТЬ</button><button data-nh-delete-clue="${esc(c.id)}">УДАЛИТЬ</button></div>`:''}
       </article>`).join('')||'<p>УЛИК ПОКА НЕТ.</p>';
@@ -84,7 +95,7 @@
   async function loadHome(){
     const host=$('#nhHomeNews');if(!host)return;
     const {data,error}=await db().from('nh_news').select('id,title,excerpt,body,created_at,image_urls').order('created_at',{ascending:false}).limit(3);
-    host.innerHTML='<div class="nh-home-head"><b>ПОСЛЕДНИЕ ВЕСТИ</b><span>LV–01 / LATEST</span></div>'+(error?'':(data||[]).map(n=>`<article class="nh-home-card">${imagesMarkup(n.image_urls)}<small>${date(n.created_at)}</small><h3>${esc(n.title)}</h3><p>${esc(n.excerpt||n.body).slice(0,170)}</p></article>`).join('')||'<p>ПОКА НЕТ ВЕСТЕЙ</p>');
+    host.innerHTML='<div class="nh-home-head"><b>ПОСЛЕДНИЕ ВЕСТИ</b><span>LV–01 / LATEST</span></div>'+(error?'':(data||[]).map(n=>`<article class="nh-home-card">${imagesMarkup(n.image_urls)}<small>${date(n.created_at)}</small><h3>${esc(n.title)}</h3><p>${esc(n.excerpt||n.body).slice(0,170)}</p></article>`).join(''));
   }
 
   function openEditor({kind, row=null}) {
@@ -99,10 +110,12 @@
       modal.innerHTML = `<section class="nh-admin-editor-window" role="dialog" aria-modal="true">
         <h3 id="nhEditorHeading">НОВЫЙ МАТЕРИАЛ</h3>
         <form id="nhEditorForm">
-          <label for="nhEditorTitle">ЗАГОЛОВОК</label><input id="nhEditorTitle" maxlength="160" required>
-          <label for="nhEditorBody">ТЕКСТ / ОПИСАНИЕ</label><textarea id="nhEditorBody" required></textarea>
+          <label for="nhEditorTitle">НАЗВАНИЕ МАТЕРИАЛА</label><input id="nhEditorTitle" maxlength="160" required>
+          <label for="nhEditorBody">ПОДРОБНОЕ ОПИСАНИЕ</label><textarea id="nhEditorBody" required></textarea>
           <label for="nhEditorImages">ФОТОГРАФИИ (ДО 8 ШТУК, ДО 5 МБ КАЖДАЯ)</label>
-          <input id="nhEditorImages" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+          <input id="nhEditorImages" type="file" accept="image/*" multiple>
+          <div id="nhEditorMediaWrap"><label for="nhEditorMedia">АУДИО И ВИДЕО (ДО 50 МБ КАЖДЫЙ)</label>
+          <input id="nhEditorMedia" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" multiple></div>
           <div class="nh-editor-preview" id="nhEditorPreview"></div>
           <div id="nhEditorCodeWrap" hidden><label for="nhEditorCode">КОД ДОСТУПА</label><input id="nhEditorCode" maxlength="80" autocomplete="off"></div>
           <p id="nhEditorStatus" aria-live="polite"></p>
@@ -111,32 +124,36 @@
       document.body.append(modal);
       modal.querySelector('#nhEditorCancel').addEventListener('click', () => modal.hidden = true);
       modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
-      modal.querySelector('#nhEditorImages').addEventListener('change', e => {
-        const preview = modal.querySelector('#nhEditorPreview');
-        preview.replaceChildren();
-        Array.from(e.target.files || []).slice(0,8).forEach(file => {
-          const img = document.createElement('img'); img.src = URL.createObjectURL(file); preview.append(img);
-        });
-      });
+      const showPreview = () => {
+        const preview = modal.querySelector('#nhEditorPreview'); preview.replaceChildren();
+        Array.from(modal.querySelector('#nhEditorImages').files || []).slice(0,8).forEach(file => { const img=document.createElement('img'); img.src=URL.createObjectURL(file); preview.append(img); });
+        Array.from(modal.querySelector('#nhEditorMedia').files || []).forEach(file => { const item=document.createElement('p'); item.textContent=(file.type.startsWith('video/')?'ВИДЕО: ':'АУДИО: ')+file.name; preview.append(item); });
+      };
+      modal.querySelector('#nhEditorImages').addEventListener('change', showPreview);
+      modal.querySelector('#nhEditorMedia').addEventListener('change', showPreview);
       modal.querySelector('#nhEditorForm').addEventListener('submit', saveEditor);
     }
     modal.dataset.kind = kind;
     modal.dataset.id = row?.id || '';
     modal.dataset.existingImages = JSON.stringify(row?.image_urls || []);
+    modal.dataset.existingMedia = JSON.stringify(row?.media_urls || []);
     modal.querySelector('#nhEditorHeading').textContent =
       kind === 'news' ? (row ? 'РЕДАКТИРОВАТЬ ВЕСТЬ' : 'НОВАЯ ВЕСТЬ') :
-      kind === 'clue' ? (row ? 'РЕДАКТИРОВАТЬ УЛИКУ' : 'ДОБАВИТЬ УЛИКУ') : 'СОЗДАТЬ КОД И ДОСЬЕ';
+      kind === 'clue' ? (row ? 'АНКЕТА УЛИКИ — РЕДАКТИРОВАНИЕ' : 'АНКЕТА НОВОЙ УЛИКИ') : 'СОЗДАТЬ КОД И ДОСЬЕ';
     modal.querySelector('#nhEditorTitle').value = row?.title || '';
     modal.querySelector('#nhEditorBody').value = row?.body || '';
     modal.querySelector('#nhEditorCodeWrap').hidden = kind !== 'code';
+    modal.querySelector('#nhEditorMediaWrap').hidden = kind === 'news';
     modal.querySelector('#nhEditorCode').value = '';
     modal.querySelector('#nhEditorImages').value = '';
+    modal.querySelector('#nhEditorMedia').value = '';
     modal.querySelector('#nhEditorPreview').replaceChildren();
     (row?.image_urls || []).forEach(url => {
       const safe = safeImage(url); if (!safe) return;
       const img = document.createElement('img'); img.src = safe; modal.querySelector('#nhEditorPreview').append(img);
     });
-    modal.querySelector('#nhEditorStatus').textContent = row?.image_urls?.length ? 'ТЕКУЩИЕ ИЗОБРАЖЕНИЯ СОХРАНЯТСЯ. НОВЫЕ МОЖНО ДОБАВИТЬ НИЖЕ.' : '';
+    modal.querySelector('#nhEditorStatus').textContent = (row?.image_urls?.length || row?.media_urls?.length) ? 'ТЕКУЩИЕ ФАЙЛЫ СОХРАНЯТСЯ. НОВЫЕ МОЖНО ДОБАВИТЬ НИЖЕ.' : '';
+    (row?.media_urls || []).forEach(url => { const item=document.createElement('p'); item.textContent='УЖЕ ПРИКРЕПЛЁН МЕДИАФАЙЛ: '+url.split('/').pop(); modal.querySelector('#nhEditorPreview').append(item); });
     modal.hidden = false;
   }
 
@@ -150,6 +167,7 @@
     const body = $('#nhEditorBody').value.trim();
     const code = $('#nhEditorCode').value.trim();
     const files = Array.from($('#nhEditorImages').files || []);
+    const mediaFiles = Array.from($('#nhEditorMedia').files || []);
     const status = $('#nhEditorStatus');
     const save = $('#nhEditorSave');
     if (!title || !body) { status.textContent = 'ЗАПОЛНИ ЗАГОЛОВОК И ТЕКСТ.'; return; }
@@ -158,7 +176,9 @@
     save.disabled = true; status.textContent = 'СОХРАНЕНИЕ...';
     try {
       const oldImages = JSON.parse(modal.dataset.existingImages || '[]');
-      const image_urls = [...oldImages, ...await uploadImages(files)];
+      const image_urls = [...oldImages, ...await uploadFiles(files, 'image')];
+      const oldMedia = JSON.parse(modal.dataset.existingMedia || '[]');
+      const media_urls = kind === 'news' ? [] : [...oldMedia, ...await uploadFiles(mediaFiles, 'media')];
       if (kind === 'news') {
         const payload = {title, body, excerpt: body.slice(0,180), image_urls};
         const q = modal.dataset.id
@@ -167,7 +187,7 @@
         const {error} = await q; if (error) throw error;
         await Promise.all([loadNews($('#nhNewsGrid')),loadHome()]);
       } else if (kind === 'clue') {
-        const payload = {title,body,image_urls};
+        const payload = {title,body,image_urls,media_urls};
         const q = modal.dataset.id
           ? db().from('nh_clues').update(payload).eq('id',modal.dataset.id)
           : db().from('nh_clues').insert({...payload,author_id:currentUser.id,author_nickname:nick()});
@@ -175,12 +195,13 @@
         await loadClues();
       } else if (kind === 'code') {
         const {error} = await db().rpc('nh_admin_create_code',{
-          p_code:code,p_title:title,p_body:body,p_image_urls:image_urls
+          p_code:code,p_title:title,p_body:body,p_image_urls:image_urls,p_media_urls:media_urls
         });
         if (error) throw error;
         status.textContent = `КОД СОЗДАН: ${code}. СОХРАНИ ЕГО — ОН БУДЕТ ИСПОЛЬЗОВАН ОДИН РАЗ.`;
         modal.querySelector('#nhEditorForm').reset();
         modal.dataset.existingImages = '[]';
+        modal.dataset.existingMedia = '[]';
         modal.querySelector('#nhEditorPreview').replaceChildren();
         return;
       }

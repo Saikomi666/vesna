@@ -11,7 +11,7 @@ document.querySelectorAll('.nav button').forEach(button => {
         if (lower) lower.hidden = page !== 'home';
         if (homeNews) homeNews.hidden = page !== 'home';
         const paintChat = document.querySelector('#paintWindow');
-        if (paintChat && page === 'home') paintChat.hidden = false;
+        if (paintChat) paintChat.hidden = page !== 'home';
         document.querySelectorAll('.main > .nh-page').forEach(item => item.hidden = item.id !== `nh-page-${page}`);
         if (page === 'home' && typeof loadPublicArticles === 'function') loadPublicArticles();
         if (typeof window.nhLoadSection === 'function' && page !== 'home') window.nhLoadSection(page);
@@ -2478,7 +2478,8 @@ async function loadPublicArticles() {
     if (!data || data.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'articles-empty';
-        empty.textContent = 'ПОКА НЕТ ВЕСТЕЙ';
+        empty.textContent = '';
+        empty.hidden = true;
 
         articlesList.append(empty);
         return;
