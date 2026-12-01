@@ -5,11 +5,12 @@
 document.querySelectorAll('.nav button').forEach(button => {
     button.addEventListener('click', () => {
         const page = button.dataset.nhPage || 'home';
+        document.body.dataset.activePage = page;
         document.querySelectorAll('.nav button').forEach(item => item.classList.toggle('active', item === button));
         const lower = document.querySelector('.main > .lower');
         const homeNews = document.querySelector('#nhHomeNews');
         if (lower) lower.hidden = page !== 'home';
-        if (homeNews) homeNews.hidden = page !== 'home';
+        if (homeNews) { homeNews.hidden = page !== 'home'; homeNews.style.setProperty('display', page === 'home' ? '' : 'none', 'important'); }
         const paintChat = document.querySelector('#paintWindow');
         if (paintChat) paintChat.hidden = page !== 'home';
         document.querySelectorAll('.main > .nh-page').forEach(item => item.hidden = item.id !== `nh-page-${page}`);
@@ -1107,17 +1108,27 @@ async function refreshUnreadMailNotification() {
 // Realtime может временно терять соединение: периодическая сверка сохраняет
 // корректный индикатор почты даже после сна компьютера или переподключения сети.
 let mailFallbackTimer = null;
+let mailRefreshInFlight = false;
 function startMailFallbackSync() {
-    if (mailFallbackTimer) clearInterval(mailFallbackTimer);
+    if (mailFallbackTimer) return;
     if (!currentUser) return;
     refreshUnreadMailNotification();
-    mailFallbackTimer = setInterval(async () => {
-        if (!currentUser) return;
-        await refreshUnreadMailNotification();
-        if (socialModal && !socialModal.hidden && activePrivateFriend) await loadPrivateMessages();
+    mailFallbackTimer = setInterval(() => {
+        if (!currentUser || mailRefreshInFlight) return;
+        mailRefreshInFlight = true;
+        Promise.resolve(refreshUnreadMailNotification())
+          .catch(error => console.error('Ошибка резервной проверки почты:', error))
+          .finally(() => { mailRefreshInFlight = false; });
+        if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages();
     }, 5000);
 }
-window.addEventListener('focus', () => { if (currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
+function stopMailFallbackSync() {
+    if (mailFallbackTimer) clearInterval(mailFallbackTimer);
+    mailFallbackTimer = null;
+    mailRefreshInFlight = false;
+}
+window.addEventListener('pageshow', () => { if (currentUser) { startMailFallbackSync(); refreshUnreadMailNotification(); } });
+window.addEventListener('focus', () => { if (currentUser) { startMailFallbackSync(); refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
 
 // Индикатор сообщества доступен гостям; выбирать настроение могут только вошедшие пользователи.
@@ -1137,6 +1148,7 @@ subscribeCommunityMood();
 ========================================= */
 
 function openProfile() {
+    document.body.dataset.activePage = 'profile';
     if (!currentUser) return;
     viewedProfileId = null;
     setOwnProfileControlsVisible(true);
@@ -1166,6 +1178,7 @@ function openProfile() {
 ========================================= */
 
 function closeProfile() {
+    document.body.dataset.activePage = 'home';
     viewedProfileId = null;
     setOwnProfileControlsVisible(true);
     profilePage.hidden = true;
@@ -1191,7 +1204,7 @@ function setOwnProfileControlsVisible(isOwn) {
     const tools = profilePage.querySelector('.profile-post-tools');
     if (tools) tools.hidden = !isOwn;
     const publications = profilePage.querySelector('.profile-publications');
-    if (publications) publications.hidden = !isOwn;
+    if (publications) { publications.hidden = !isOwn; if (isOwn) publications.style.removeProperty('display'); else publications.style.setProperty('display', 'none', 'important'); publications.setAttribute('aria-hidden', String(!isOwn)); }
     const heading = profilePage.querySelector('.profile-publications h3');
     if (heading) heading.textContent = 'МОИ ПУБЛИКАЦИИ';
 }
@@ -1213,11 +1226,15 @@ async function openPublicProfile(userId) {
         }
 
         viewedProfileId = userId;
+        document.body.dataset.activePage = 'public-profile';
         closeSocialModal();
         mainHomeSections.forEach(section => { section.style.display = 'none'; });
+        document.querySelector('#nhHomeNews')?.setAttribute('hidden','');
         profilePage.hidden = false;
         profilePage.style.display = 'block';
         setOwnProfileControlsVisible(false);
+        const чужиеПубликации = profilePage.querySelector('.profile-publications');
+        if (чужиеПубликации) { чужиеПубликации.hidden = true; чужиеПубликации.style.setProperty('display','none','important'); }
         profileButton.textContent = 'НА ГЛАВНУЮ';
         profileButton.setAttribute('aria-label', 'Вернуться на главную');
 
@@ -1399,6 +1416,7 @@ loginButton.addEventListener('click', () => {
 
 async function loadUserProfile(user) {
     currentUser = user;
+    if (user) startMailFallbackSync(); else stopMailFallbackSync();
 
     const { data, error } = await supabaseClient
         .from('nh_profiles')
@@ -1705,7 +1723,8 @@ async function logout() {
     setSelectedMood(null);
     if (paintRealtimeChannel) { supabaseClient.removeChannel(paintRealtimeChannel); paintRealtimeChannel = null; }
     socialRealtimeChannels.forEach(ch => supabaseClient.removeChannel(ch)); socialRealtimeChannels = [];
-    if (mailFallbackTimer) { clearInterval(mailFallbackTimer); mailFallbackTimer = null; }
+    if (socialReconnectTimer) { clearTimeout(socialReconnectTimer); socialReconnectTimer = null; }
+    stopMailFallbackSync();
     setMailNotification(false);
     userMessages?.replaceChildren();
     closeSocialModal();
@@ -2770,6 +2789,11 @@ const privateMessageInput = document.querySelector('#privateMessageInput');
 const privateMessageSend = document.querySelector('#privateMessageSend');
 let activePrivateFriend = null;
 let socialRealtimeChannels = [];
+let socialReconnectTimer = null;
+function scheduleSocialRealtimeReconnect() {
+    if (!currentUser || socialReconnectTimer) return;
+    socialReconnectTimer = setTimeout(() => { socialReconnectTimer = null; if (currentUser) subscribeSocialRealtime(); }, 2500);
+}
 
 function setSocialStatus(message) { if (socialStatus) socialStatus.textContent = message || ''; }
 function openSocialModal(tab = 'messages') {
@@ -2998,7 +3022,7 @@ function subscribeSocialRealtime() {
             filter: `receiver_id=eq.${currentUser.id}`
         }, () => {
             loadFriendRequests();
-        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал заявок временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал заявок временно отключён:', status); scheduleSocialRealtimeReconnect(); } });
 
     const messages = supabaseClient.channel('outride-private-messages-' + currentUser.id)
         .on('postgres_changes', {
@@ -3031,7 +3055,7 @@ function subscribeSocialRealtime() {
             await refreshUnreadMailNotification();
 
             loadConversations();
-        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал личных сообщений временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал личных сообщений временно отключён:', status); scheduleSocialRealtimeReconnect(); } });
 
     const sent = supabaseClient.channel('outride-private-sent-' + currentUser.id)
         .on('postgres_changes', {
@@ -3043,7 +3067,7 @@ function subscribeSocialRealtime() {
             if (activePrivateFriend?.id === payload.new.receiver_id) {
                 renderPrivateMessage(payload.new);
             }
-        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал отправленных сообщений временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал отправленных сообщений временно отключён:', status); scheduleSocialRealtimeReconnect(); } });
 
     socialRealtimeChannels.push(requests, messages, sent);
 
@@ -3316,3 +3340,14 @@ loadUserProfile = async function(user) {
     document.querySelector('.trash')?.setAttribute('title', outrideIsAdmin ? 'Админ-панель / уведомления' : 'Уведомления');
     outrideSubscribeNotifications();
 };
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session?.user) {
+        stopMailFallbackSync();
+        setMailNotification(false);
+        return;
+    }
+    currentUser = session.user;
+    startMailFallbackSync();
+    refreshUnreadMailNotification();
+});

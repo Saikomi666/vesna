@@ -4943,3 +4943,40 @@ button{font-family:inherit;cursor:pointer}
 .nh-info-content p { overflow-wrap: anywhere; }
 .nh-info-toolbar [data-image-align="left"],
 .nh-info-toolbar [data-image-align="right"] { white-space: nowrap; }
+
+
+/* v7 — надёжное скрытие публикаций на чужих профилях и новостной полосы вне ЧАТА */
+.profile-publications[hidden],
+.profile-publications[aria-hidden="true"] { display: none !important; }
+body[data-active-page]:not([data-active-page="home"]) #nhHomeNews { display: none !important; }
+body[data-active-page="profile"] #nhHomeNews,
+body[data-active-page="public-profile"] #nhHomeNews { display: none !important; }
+
+/* Карточки последних вестей: текст всегда переносится внутри правой колонки. */
+.lower #nhHomeNews .nh-home-card { min-width: 0; overflow: hidden; }
+.lower #nhHomeNews .nh-home-card-copy,
+.lower #nhHomeNews .nh-home-card-copy * { min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word; }
+.lower #nhHomeNews .nh-home-card h3,
+.lower #nhHomeNews .nh-home-card p { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.lower #nhHomeNews .nh-home-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+
+/* Редактор информации: изображения плавают сами, а не занимают отдельную строку-контейнер. */
+.nh-info-rich-editor { overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; }
+.nh-info-rich-editor img { max-width: 100% !important; height: auto !important; cursor: grab; }
+.nh-info-rich-editor img[style*="float: left"],
+.nh-info-rich-editor img[style*="float:left"] { float: left !important; display: inline !important; margin: 5px 18px 12px 0 !important; }
+.nh-info-rich-editor img[style*="float: right"],
+.nh-info-rich-editor img[style*="float:right"] { float: right !important; display: inline !important; margin: 5px 0 12px 18px !important; }
+.nh-info-rich-editor img[style*="float: none"],
+.nh-info-rich-editor img[style*="float:none"] { float: none !important; display: block !important; margin: 12px auto !important; }
+.nh-info-content { overflow-wrap: anywhere; }
+.nh-info-content img[style*="float: left"],
+.nh-info-content img[style*="float:left"] { float: left !important; display: inline !important; width: min(42%, 420px) !important; margin: 5px 18px 12px 0 !important; }
+.nh-info-content img[style*="float: right"],
+.nh-info-content img[style*="float:right"] { float: right !important; display: inline !important; width: min(42%, 420px) !important; margin: 5px 0 12px 18px !important; }
+.nh-info-content img[style*="float: none"],
+.nh-info-content img[style*="float:none"] { float: none !important; display: block !important; margin: 14px auto !important; }
+
+/* Этикетка «ЭКИПАЖ» помещается в навигационную кнопку. */
+.nav button.nav-crew { font-size: clamp(10px, 1.28vw, 18px); letter-spacing: -0.5px; white-space: nowrap; }
+@media (max-width:720px) { .nav button.nav-crew { font-size: 10px; } }
