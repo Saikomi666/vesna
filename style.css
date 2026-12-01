@@ -4823,3 +4823,17 @@ button{font-family:inherit;cursor:pointer}
 .nh-clue-card audio,.nh-clue-card video{display:block;width:100%;max-width:100%;margin:12px 0;border:2px solid #111;background:#f4f4f4}
 .nh-admin-editor-window audio,.nh-admin-editor-window video{max-width:100%}
 #nhEditorMediaWrap[hidden]{display:none!important}
+
+
+/* Персонажи: личное дело с полноразмерным портретом слева и анкетой справа. */
+.nh-character-card{display:grid;grid-template-columns:minmax(260px,42%) minmax(0,1fr);gap:22px;align-items:stretch;padding:0;overflow:hidden;min-height:430px}
+.nh-character-portrait{background:#f5e8ef;border-right:4px solid #111;min-height:430px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nh-character-portrait img{width:100%;height:100%;min-height:430px;max-height:720px;object-fit:contain;display:block;margin:0;border:0;background:#f5e8ef}
+.nh-character-no-image{font:bold 13px monospace;color:#9b6a80;padding:30px;text-align:center}
+.nh-character-info{padding:22px 22px 22px 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.nh-character-info>small{font:11px monospace;letter-spacing:2px;color:#b94f7e}
+.nh-character-info h3{font-size:clamp(22px,3vw,34px);margin:0}
+.nh-character-info p{line-height:1.8;margin:0}
+.nh-character-bio{line-height:1.7;white-space:normal;width:100%;padding-top:12px;border-top:2px dotted #e7a6c4}
+.nh-character-info audio,.nh-character-info video{max-width:100%;width:min(100%,520px)}
+@media(max-width:700px){.nh-character-card{grid-template-columns:1fr}.nh-character-portrait{border-right:0;border-bottom:4px solid #111;min-height:280px}.nh-character-portrait img{min-height:280px;max-height:520px}.nh-character-info{padding:18px}}

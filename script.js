@@ -1089,25 +1089,36 @@ function setMailNotification(hasUnread) {
     mailButton.classList.toggle('has-unread', hasUnread);
 }
 
+let unreadMailCheckVersion = 0;
 async function refreshUnreadMailNotification() {
-    if (!currentUser) {
-        setMailNotification(false);
-        return;
-    }
-
+    const userId = currentUser?.id;
+    if (!userId) { setMailNotification(false); return; }
+    const version = ++unreadMailCheckVersion;
     const { count, error } = await supabaseClient
         .from('nh_private_messages')
         .select('id', { count: 'exact', head: true })
-        .eq('receiver_id', currentUser.id)
+        .eq('receiver_id', userId)
         .eq('is_read', false);
-
-    if (error) {
-        console.error('Ошибка проверки новых сообщений:', error);
-        return;
-    }
-
+    if (error) { console.error('Ошибка проверки новых сообщений:', error); return; }
+    if (version !== unreadMailCheckVersion || currentUser?.id !== userId) return;
     setMailNotification((count || 0) > 0);
 }
+
+// Realtime может временно терять соединение: периодическая сверка сохраняет
+// корректный индикатор почты даже после сна компьютера или переподключения сети.
+let mailFallbackTimer = null;
+function startMailFallbackSync() {
+    if (mailFallbackTimer) clearInterval(mailFallbackTimer);
+    if (!currentUser) return;
+    refreshUnreadMailNotification();
+    mailFallbackTimer = setInterval(async () => {
+        if (!currentUser) return;
+        await refreshUnreadMailNotification();
+        if (socialModal && !socialModal.hidden && activePrivateFriend) await loadPrivateMessages();
+    }, 15000);
+}
+window.addEventListener('focus', () => { if (currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && currentUser) { refreshUnreadMailNotification(); if (socialModal && !socialModal.hidden && activePrivateFriend) loadPrivateMessages(); } });
 
 // Индикатор сообщества доступен гостям; выбирать настроение могут только вошедшие пользователи.
 refreshCommunityMood();
@@ -1692,6 +1703,8 @@ async function logout() {
     setSelectedMood(null);
     if (paintRealtimeChannel) { supabaseClient.removeChannel(paintRealtimeChannel); paintRealtimeChannel = null; }
     socialRealtimeChannels.forEach(ch => supabaseClient.removeChannel(ch)); socialRealtimeChannels = [];
+    if (mailFallbackTimer) { clearInterval(mailFallbackTimer); mailFallbackTimer = null; }
+    setMailNotification(false);
     userMessages?.replaceChildren();
     closeSocialModal();
 
@@ -2923,10 +2936,12 @@ async function openPrivateConversation(profile) {
 async function loadPrivateMessages() {
     if (!activePrivateFriend || !currentUser) return;
     const friendId = activePrivateFriend.id;
+    const userId = currentUser.id;
     const { data, error } = await supabaseClient.from('nh_private_messages').select('*')
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${friendId}),and(sender_id.eq.${friendId},receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true }).limit(300);
     if (error) { setSocialStatus('Не удалось загрузить переписку: ' + error.message); return; }
+    if (currentUser?.id !== userId || activePrivateFriend?.id !== friendId) return;
     privateChatMessages.replaceChildren();
     for (const msg of data || []) renderPrivateMessage(msg);
     privateChatMessages.scrollTop = privateChatMessages.scrollHeight;
@@ -2979,7 +2994,7 @@ function subscribeSocialRealtime() {
             filter: `receiver_id=eq.${currentUser.id}`
         }, () => {
             loadFriendRequests();
-        }).subscribe();
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал заявок временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
 
     const messages = supabaseClient.channel('outride-private-messages-' + currentUser.id)
         .on('postgres_changes', {
@@ -3012,7 +3027,7 @@ function subscribeSocialRealtime() {
             await refreshUnreadMailNotification();
 
             loadConversations();
-        }).subscribe();
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал личных сообщений временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
 
     const sent = supabaseClient.channel('outride-private-sent-' + currentUser.id)
         .on('postgres_changes', {
@@ -3024,12 +3039,12 @@ function subscribeSocialRealtime() {
             if (activePrivateFriend?.id === payload.new.receiver_id) {
                 renderPrivateMessage(payload.new);
             }
-        }).subscribe();
+        }).subscribe(status => { if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { console.warn('Канал отправленных сообщений временно отключён:', status); setTimeout(() => { if (currentUser) subscribeSocialRealtime(); }, 2500); } });
 
     socialRealtimeChannels.push(requests, messages, sent);
 
-    // Проверяем непрочитанные сообщения при подключении
-    refreshUnreadMailNotification();
+    // Realtime + резервная синхронизация на случай потери соединения.
+    startMailFallbackSync();
 }
 
 
