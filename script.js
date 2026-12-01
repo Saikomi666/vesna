@@ -61,41 +61,8 @@ if (paintWindow && paintCloseButton) {
 }
 
 
-/* =========================================
-   БОКОВАЯ ПАНЕЛЬ
-========================================= */
+/* Правая боковая панель полностью удалена из интерфейса. */
 
-document.querySelector('.close')?.addEventListener('click', () => {
-    const panel = document.querySelector('.right');
-    panel.style.display = 'none';
-
-    let reopen = document.querySelector('.reopen-panel');
-
-    if (!reopen) {
-        reopen = document.createElement('button');
-        reopen.className = 'reopen-panel';
-        reopen.textContent = '☰';
-        reopen.setAttribute('aria-label', 'Открыть панель');
-
-        document.body.appendChild(reopen);
-
-        reopen.addEventListener('click', () => {
-            panel.style.display = '';
-            reopen.remove();
-        });
-    }
-});
-
-
-document.querySelector('.hand')?.addEventListener('click', () => {
-    document.body.classList.toggle('hand-mode');
-
-    alert(
-        document.body.classList.contains('hand-mode')
-            ? 'Режим указателя включён'
-            : 'Режим указателя выключен'
-    );
-});
 
 
 let siteSearchInput = null;

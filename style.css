@@ -67,7 +67,7 @@ button{font-family:inherit;cursor:pointer}
 
 
 .profile{height:46px;width:169px;background:var(--blue);border:4px solid #000;box-shadow:inset 0 0 0 3px #fff0f6;color:#fff;text-shadow:2px 2px #9b456d;font-size:14px}
-.layout{display:grid;grid-template-columns:218px minmax(0,1fr) 118px;max-width:1600px;margin:26px auto 0;background:#fff;min-height:calc(100vh - 98px);border-top:2px solid #333}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1600px;margin:26px auto 0;background:#fff;min-height:calc(100vh - 98px);border-top:2px solid #333}
 .left{border-right:2px solid #050505;position:relative;padding:14px 18px;background:white;min-height:900px}
 .our-tide{text-align:center;font-size:clamp(25px,2.8vw,42px);line-height:1.08;color:#e7a6c4;text-shadow:3px 3px #a84f78,5px 5px #f6cfe0;letter-spacing:-3px;margin:0 0 21px}
 .percent{height:85px;border:4px solid #050505;background:var(--lime);box-shadow:inset 0 0 0 3px white;color:white;text-shadow:3px 3px #526c10;display:grid;place-items:center;font-size:39px;letter-spacing:-3px;margin-bottom:11px}
@@ -341,7 +341,7 @@ button{font-family:inherit;cursor:pointer}
     padding: 38px 8px 20px;
     position: relative;
 }
-@media(max-width:1100px){.layout{grid-template-columns:165px minmax(0,1fr) 75px}.left{padding:12px}.side-text{font-size:10px;margin:120px 0}.hero{height:235px;padding:20px}.folder{width:165px;height:150px;right:4%}.lower{grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr);gap:12px;padding:10px}.paint-main{height:390px}.nav{gap:10px}.right{gap:24px}.close{width:53px;height:53px;font-size:44px}.hand,.magnify{font-size:40px}.article{height:auto;min-height:180px}.article-row{grid-template-columns:minmax(70px,42%) minmax(0,1fr)}}
+@media(max-width:1100px){.layout{grid-template-columns:165px minmax(0,1fr)}.left{padding:12px}.side-text{font-size:10px;margin:120px 0}.hero{height:235px;padding:20px}.folder{width:165px;height:150px;right:4%}.lower{grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr);gap:12px;padding:10px}.paint-main{height:390px}.nav{gap:10px}.right{gap:24px}.close{width:53px;height:53px;font-size:44px}.hand,.magnify{font-size:40px}.article{height:auto;min-height:180px}.article-row{grid-template-columns:minmax(70px,42%) minmax(0,1fr)}}
 @media(max-width:720px){.topbar{height:62px;padding:0 10px}.wordmark{font-size:25px}.bike{font-size:25px}.top-right{gap:8px}.mail{width:42px;height:36px}.profile{width:112px;height:38px;font-size:10px}.layout{display:block;margin:0;border:0}.left,.right{display:none}.hero{height:175px;padding:14px}.hero h1{font-size:clamp(32px,9vw,55px)}.loader{font-size:27px}.grid-pattern{right:5%;background-size:22px 22px}.folder{width:88px;height:85px;right:4%;top:30px;border-width:5px;opacity:.85}.folder-tab{display:none}.folder-front{top:25px;height:7px;border-top-width:5px;border-bottom-width:5px}.nav{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px;border-bottom:8px solid #555}.nav button{height:40px;font-size:11px}.lower{display:flex;flex-direction:column;padding:10px;gap:14px}.paint-main{height:350px;grid-template-columns:60px minmax(0,1fr) 15px}.toolbar{grid-auto-rows:29px}.toolbar div:not(.tool-box){font-size:17px}.tool-box{height:65px}.speech{font-size:8px;border-width:3px;padding:7px;border-radius:13px}.speech:after{width:13px;height:13px;bottom:-12px;border-width:3px}.first{height:78px}.second{height:78px}.third{height:55px;padding-top:13px}.colors i{width:17px;height:17px}.articles{display:flex}.article{height:auto;min-height:175px}.article-row p{font-size:10px}.paint-status{font-size:10px}}
 /* Оформление кнопок правой панели */
 .right button {
@@ -4997,3 +4997,6 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 .nh-info-content img[style*="float:left"] { float: left !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 18px 12px 0 !important; }
 .nh-info-content img[style*="float: right"],
 .nh-info-content img[style*="float:right"] { float: right !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 0 12px 18px !important; }
+
+/* Правая декоративная панель удалена по запросу: без пустой колонки и кнопки возврата. */
+.layout > .right, .reopen-panel { display:none !important; }
