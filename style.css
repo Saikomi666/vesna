@@ -5000,3 +5000,172 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 
 /* Правая декоративная панель удалена по запросу: без пустой колонки и кнопки возврата. */
 .layout > .right, .reopen-panel { display:none !important; }
+
+/* v11 — компактный заголовок и полноценная мобильная версия всех разделов */
+.hero h1 {
+  font-size: clamp(26px, 3.9vw, 56px) !important;
+  line-height: 1.18;
+  max-width: min(100%, 980px);
+  overflow-wrap: anywhere;
+}
+.hero { min-width: 0; }
+.hero-word { min-width: 0; max-width: 100%; }
+
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { min-width:320px; }
+  .topbar {
+    position:relative; height:auto; min-height:54px; padding:7px 9px;
+    gap:7px; flex-wrap:wrap; overflow:visible;
+  }
+  .wordmark { flex:1 1 100%; width:100%; justify-content:center; font-size:clamp(14px,4vw,20px)!important; line-height:1.2; }
+  .top-right { width:100%; justify-content:center; gap:9px; flex-wrap:wrap; }
+  .mail { width:38px; min-width:38px; height:36px; }
+  .profile, .top-logout { min-width:0; width:auto; height:36px; padding:0 10px; font-size:9px; }
+
+  /* Левая колонка превращается в компактную панель, чтобы мобильные пользователи
+     не теряли переключатель оформления, индикатор и мусорку. */
+  .layout { display:flex!important; flex-direction:column; width:100%; max-width:100%; margin:0; min-height:0; }
+  .left {
+    display:flex!important; flex-direction:row; align-items:center; justify-content:space-between;
+    gap:9px; width:100%; min-height:0; padding:8px 10px;
+    border-right:0; border-bottom:2px solid #111; background:#fff;
+  }
+  .our-tide { flex:0 0 auto; margin:0; font-size:15px; letter-spacing:-1px; }
+  .percent { flex:0 0 auto; width:72px; height:38px; margin:0; border-width:3px; font-size:18px; }
+  .swatches { flex:1 1 auto; min-width:0; flex-wrap:nowrap; gap:4px; justify-content:center; }
+  .swatches button { width:17px; min-width:17px; height:17px; }
+  .side-text { display:none!important; }
+  .trash { display:flex!important; flex:0 0 42px; width:42px; height:42px; }
+  .trash-icon { width:100%; height:100%; }
+  .main { width:100%; min-width:0; }
+
+  .hero {
+    width:100%; height:auto!important; min-height:105px!important; max-height:none;
+    padding:12px 9px!important; justify-content:center; overflow:hidden;
+  }
+  .hero-word { width:100%; justify-content:center; gap:5px!important; }
+  .hero h1 {
+    width:auto; max-width:calc(100vw - 90px); padding:4px!important;
+    font-size:clamp(15px,4.5vw,25px)!important; line-height:1.25;
+    white-space:normal!important; text-align:center; overflow-wrap:anywhere;
+  }
+  .loader-bg { width:34px!important; height:34px!important; flex:0 0 34px!important; }
+  .loader { width:30px!important; height:30px!important; }
+  .folder { display:none!important; }
+
+  .nav {
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    width:100%; height:auto; gap:5px; padding:7px;
+    border-bottom:6px solid #555;
+  }
+  .nav button {
+    min-width:0; width:100%; height:auto; min-height:38px; padding:5px 2px;
+    font-size:clamp(8px,2.4vw,11px)!important; line-height:1.25;
+    white-space:normal; overflow-wrap:anywhere;
+  }
+  .nav button.nav-crew { font-size:clamp(8px,2.3vw,10px)!important; }
+
+  .lower {
+    display:flex!important; flex-direction:column; width:100%; min-width:0;
+    padding:9px 7px 20px; gap:12px; overflow:visible;
+  }
+  .lower > *, .nh-page, .nh-page * { min-width:0; max-width:100%; }
+  .paint { width:100%; max-width:100%; min-width:0; }
+  .paint-title { min-width:0; height:auto; min-height:38px; padding:5px; }
+  .paint-title-text { font-size:clamp(8px,2.6vw,11px); white-space:normal; overflow-wrap:anywhere; }
+
+  /* В мобильном Paint все 16 кнопок доступны: панель инструментов сверху,
+     сетка 4×4, описание выбранного инструмента остаётся видимым. */
+  .paint-main {
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(300px,52vh)!important;
+    width:100%; height:auto!important; min-height:0!important; overflow:visible;
+  }
+  .toolbar {
+    display:grid!important; grid-row:1!important; grid-column:1!important;
+    width:100%!important; min-width:0!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:38px!important; gap:4px!important; padding:6px!important;
+    overflow:visible!important; border-right:0; border-bottom:3px solid #888;
+  }
+  .toolbar button { display:block!important; width:100%; min-width:0; height:38px!important; min-height:38px!important; font-size:20px!important; }
+  .toolbar .tool-box {
+    display:block!important; grid-column:1/-1!important; width:100%; height:auto!important;
+    min-height:36px; margin:2px 0 0!important; padding:7px!important;
+    font-size:10px!important; line-height:1.4; overflow-wrap:anywhere;
+  }
+  .paint-main .canvas {
+    display:block!important; grid-column:1!important; grid-row:2!important;
+    width:100%; min-width:0; min-height:300px!important; height:100%; overflow:auto;
+    touch-action:pan-y;
+  }
+  .v-scroll, .h-scroll { display:none!important; }
+  .paint-main .user-messages { padding:10px; gap:10px; }
+  .paint-main .message-item { max-width:92%; }
+  .chat-compose { display:flex; width:100%; min-width:0; gap:6px; padding:7px; }
+  .chat-compose input { flex:1 1 auto; width:0; min-width:0; height:42px; font-size:14px; }
+  .chat-compose button { flex:0 0 66px; width:66px; min-width:66px; height:42px; font-size:9px; }
+  .colors {
+    display:flex!important; flex-wrap:nowrap!important; width:100%; height:auto; min-height:48px;
+    max-height:none; overflow-x:auto!important; overflow-y:hidden; gap:6px; padding:8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .colors button { flex:0 0 23px; width:23px; height:23px; }
+  .color-pair { flex:0 0 30px; width:30px; }
+  .paint-status { height:auto; min-height:30px; white-space:normal; overflow-wrap:anywhere; font-size:10px; line-height:1.4; }
+
+  /* Все разделы, карточки и формы остаются доступны без горизонтального скролла. */
+  .nh-page { width:100%; margin:10px 0; padding:12px!important; min-height:0; }
+  .nh-page-head h2 { font-size:clamp(18px,5vw,28px); overflow-wrap:anywhere; }
+  .nh-page-head p, .nh-page-head span { font-size:9px; line-height:1.5; }
+  .nh-info-content, .nh-contact-terminal, .nh-console, .nh-clue-card, .nh-news-card, .nh-crew-card { padding:10px!important; }
+  .nh-info-content img { max-width:100%!important; height:auto!important; }
+  .nh-info-content img[style*="float: left"], .nh-info-content img[style*="float:left"],
+  .nh-info-content img[style*="float: right"], .nh-info-content img[style*="float:right"] {
+    max-width:48%!important; width:48%!important;
+  }
+  .nh-news-grid, .nh-clues-list, .nh-crew-grid { grid-template-columns:minmax(0,1fr)!important; }
+  #nhNewsGrid.nh-news-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .nh-news-card, .nh-clue-card, .nh-crew-card { width:100%; overflow-wrap:anywhere; }
+  .nh-news-card img, .nh-clue-card img, .nh-crew-card img { max-width:100%; height:auto; object-fit:contain; }
+  .nh-character-card { grid-template-columns:minmax(0,1fr)!important; }
+  .nh-character-portrait { min-height:0!important; border-right:0!important; border-bottom:3px solid #111; }
+  .nh-character-portrait img { width:100%; max-height:65vh; object-fit:contain; }
+  .nh-console form { padding:12px; }
+  .nh-console form>div { flex-direction:column; }
+  .nh-console input, .nh-console textarea, .nh-console select, .nh-console button { width:100%; max-width:100%; min-width:0; }
+  .nh-admin-tools { display:flex; flex-wrap:wrap; gap:6px; }
+  .nh-admin-tools button { flex:1 1 130px; min-width:0; }
+
+  /* Модальные окна и редакторы — во весь экран телефона, со своей прокруткой. */
+  .modal, .modal-overlay, .nh-modal, .nh-modal-overlay, .outride-admin-modal,
+  .social-modal, .mail-modal, .profile-modal {
+    padding:5px!important; align-items:center; justify-content:center;
+  }
+  .modal-content, .modal-window, .nh-modal-window, .outride-admin-window,
+  .social-window, .mail-window, .profile-window {
+    width:calc(100vw - 12px)!important; max-width:calc(100vw - 12px)!important;
+    max-height:94dvh!important; overflow:auto!important; padding:10px!important;
+  }
+  .outride-admin-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .outride-admin-tabs button { min-width:0; font-size:8px; padding:8px 4px; }
+  input, textarea, select, button { max-width:100%; }
+  textarea { resize:vertical; }
+  table { display:block; max-width:100%; overflow-x:auto; }
+}
+
+@media (max-width: 420px) {
+  .left { gap:5px; padding:6px; }
+  .our-tide { font-size:12px; }
+  .percent { width:57px; height:34px; font-size:15px; }
+  .swatches { gap:2px; }
+  .swatches button { width:14px; min-width:14px; height:14px; }
+  .trash { flex-basis:34px; width:34px; height:34px; }
+  .hero h1 { font-size:clamp(13px,4vw,18px)!important; max-width:calc(100vw - 78px); }
+  .nav { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .nav button { min-height:36px; }
+  .toolbar { grid-template-columns:repeat(4,minmax(0,1fr))!important; grid-auto-rows:35px!important; }
+  .toolbar button { height:35px!important; min-height:35px!important; }
+  .paint-main { grid-template-rows:auto minmax(270px,48vh)!important; }
+  .paint-main .canvas { min-height:270px!important; }
+}
