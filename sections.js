@@ -128,30 +128,139 @@
           <div class="nh-admin-editor-actions"><button type="submit" id="nhEditorSave">СОХРАНИТЬ</button><button type="button" id="nhEditorCancel">ОТМЕНА</button></div>
         </form></section>`;
       document.body.append(modal);
-      const rich=modal.querySelector('#nhInfoRichEditor');
-      modal.querySelectorAll('[data-cmd]').forEach(btn=>btn.addEventListener('mousedown',rememberInfoCaret)); modal.querySelectorAll('[data-cmd]').forEach(btn=>btn.addEventListener('click',()=>{restoreInfoCaret();document.execCommand(btn.dataset.cmd,false,null);rememberInfoCaret();}));
-      modal.querySelectorAll('[data-align]').forEach(btn=>btn.addEventListener('mousedown',rememberInfoCaret)); modal.querySelectorAll('[data-align]').forEach(btn=>btn.addEventListener('click',()=>{restoreInfoCaret();document.execCommand('justify'+btn.dataset.align,false,null);rememberInfoCaret();}));
-      modal.querySelectorAll('[data-block]').forEach(btn=>btn.addEventListener('click',()=>{rich.focus();document.execCommand('formatBlock',false,btn.dataset.block);}));
-      modal.querySelector('#nhInfoTextColor').addEventListener('input',e=>{rich.focus();document.execCommand('foreColor',false,e.target.value);});
+      const rich = modal.querySelector('#nhInfoRichEditor');
       let selectedInfoImage = null;
       let savedInfoRange = null;
-      const rememberInfoCaret = () => { const sel=window.getSelection(); if(sel && sel.rangeCount && rich.contains(sel.anchorNode)) savedInfoRange=sel.getRangeAt(0).cloneRange(); };
-      const restoreInfoCaret = () => { rich.focus(); const sel=window.getSelection(); if(savedInfoRange && sel){sel.removeAllRanges();sel.addRange(savedInfoRange);} };
-      const selectInfoImage = img => { if(selectedInfoImage) selectedInfoImage.classList.remove('nh-info-image-selected'); selectedInfoImage=img||null; if(selectedInfoImage) selectedInfoImage.classList.add('nh-info-image-selected'); };
-      rich.addEventListener('keyup',rememberInfoCaret); rich.addEventListener('mouseup',rememberInfoCaret); rich.addEventListener('input',rememberInfoCaret);
-      rich.addEventListener('click',e=>{if(e.target?.tagName==='IMG')selectInfoImage(e.target);else if(!e.target.closest('img'))selectInfoImage(null);rememberInfoCaret();});
-      rich.addEventListener('dragstart',e=>{if(e.target?.tagName==='IMG'){selectInfoImage(e.target);e.dataTransfer.setData('text/plain','nh-info-image');}});
-      rich.addEventListener('dragover',e=>{if(selectedInfoImage)e.preventDefault();});
-      rich.addEventListener('drop',e=>{if(!selectedInfoImage)return;e.preventDefault();const range=document.caretRangeFromPoint?.(e.clientX,e.clientY) || (()=>{const pos=document.caretPositionFromPoint?.(e.clientX,e.clientY);if(!pos)return null;const r=document.createRange();r.setStart(pos.offsetNode,pos.offset);r.collapse(true);return r;})();if(range){range.insertNode(selectedInfoImage);selectInfoImage(selectedInfoImage);rememberInfoCaret();}});
-      modal.querySelector('#nhInfoDeleteImage').addEventListener('click',()=>{if(selectedInfoImage){const img=selectedInfoImage;const parent=img.parentElement;img.remove();if(parent && parent.tagName==='P' && !parent.textContent.trim() && !parent.querySelector('img,video,audio'))parent.remove();selectedInfoImage=null;}});
-      modal.querySelector('#nhInfoImageSize').addEventListener('change',e=>{if(selectedInfoImage){selectedInfoImage.style.width=e.target.value;selectedInfoImage.style.height='auto';selectedInfoImage.style.maxWidth='100%';}});
-      modal.querySelectorAll('[data-image-align]').forEach(btn=>btn.addEventListener('click',()=>{if(!selectedInfoImage)return;const img=selectedInfoImage;img.style.clear='none';img.style.display=btn.dataset.imageAlign==='center'?'block':'inline';img.style.float=btn.dataset.imageAlign==='center'?'none':btn.dataset.imageAlign;img.style.width=btn.dataset.imageAlign==='center'?(img.dataset.originalWidth||'75%'):'42%';img.style.maxWidth='100%';img.style.height='auto';img.style.margin=btn.dataset.imageAlign==='left'?'5px 18px 12px 0':btn.dataset.imageAlign==='right'?'5px 0 12px 18px':'12px auto';img.style.verticalAlign='top';}));
-      modal.querySelector('#nhInfoInsertImage').addEventListener('mousedown',rememberInfoCaret);
-      modal.querySelector('#nhInfoInsertImage').addEventListener('click',()=>{rememberInfoCaret();modal.querySelector('#nhInfoImageFile').click();});
-      modal.querySelector('#nhInfoInsertMedia').addEventListener('mousedown',rememberInfoCaret);
-      modal.querySelector('#nhInfoInsertMedia').addEventListener('click',()=>{rememberInfoCaret();modal.querySelector('#nhInfoMediaFile').click();});
-      modal.querySelector('#nhInfoImageFile').addEventListener('change',async e=>{try{if(e.target.files.length>8)throw new Error('Можно добавить не более 8 изображений за один раз.');const urls=await uploadFiles(e.target.files,'image');restoreInfoCaret();urls.forEach(url=>{const img=document.createElement('img');img.src=url;img.alt='Иллюстрация';img.draggable=true;img.dataset.originalWidth='75%';img.style.cssText='float:none;display:block;width:75%;max-width:100%;height:auto;margin:12px auto;vertical-align:top;';const sel=window.getSelection();const range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if(range && rich.contains(range.startContainer)){range.insertNode(img);range.setStartAfter(img);range.collapse(true);sel.removeAllRanges();sel.addRange(range);}else rich.append(img);selectInfoImage(img);});rememberInfoCaret();}catch(err){modal.querySelector('#nhEditorStatus').textContent='ОШИБКА ЗАГРУЗКИ: '+err.message;}e.target.value='';});
-      modal.querySelector('#nhInfoMediaFile').addEventListener('change',async e=>{try{const urls=await uploadFiles(e.target.files,'media');restoreInfoCaret();urls.forEach(url=>{const video=/\.(mp4|webm|mov|m4v)(\?|$)/i.test(url);const node=document.createElement(video?'video':'audio');node.controls=true;node.src=url;node.style.maxWidth='100%';node.style.display='block';node.style.margin='12px 0';const sel=window.getSelection();const range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if(range&&rich.contains(range.startContainer)){range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);}else rich.append(node);});rememberInfoCaret();}catch(err){modal.querySelector('#nhEditorStatus').textContent='ОШИБКА ЗАГРУЗКИ: '+err.message;}e.target.value='';});
+      const rememberInfoCaret = () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount && rich.contains(sel.anchorNode)) savedInfoRange = sel.getRangeAt(0).cloneRange();
+      };
+      const restoreInfoCaret = () => {
+        rich.focus();
+        const sel = window.getSelection();
+        if (savedInfoRange && sel && rich.contains(savedInfoRange.startContainer)) {
+          sel.removeAllRanges(); sel.addRange(savedInfoRange);
+        }
+      };
+      const selectInfoImage = img => {
+        if (selectedInfoImage) selectedInfoImage.classList.remove('nh-info-image-selected');
+        selectedInfoImage = img || null;
+        if (selectedInfoImage) {
+          selectedInfoImage.classList.add('nh-info-image-selected');
+          const width = selectedInfoImage.style.width || '75%';
+          const size = modal.querySelector('#nhInfoImageSize');
+          size.value = ['25%','50%','75%','100%'].includes(width) ? width : '75%';
+        }
+      };
+      const ensureTextParagraph = range => {
+        let node = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+        const block = node?.closest?.('p,div,h1,h2,h3,li,blockquote');
+        if (block && rich.contains(block)) return block;
+        const p = document.createElement('p');
+        p.append(document.createElement('br'));
+        range.insertNode(p);
+        const r = document.createRange(); r.selectNodeContents(p); r.collapse(false);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        return p;
+      };
+      const insertNodeAtCaret = node => {
+        restoreInfoCaret();
+        let sel = window.getSelection();
+        let range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+        if (!range || !rich.contains(range.startContainer)) {
+          rich.append(document.createElement('p'));
+          const p = rich.lastElementChild; range = document.createRange(); range.selectNodeContents(p); range.collapse(false);
+          sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        }
+        const block = ensureTextParagraph(range);
+        range = window.getSelection().getRangeAt(0);
+        if (block && block.tagName === 'P' && block.childNodes.length === 1 && block.firstChild.tagName === 'BR') block.replaceChildren();
+        range.insertNode(node);
+        range.setStartAfter(node); range.collapse(true);
+        sel.removeAllRanges(); sel.addRange(range);
+        rememberInfoCaret();
+      };
+      // Declare caret helpers BEFORE wiring toolbar events; otherwise the first
+      // opening of the editor can hit the temporal-dead-zone ReferenceError.
+      modal.querySelectorAll('[data-cmd]').forEach(btn => {
+        btn.addEventListener('mousedown', rememberInfoCaret);
+        btn.addEventListener('click', () => { restoreInfoCaret(); document.execCommand(btn.dataset.cmd, false, null); rememberInfoCaret(); });
+      });
+      modal.querySelectorAll('[data-align]').forEach(btn => {
+        btn.addEventListener('mousedown', rememberInfoCaret);
+        btn.addEventListener('click', () => { restoreInfoCaret(); document.execCommand('justify' + btn.dataset.align, false, null); rememberInfoCaret(); });
+      });
+      modal.querySelectorAll('[data-block]').forEach(btn => btn.addEventListener('mousedown', rememberInfoCaret));
+      modal.querySelectorAll('[data-block]').forEach(btn => btn.addEventListener('click', () => { restoreInfoCaret(); document.execCommand('formatBlock', false, btn.dataset.block); rememberInfoCaret(); }));
+      modal.querySelector('#nhInfoTextColor').addEventListener('mousedown', rememberInfoCaret);
+      modal.querySelector('#nhInfoTextColor').addEventListener('input', e => { restoreInfoCaret(); document.execCommand('foreColor', false, e.target.value); rememberInfoCaret(); });
+      rich.addEventListener('keyup', rememberInfoCaret);
+      rich.addEventListener('mouseup', rememberInfoCaret);
+      rich.addEventListener('input', rememberInfoCaret);
+      rich.addEventListener('click', e => { if (e.target?.tagName === 'IMG') selectInfoImage(e.target); else if (!e.target.closest('img')) selectInfoImage(null); rememberInfoCaret(); });
+      rich.addEventListener('dragstart', e => { if (e.target?.tagName === 'IMG') { selectInfoImage(e.target); e.dataTransfer.setData('text/plain', 'nh-info-image'); } });
+      rich.addEventListener('dragover', e => { if (selectedInfoImage) e.preventDefault(); });
+      rich.addEventListener('drop', e => {
+        if (!selectedInfoImage) return;
+        e.preventDefault();
+        const range = document.caretRangeFromPoint?.(e.clientX, e.clientY) || (() => { const pos = document.caretPositionFromPoint?.(e.clientX, e.clientY); if (!pos) return null; const r = document.createRange(); r.setStart(pos.offsetNode, pos.offset); r.collapse(true); return r; })();
+        if (range && rich.contains(range.startContainer)) { range.insertNode(selectedInfoImage); selectInfoImage(selectedInfoImage); rememberInfoCaret(); }
+      });
+      modal.querySelector('#nhInfoDeleteImage').addEventListener('click', () => {
+        if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
+        const img = selectedInfoImage; const parent = img.parentElement; img.remove();
+        if (parent && parent.tagName === 'P' && !parent.textContent.trim() && !parent.querySelector('img,video,audio')) parent.remove();
+        selectedInfoImage = null; rememberInfoCaret();
+      });
+      modal.querySelector('#nhInfoImageSize').addEventListener('change', e => {
+        if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
+        selectedInfoImage.style.width = e.target.value; selectedInfoImage.style.height = 'auto'; selectedInfoImage.style.maxWidth = '100%';
+      });
+      modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('mousedown', rememberInfoCaret));
+      modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('click', () => {
+        if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
+        const img = selectedInfoImage, side = btn.dataset.imageAlign;
+        img.style.clear = 'none'; img.style.float = side === 'center' ? 'none' : side;
+        img.style.display = side === 'center' ? 'block' : 'inline-block';
+        img.style.width = side === 'center' ? (img.dataset.originalWidth || '75%') : '42%';
+        img.style.maxWidth = '100%'; img.style.height = 'auto';
+        img.style.margin = side === 'left' ? '5px 18px 12px 0' : side === 'right' ? '5px 0 12px 18px' : '12px auto';
+        img.style.verticalAlign = 'top';
+      }));
+      modal.querySelector('#nhInfoInsertImage').addEventListener('mousedown', rememberInfoCaret);
+      modal.querySelector('#nhInfoInsertImage').addEventListener('click', () => { rememberInfoCaret(); modal.querySelector('#nhInfoImageFile').click(); });
+      modal.querySelector('#nhInfoInsertMedia').addEventListener('mousedown', rememberInfoCaret);
+      modal.querySelector('#nhInfoInsertMedia').addEventListener('click', () => { rememberInfoCaret(); modal.querySelector('#nhInfoMediaFile').click(); });
+      modal.querySelector('#nhInfoImageFile').addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        try {
+          if (!files.length) return;
+          if (files.length > 8) throw new Error('Можно добавить не более 8 изображений за один раз.');
+          if (!loggedIn()) throw new Error('Для загрузки изображения необходимо войти в аккаунт.');
+          const urls = await uploadFiles(files, 'image');
+          urls.forEach(url => {
+            const img = document.createElement('img'); img.src = url; img.alt = 'Иллюстрация'; img.draggable = true;
+            img.dataset.originalWidth = '75%';
+            img.style.cssText = 'float:none;display:block;width:75%;max-width:100%;height:auto;margin:12px auto;vertical-align:top;';
+            insertNodeAtCaret(img); selectInfoImage(img);
+          });
+          modal.querySelector('#nhEditorStatus').textContent = 'ИЗОБРАЖЕНИЕ ДОБАВЛЕНО. НАЖМИ НА НЕГО, ЧТОБЫ ИЗМЕНИТЬ РАЗМЕР, ОБТЕКАНИЕ ИЛИ УДАЛИТЬ.';
+        } catch (err) { modal.querySelector('#nhEditorStatus').textContent = 'ОШИБКА ЗАГРУЗКИ: ' + (err.message || err); }
+        finally { e.target.value = ''; }
+      });
+      modal.querySelector('#nhInfoMediaFile').addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        try {
+          if (!files.length) return;
+          if (!loggedIn()) throw new Error('Для загрузки медиа необходимо войти в аккаунт.');
+          const urls = await uploadFiles(files, 'media');
+          urls.forEach(url => { const video = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url); const node = document.createElement(video ? 'video' : 'audio'); node.controls = true; node.src = url; node.style.maxWidth = '100%'; node.style.display = 'block'; node.style.margin = '12px 0'; insertNodeAtCaret(node); });
+          modal.querySelector('#nhEditorStatus').textContent = 'МЕДИАФАЙЛ ДОБАВЛЕН.';
+        } catch (err) { modal.querySelector('#nhEditorStatus').textContent = 'ОШИБКА ЗАГРУЗКИ: ' + (err.message || err); }
+        finally { e.target.value = ''; }
+      });
+      // Keep old images editable after reopening the information editor.
+      rich.addEventListener('click', e => { if (e.target?.tagName === 'IMG') selectInfoImage(e.target); });
       modal.querySelector('#nhEditorCancel').addEventListener('click', () => modal.hidden = true);
       modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
       const showPreview = () => {
@@ -186,6 +295,10 @@
     modal.querySelector('#nhEditorBody').value = kind === 'info' ? (row?.body || '') : (row?.body || row?.bio || '');
     const rich=modal.querySelector('#nhInfoRichEditor');
     rich.innerHTML=kind==='info'?(row?.body||''):'';
+    // Normalize legacy standalone images into text-flow paragraphs so float wrapping works.
+    if (kind === 'info') {
+      Array.from(rich.querySelectorAll(':scope > img')).forEach(img => { const p=document.createElement('p'); img.replaceWith(p); p.append(img, document.createTextNode(' ')); });
+    }
     rich.hidden=kind!=='info';
     modal.querySelector('#nhEditorBody').hidden=kind==='info';
     modal.querySelector('#nhInfoToolbar').hidden=kind!=='info';

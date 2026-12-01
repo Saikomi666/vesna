@@ -4980,3 +4980,20 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 /* Этикетка «ЭКИПАЖ» помещается в навигационную кнопку. */
 .nav button.nav-crew { font-size: clamp(10px, 1.28vw, 18px); letter-spacing: -0.5px; white-space: nowrap; }
 @media (max-width:720px) { .nav button.nav-crew { font-size: 10px; } }
+
+/* v8: устойчивое редактирование изображений и настоящее обтекание текста в ИНФО */
+.nh-info-rich-editor { overflow-x: hidden; overflow-y: auto; }
+.nh-info-rich-editor p { display: block; min-height: 1.4em; margin: 0 0 12px; line-height: 1.65; }
+.nh-info-rich-editor img { box-sizing: border-box; max-width: 100% !important; height: auto !important; cursor: grab; }
+.nh-info-rich-editor img[style*="float: left"],
+.nh-info-rich-editor img[style*="float:left"] { float: left !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 18px 12px 0 !important; }
+.nh-info-rich-editor img[style*="float: right"],
+.nh-info-rich-editor img[style*="float:right"] { float: right !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 0 12px 18px !important; }
+.nh-info-rich-editor img[style*="float: none"],
+.nh-info-rich-editor img[style*="float:none"] { float: none !important; display: block !important; max-width: 100% !important; margin: 12px auto !important; }
+.nh-info-rich-editor img.nh-info-image-selected { outline: 3px dashed #d34f91; outline-offset: 3px; }
+.nh-info-content p { display: flow-root; overflow-wrap: anywhere; }
+.nh-info-content img[style*="float: left"],
+.nh-info-content img[style*="float:left"] { float: left !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 18px 12px 0 !important; }
+.nh-info-content img[style*="float: right"],
+.nh-info-content img[style*="float:right"] { float: right !important; display: inline-block !important; width: 42% !important; max-width: 42% !important; margin: 5px 0 12px 18px !important; }
