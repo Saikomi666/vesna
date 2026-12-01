@@ -3210,7 +3210,23 @@ async function outrideOpenAdmin() {
     await outrideAdminTab('messages');
 }
 
-/* Окно уведомлений — доступно каждому вошедшему пользователю. */
+/* Личные отметки удаления: уведомление скрывается только у того, кто его удалил. */
+async function outrideGetVisibleNotifications() {
+    if (!currentUser) return { data: [], error: null };
+    const [{ data: notices, error }, { data: dismissed, error: dismissError }] = await Promise.all([
+        supabaseClient.from('nh_admin_notifications').select('*').order('created_at', { ascending: false }).limit(100),
+        supabaseClient.from('nh_notification_dismissals').select('notification_id').eq('user_id', currentUser.id)
+    ]);
+    if (error || dismissError) return { data: null, error: error || dismissError };
+    const hiddenIds = new Set((dismissed || []).map(x => x.notification_id));
+    return { data: (notices || []).filter(n => !hiddenIds.has(n.id)), error: null };
+}
+async function outrideRefreshTrashIndicator() {
+    if (!currentUser) { document.querySelector('.trash')?.classList.remove('has-admin-notice'); return; }
+    const { data, error } = await outrideGetVisibleNotifications();
+    if (error) { console.warn('Не удалось обновить уведомления:', error); return; }
+    document.querySelector('.trash')?.classList.toggle('has-admin-notice', !!data?.length);
+}
 async function outrideOpenNotifications() {
     if (!currentUser) { authModal.hidden = false; return; }
     let modal = document.querySelector('#outrideNotificationsModal');
@@ -3219,7 +3235,7 @@ async function outrideOpenNotifications() {
         modal.id = 'outrideNotificationsModal';
         modal.className = 'outride-admin-modal';
         modal.innerHTML = `<section class="outride-admin-window" role="dialog" aria-modal="true">
-          <header class="outride-admin-head"><h2>УВЕДОМЛЕНИЯ OUTRIDE</h2><button type="button" id="outrideNoticesClose">×</button></header>
+          <header class="outride-admin-head"><h2>УВЕДОМЛЕНИЯ</h2><button type="button" id="outrideNoticesClose">×</button></header>
           <div class="outride-admin-content" id="outrideNoticesList"></div></section>`;
         document.body.append(modal);
         modal.querySelector('#outrideNoticesClose').addEventListener('click', () => modal.hidden = true);
@@ -3228,24 +3244,43 @@ async function outrideOpenNotifications() {
     modal.hidden = false;
     const list = modal.querySelector('#outrideNoticesList');
     list.textContent = 'ЗАГРУЗКА...';
-    const { data, error } = await supabaseClient.from('nh_admin_notifications').select('*').order('created_at', { ascending: false }).limit(100);
+    const { data, error } = await outrideGetVisibleNotifications();
     list.replaceChildren();
-    if (error) { list.textContent = 'Не удалось загрузить уведомления. Проверь SQL-настройку таблицы.'; return; }
-    if (!data?.length) { list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.'; return; }
-    data.forEach(item => {
-        const card = outrideEl('article', undefined, 'outride-admin-item');
+    if (error) { list.textContent = 'Не удалось загрузить уведомления. Проверь SQL-миграцию.'; return; }
+    if (!data?.length) { list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.'; }
+    (data || []).forEach(item => {
+        const card = outrideEl('article', undefined, 'outride-notice-row');
         card.append(outrideEl('strong', item.title), outrideEl('p', item.body), outrideEl('small', new Date(item.created_at).toLocaleString('ru-RU')));
-        list.append(card);
+        const remove = outrideEl('button', 'УДАЛИТЬ ИЗ МОЕЙ МУСОРКИ');
+        remove.type = 'button';
+        remove.addEventListener('click', async () => {
+            remove.disabled = true;
+            const { error: saveError } = await supabaseClient.from('nh_notification_dismissals').upsert({ user_id: currentUser.id, notification_id: item.id }, { onConflict: 'user_id,notification_id' });
+            if (saveError) { remove.disabled = false; outrideStatus('Не удалось удалить уведомление: ' + saveError.message); return; }
+            card.remove();
+            if (!list.querySelector('.outride-notice-row')) list.textContent = 'ПОКА НЕТ УВЕДОМЛЕНИЙ.';
+            await outrideRefreshTrashIndicator();
+        });
+        card.append(remove); list.append(card);
     });
+    if (outrideIsAdmin) {
+        const admin = outrideEl('button', 'ОТКРЫТЬ АДМИН-ПАНЕЛЬ');
+        admin.addEventListener('click', async () => { modal.hidden = true; await outrideOpenAdmin(); });
+        list.append(admin);
+    }
+    await outrideRefreshTrashIndicator();
 }
 function outrideSubscribeNotifications() {
     if (outrideNoticeChannel) supabaseClient.removeChannel(outrideNoticeChannel);
-    outrideNoticeChannel = supabaseClient.channel('outride-admin-notifications')
+    outrideNoticeChannel = supabaseClient.channel('outride-admin-notifications-' + (currentUser?.id || 'guest'))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'nh_admin_notifications' }, () => {
-          document.querySelector('.trash')?.classList.add('has-admin-notice');
+          outrideRefreshTrashIndicator();
+          const modal = document.querySelector('#outrideNotificationsModal');
+          if (modal && !modal.hidden) outrideOpenNotifications();
       }).subscribe();
+    outrideRefreshTrashIndicator();
 }
-document.querySelector('.trash')?.addEventListener('click', outrideOpenAdmin);
+document.querySelector('.trash')?.addEventListener('click', outrideOpenNotifications);
 outrideBuildAdminUI();
 
 /* Оборачиваем существующую загрузку профиля: права берём только из защищённых app_metadata. */
@@ -3253,6 +3288,7 @@ const outrideOriginalLoadUserProfile = loadUserProfile;
 loadUserProfile = async function(user) {
     await outrideOriginalLoadUserProfile(user);
     outrideIsAdmin = user?.app_metadata?.role === 'admin';
+    if (!user) document.querySelector('.trash')?.classList.remove('has-admin-notice');
     if (typeof setOwnProfileControlsVisible === 'function') {
         const ownProfileOpen = !profilePage?.hidden && profilePage?.style.display !== 'none';
         setOwnProfileControlsVisible(!!ownProfileOpen);

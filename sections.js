@@ -53,11 +53,10 @@
     const { data, error } = await db().from('nh_news').select('*').order('created_at',{ascending:false}).limit(limit || 100);
     if (error) { target.innerHTML = '<p>НОВОСТИ ПОКА НЕДОСТУПНЫ. ПРОВЕРЬ SQL.</p>'; return; }
     target.innerHTML = adminTools() + ((data||[]).map(n => `
-      <article class="nh-news-card" data-news-id="${esc(n.id)}">
+      <article class="nh-news-card nh-news-open" data-news-id="${esc(n.id)}" tabindex="0" role="button" aria-label="Открыть новость ${esc(n.title)}">
         ${imagesMarkup(n.image_urls)}${mediaMarkup(n.media_urls)}
         <small>${date(n.created_at)}</small><h3>${esc(n.title)}</h3>
         <p>${esc(n.excerpt || n.body)}</p>
-        <details><summary>ЧИТАТЬ ПОЛНОСТЬЮ</summary><p>${esc(n.body).replace(/\n/g,'<br>')}</p></details>
         ${isAdmin()?`<div class="nh-card-actions"><button data-nh-edit-news="${esc(n.id)}">РЕДАКТИРОВАТЬ</button><button data-nh-delete-news="${esc(n.id)}">УДАЛИТЬ</button></div>`:''}
       </article>`).join('') || '<p>ПОКА НЕТ ВЕСТЕЙ</p>');
   }
@@ -94,8 +93,11 @@
 
   async function loadHome(){
     const host=$('#nhHomeNews');if(!host)return;
-    const {data,error}=await db().from('nh_news').select('id,title,excerpt,body,created_at,image_urls').order('created_at',{ascending:false}).limit(3);
-    host.innerHTML='<div class="nh-home-head"><b>ПОСЛЕДНИЕ ВЕСТИ</b><span>LV–01 / LATEST</span></div>'+(error?'':(data||[]).map(n=>`<article class="nh-home-card">${imagesMarkup(n.image_urls)}${mediaMarkup(n.media_urls)}<small>${date(n.created_at)}</small><h3>${esc(n.title)}</h3><p>${esc(n.excerpt||n.body).slice(0,170)}</p></article>`).join(''));
+    const {data,error}=await db().from('nh_news').select('id,title,excerpt,body,created_at,image_urls,media_urls').order('created_at',{ascending:false}).limit(3);
+    // Новости располагаются справа от окна чата в нижней сетке главной страницы.
+    const lower=$('.lower'), paint=$('#paintWindow');
+    if(lower && paint && host.parentElement!==lower) lower.insertBefore(host,paint.nextSibling);
+    host.innerHTML='<div class="nh-home-head"><b>ПОСЛЕДНИЕ ВЕСТИ</b><span>LV–01 / LATEST</span></div>'+(error?'':(data||[]).map(n=>`<article class="nh-home-card nh-news-open" data-news-id="${esc(n.id)}" tabindex="0" role="button"><small>${date(n.created_at)}</small><h3>${esc(n.title)}</h3><p>${esc(n.excerpt||n.body).slice(0,170)}</p></article>`).join(''));
   }
 
   function openEditor({kind, row=null}) {
@@ -112,17 +114,29 @@
         <form id="nhEditorForm">
           <div id="nhEditorTitleWrap"><label for="nhEditorTitle">НАЗВАНИЕ МАТЕРИАЛА</label><input id="nhEditorTitle" maxlength="160" required></div>
           <div id="nhEditorCharacterFields" hidden><label for="nhEditorRole">РОД ДЕЯТЕЛЬНОСТИ</label><input id="nhEditorRole" maxlength="160"><label for="nhEditorHeight">РОСТ</label><input id="nhEditorHeight" maxlength="40"><label for="nhEditorWeight">ВЕС</label><input id="nhEditorWeight" maxlength="40"></div>
-          <div id="nhEditorBodyWrap"><label id="nhEditorBodyLabel" for="nhEditorBody">ПОДРОБНОЕ ОПИСАНИЕ</label><textarea id="nhEditorBody"></textarea></div>
+          <div id="nhEditorBodyWrap"><label id="nhEditorBodyLabel" for="nhEditorBody">ПОДРОБНОЕ ОПИСАНИЕ</label>
+          <div id="nhInfoToolbar" hidden class="nh-info-toolbar"><button type="button" data-cmd="bold"><b>Ж</b></button><button type="button" data-cmd="italic"><i>К</i></button><button type="button" data-cmd="underline"><u>Ч</u></button><button type="button" data-align="left">ВЛЕВО</button><button type="button" data-align="center">ЦЕНТР</button><button type="button" data-align="right">ВПРАВО</button><button type="button" data-cmd="insertUnorderedList">• СПИСОК</button><button type="button" data-cmd="insertOrderedList">1. СПИСОК</button><button type="button" data-block="h2">ЗАГОЛОВОК</button><button type="button" data-block="p">ОБЫЧНЫЙ ТЕКСТ</button><label class="nh-color-label">ЦВЕТ <input id="nhInfoTextColor" type="color" value="#111111"></label><button type="button" id="nhInfoInsertImage">+ КАРТИНКА</button><button type="button" id="nhInfoInsertMedia">+ АУДИО / ВИДЕО</button></div>
+          <div id="nhInfoRichEditor" class="nh-info-rich-editor" contenteditable="true" hidden></div><textarea id="nhEditorBody"></textarea>
+          <input id="nhInfoImageFile" type="file" accept="image/*" multiple hidden><input id="nhInfoMediaFile" type="file" accept="audio/*,video/*" multiple hidden></div>
           <label for="nhEditorImages">ФОТОГРАФИИ (ДО 8 ШТУК, ДО 5 МБ КАЖДАЯ)</label>
           <input id="nhEditorImages" type="file" accept="image/*" multiple>
           <div id="nhEditorMediaWrap"><label for="nhEditorMedia">АУДИО И ВИДЕО (ДО 50 МБ КАЖДЫЙ)</label>
-          <input id="nhEditorMedia" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" multiple></div>
+          <input id="nhEditorMedia" type="file" accept="audio/*,video/*" multiple></div>
           <div class="nh-editor-preview" id="nhEditorPreview"></div>
           <div id="nhEditorCodeWrap" hidden><label for="nhEditorCode">КОД ДОСТУПА</label><input id="nhEditorCode" maxlength="80" autocomplete="off"></div>
           <p id="nhEditorStatus" aria-live="polite"></p>
           <div class="nh-admin-editor-actions"><button type="submit" id="nhEditorSave">СОХРАНИТЬ</button><button type="button" id="nhEditorCancel">ОТМЕНА</button></div>
         </form></section>`;
       document.body.append(modal);
+      const rich=modal.querySelector('#nhInfoRichEditor');
+      modal.querySelectorAll('[data-cmd]').forEach(btn=>btn.addEventListener('click',()=>{rich.focus();document.execCommand(btn.dataset.cmd,false,null);}));
+      modal.querySelectorAll('[data-align]').forEach(btn=>btn.addEventListener('click',()=>{rich.focus();document.execCommand('justify'+btn.dataset.align,false,null);}));
+      modal.querySelectorAll('[data-block]').forEach(btn=>btn.addEventListener('click',()=>{rich.focus();document.execCommand('formatBlock',false,btn.dataset.block);}));
+      modal.querySelector('#nhInfoTextColor').addEventListener('input',e=>{rich.focus();document.execCommand('foreColor',false,e.target.value);});
+      modal.querySelector('#nhInfoInsertImage').addEventListener('click',()=>modal.querySelector('#nhInfoImageFile').click());
+      modal.querySelector('#nhInfoInsertMedia').addEventListener('click',()=>modal.querySelector('#nhInfoMediaFile').click());
+      modal.querySelector('#nhInfoImageFile').addEventListener('change',async e=>{try{if(e.target.files.length>8)throw new Error('Можно добавить не более 8 изображений за один раз.');const urls=await uploadFiles(e.target.files,'image');rich.focus();urls.forEach(url=>document.execCommand('insertHTML',false,`<p><img src="${esc(url)}" style="max-width:100%;height:auto;display:block;margin:12px auto"></p>`));}catch(err){modal.querySelector('#nhEditorStatus').textContent='ОШИБКА ЗАГРУЗКИ: '+err.message;}e.target.value='';});
+      modal.querySelector('#nhInfoMediaFile').addEventListener('change',async e=>{try{const urls=await uploadFiles(e.target.files,'media');rich.focus();urls.forEach(url=>{const video=/\.(mp4|webm|mov|m4v)(\?|$)/i.test(url);document.execCommand('insertHTML',false,video?`<p><video controls src="${esc(url)}" style="max-width:100%"></video></p>`:`<p><audio controls src="${esc(url)}"></audio></p>`);});}catch(err){modal.querySelector('#nhEditorStatus').textContent='ОШИБКА ЗАГРУЗКИ: '+err.message;}e.target.value='';});
       modal.querySelector('#nhEditorCancel').addEventListener('click', () => modal.hidden = true);
       modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
       const showPreview = () => {
@@ -155,6 +169,14 @@
     modal.querySelector('#nhEditorHeight').value = row?.height || '';
     modal.querySelector('#nhEditorWeight').value = row?.weight || '';
     modal.querySelector('#nhEditorBody').value = kind === 'info' ? (row?.body || '') : (row?.body || row?.bio || '');
+    const rich=modal.querySelector('#nhInfoRichEditor');
+    rich.innerHTML=kind==='info'?(row?.body||''):'';
+    rich.hidden=kind!=='info';
+    modal.querySelector('#nhEditorBody').hidden=kind==='info';
+    modal.querySelector('#nhInfoToolbar').hidden=kind!=='info';
+    modal.querySelector('#nhEditorImages').previousElementSibling.hidden=kind==='info';
+    modal.querySelector('#nhEditorImages').hidden=kind==='info';
+    modal.querySelector('#nhEditorMediaWrap').hidden=kind==='info';
     modal.querySelector('#nhEditorCode').value = '';
     modal.querySelector('#nhEditorImages').value = '';
     modal.querySelector('#nhEditorMedia').value = '';
@@ -175,7 +197,7 @@
     if (kind !== 'clue' && !isAdmin()) return;
     if (kind === 'clue' && !loggedIn()) return;
     const title = $('#nhEditorTitle').value.trim();
-    const body = $('#nhEditorBody').value.trim();
+    const body = (kind==='info' ? $('#nhInfoRichEditor').innerHTML : $('#nhEditorBody').value).trim();
     const code = $('#nhEditorCode').value.trim();
     const role = $('#nhEditorRole').value.trim(), height = $('#nhEditorHeight').value.trim(), weight = $('#nhEditorWeight').value.trim();
     const files = Array.from($('#nhEditorImages').files || []);
@@ -243,7 +265,18 @@
 
 
 
+  async function openNewsDetail(id){
+    const {data,error}=await db().from('nh_news').select('*').eq('id',id).single();
+    if(error||!data){notify('Не удалось открыть новость.');return;}
+    let modal=$('#nhNewsDetail');
+    if(!modal){modal=document.createElement('div');modal.id='nhNewsDetail';modal.className='nh-admin-editor';document.body.append(modal);}
+    modal.innerHTML=`<section class="nh-admin-editor-window nh-news-detail" role="dialog" aria-modal="true"><button type="button" class="nh-detail-close">ЗАКРЫТЬ ✕</button><small>${date(data.created_at)}</small><h2>${esc(data.title)}</h2><div class="nh-detail-images">${imagesMarkup(data.image_urls)}</div><div class="nh-detail-body">${esc(data.body||'').replace(/\n/g,'<br>')}</div><div class="nh-detail-media">${mediaMarkup(data.media_urls)}</div></section>`;
+    modal.hidden=false;modal.querySelector('.nh-detail-close').onclick=()=>modal.hidden=true;modal.onclick=e=>{if(e.target===modal)modal.hidden=true;};
+  }
   document.addEventListener('click',async e=>{
+    const newsCard=e.target.closest('.nh-news-open');
+    if(newsCard&&!e.target.closest('button,a,audio,video')){openNewsDetail(newsCard.dataset.newsId);return;}
+
     const a=e.target.closest('[data-nh-admin]');
     if(a){if(a.dataset.nhAdmin==='news')openEditor({kind:'news'});if(a.dataset.nhAdmin==='info')openInfoEditor();if(a.dataset.nhAdmin==='crew')openEditor({kind:'crew'});if(a.dataset.nhAdmin==='code')openEditor({kind:'code'});}
     const en=e.target.closest('[data-nh-edit-news]');
@@ -260,6 +293,7 @@
     if(dc&&isAdmin()&&confirm('УДАЛИТЬ ПЕРСОНАЖА?')){const {error}=await db().from('nh_crew').delete().eq('id',dc.dataset.nhDeleteCrew);if(error)notify(error.message);else loadCrew();}
   });
 
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.nh-news-open')){e.preventDefault();openNewsDetail(e.target.dataset.newsId);}});
   $('#nhAddClue')?.addEventListener('click',()=>openEditor({kind:'clue'}));
   $('#nhCodeForm')?.addEventListener('submit',async e=>{
     e.preventDefault();const input=$('#nhAccessCode');const out=$('#nhCodeResult');const code=input.value.trim();if(!code)return;

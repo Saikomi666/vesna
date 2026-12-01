@@ -4837,3 +4837,32 @@ button{font-family:inherit;cursor:pointer}
 .nh-character-bio{line-height:1.7;white-space:normal;width:100%;padding-top:12px;border-top:2px dotted #e7a6c4}
 .nh-character-info audio,.nh-character-info video{max-width:100%;width:min(100%,520px)}
 @media(max-width:700px){.nh-character-card{grid-template-columns:1fr}.nh-character-portrait{border-right:0;border-bottom:4px solid #111;min-height:280px}.nh-character-portrait img{min-height:280px;max-height:520px}.nh-character-info{padding:18px}}
+
+/* Финальная компоновка: последние новости справа от Paint Chat. */
+.lower{grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);align-items:start}
+.lower #nhHomeNews{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;min-width:0}
+.lower #nhHomeNews .nh-home-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lower #nhHomeNews .nh-home-card{width:100%;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.lower #nhHomeNews .nh-home-card:hover,.nh-news-open:focus{transform:translateY(-2px);box-shadow:6px 6px 0 #e7a6c4;outline:2px dashed #b94f7e;outline-offset:2px}
+.lower #paintWindow{grid-column:1;grid-row:1;min-width:0}
+.nh-crew-grid{grid-template-columns:minmax(0,1fr)!important}
+.nh-character-card{width:100%;grid-template-columns:minmax(280px,44%) minmax(0,1fr)}
+.nh-news-card img,.nh-detail-images img{width:100%;height:auto;max-height:none;object-fit:contain;display:block;margin:14px auto;background:#f8edf2}
+.nh-news-open{cursor:pointer}
+.nh-news-detail{width:min(980px,96vw)}
+.nh-news-detail h2{font-size:clamp(22px,4vw,36px);color:#b94f7e}
+.nh-detail-close{float:right;padding:8px 12px;border:3px solid #111;background:#e7a6c4;font-weight:bold;cursor:pointer}
+.nh-detail-body{font-size:15px;line-height:1.85;white-space:normal;margin:18px 0}
+.nh-detail-media video,.nh-detail-media audio{display:block;width:100%;max-width:100%;margin:16px 0}
+.nh-info-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#f1d8e4;border:2px solid #111;margin:8px 0}
+.nh-info-toolbar button{border:2px solid #111;background:#fff;padding:7px 10px;cursor:pointer;font-weight:bold}
+.nh-info-rich-editor{min-height:300px;max-height:55vh;overflow:auto;background:white;border:3px solid #111;padding:14px;line-height:1.65;outline:none}
+.nh-info-rich-editor img{max-width:100%;height:auto;cursor:pointer}
+.nh-info-rich-editor video,.nh-info-rich-editor audio{max-width:100%}
+.nh-info-content img{max-width:100%;height:auto;display:block;margin:14px auto}
+.nh-info-content video,.nh-info-content audio{max-width:100%;display:block;margin:14px 0}
+.trash.has-admin-notice .trash-icon{filter:drop-shadow(0 0 7px #ff2c86) drop-shadow(0 0 14px #ff2c86);animation:nh-trash-pulse 1.2s ease-in-out infinite alternate}
+@keyframes nh-trash-pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+.outride-notice-row{position:relative;padding:14px;margin:10px 0;background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #e7a6c4}
+.outride-notice-row button{margin-top:8px;padding:7px 12px;background:#e7a6c4;border:2px solid #111;font-weight:bold;cursor:pointer}
+@media(max-width:720px){.lower{display:flex;flex-direction:column}.lower #nhHomeNews{order:2;width:100%}.lower #paintWindow{order:1;width:100%}.nh-character-card{grid-template-columns:1fr}.nh-character-info{padding:18px}.nh-character-portrait{min-height:280px}}
