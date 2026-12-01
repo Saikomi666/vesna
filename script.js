@@ -10,6 +10,8 @@ document.querySelectorAll('.nav button').forEach(button => {
         const homeNews = document.querySelector('.main > .nh-home-news');
         if (lower) lower.hidden = page !== 'home';
         if (homeNews) homeNews.hidden = page !== 'home';
+        const paintChat = document.querySelector('#paintWindow');
+        if (paintChat && page === 'home') paintChat.hidden = false;
         document.querySelectorAll('.main > .nh-page').forEach(item => item.hidden = item.id !== `nh-page-${page}`);
         if (page === 'home' && typeof loadPublicArticles === 'function') loadPublicArticles();
         if (typeof window.nhLoadSection === 'function' && page !== 'home') window.nhLoadSection(page);
@@ -1168,11 +1170,13 @@ function closeProfile() {
 
 
 function setOwnProfileControlsVisible(isOwn) {
-    ['#editProfileButton', '.avatar-upload', '#createPostButton', '#sortPostsButton',
+    ['#editProfileButton', '.avatar-upload', '#sortPostsButton',
      '#deletePostButton', '#profileLogout'].forEach(selector => {
         const element = profilePage.querySelector(selector);
         if (element) element.hidden = !isOwn;
     });
+    const createButton = profilePage.querySelector('#createPostButton');
+    if (createButton) createButton.hidden = !(isOwn && typeof outrideIsAdmin !== 'undefined' && outrideIsAdmin);
     const tools = profilePage.querySelector('.profile-post-tools');
     if (tools) tools.hidden = !isOwn;
     const heading = profilePage.querySelector('.profile-publications h3');
@@ -1266,8 +1270,7 @@ function openProfileEditor() {
                     <button type="button" id="closeProfileEdit" aria-label="Закрыть">×</button>
                 </header>
                 <div class="profile-edit-content">
-                    <label for="editNicknameInput">ТВОЙ НИКНЕЙМ</label>
-                    <input id="editNicknameInput" type="text" maxlength="20" minlength="2" placeholder="От 2 до 20 символов">
+                    <p class="profile-edit-hint">Никнейм назначается при регистрации и не редактируется.</p>
                     <label for="editBioInput">О СЕБЕ</label>
                     <textarea id="editBioInput" rows="6" maxlength="500" placeholder="Напиши несколько слов о себе..."></textarea>
                     <small class="profile-edit-hint">Можно написать до 500 символов.</small>
@@ -1285,29 +1288,18 @@ function openProfileEditor() {
         modal.querySelector('#cancelProfileEdit').addEventListener('click', close);
         modal.addEventListener('click', event => { if (event.target === modal) close(); });
         modal.querySelector('#saveProfileEdit').addEventListener('click', async () => {
-            const nickname = modal.querySelector('#editNicknameInput').value.trim();
             const bio = modal.querySelector('#editBioInput').value.trim();
             const status = modal.querySelector('#profileEditStatus');
             const saveButton = modal.querySelector('#saveProfileEdit');
 
-            if (nickname.length < 2 || nickname.length > 20) {
-                status.textContent = 'Никнейм должен содержать от 2 до 20 символов.';
-                return;
-            }
-
             saveButton.disabled = true;
             status.textContent = 'СОХРАНЯЕМ...';
             try {
-                const { error } = await supabaseClient.from('nh_profiles').upsert({
-                    id: currentUser.id,
-                    nickname,
-                    bio
-                }, { onConflict: 'id' });
+                const { error } = await supabaseClient.from('nh_profiles')
+                    .update({ bio })
+                    .eq('id', currentUser.id);
                 if (error) throw error;
 
-                currentNickname = nickname;
-                document.querySelector('#profileNickname').textContent = nickname;
-                profileButton.textContent = (!profilePage.hidden && profilePage.style.display !== 'none') ? 'НА ГЛАВНУЮ' : nickname;
                 const bioElement = document.querySelector('#profileBio');
                 if (bioElement) bioElement.textContent = bio || 'Пользователь пока ничего не рассказал о себе.';
                 status.textContent = 'ПРОФИЛЬ СОХРАНЁН!';
@@ -1322,13 +1314,12 @@ function openProfileEditor() {
         });
     }
 
-    modal.querySelector('#editNicknameInput').value = currentNickname || '';
     const currentBio = document.querySelector('#profileBio')?.textContent || '';
     modal.querySelector('#editBioInput').value = currentBio === 'Пользователь пока ничего не рассказал о себе.' ? '' : currentBio;
     modal.querySelector('#profileEditStatus').textContent = '';
     modal.hidden = false;
     document.body.classList.add('modal-open');
-    modal.querySelector('#editNicknameInput').focus();
+    modal.querySelector('#editBioInput').focus();
 }
 
 editProfileButton?.addEventListener('click', openProfileEditor);
@@ -1884,6 +1875,7 @@ function filterArticlesBySection(section) {
     const folderImage = document.querySelector('.folder-icon');
     const navButtons = document.querySelectorAll('.nav button');
 
+    if (paint) paint.hidden = !isHome;
     paint?.classList.toggle('section-chat-hidden', !isHome);
     lower?.classList.toggle('section-page-open', !isHome);
     if (tools) tools.hidden = isHome;
@@ -1917,6 +1909,10 @@ function filterArticlesBySection(section) {
 ========================================= */
 
 function openArticleEditor() {
+    if (typeof outrideIsAdmin === 'undefined' || !outrideIsAdmin) {
+        alert('ПУБЛИКОВАТЬ СТАТЬИ МОЖЕТ ТОЛЬКО АДМИНИСТРАТОР.');
+        return;
+    }
     if (!currentUser) {
         alert('Сначала войди в свой аккаунт, чтобы написать статью.');
         authModal.hidden = false;
@@ -2119,6 +2115,10 @@ articleForm?.addEventListener('submit', async event => {
 
     if (!currentUser) {
         articleFormStatus.textContent = 'СНАЧАЛА ВОЙДИ В АККАУНТ.';
+        return;
+    }
+    if (typeof outrideIsAdmin === 'undefined' || !outrideIsAdmin) {
+        articleFormStatus.textContent = 'ПУБЛИКОВАТЬ СТАТЬИ МОЖЕТ ТОЛЬКО АДМИНИСТРАТОР.';
         return;
     }
 
@@ -2478,7 +2478,7 @@ async function loadPublicArticles() {
     if (!data || data.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'articles-empty';
-        empty.textContent = 'ПОКА НЕТ ПУБЛИКАЦИЙ. СТАНЬ ПЕРВЫМ АВТОРОМ!';
+        empty.textContent = 'ПОКА НЕТ ВЕСТЕЙ';
 
         articlesList.append(empty);
         return;
@@ -3237,6 +3237,10 @@ const outrideOriginalLoadUserProfile = loadUserProfile;
 loadUserProfile = async function(user) {
     await outrideOriginalLoadUserProfile(user);
     outrideIsAdmin = user?.app_metadata?.role === 'admin';
+    if (typeof setOwnProfileControlsVisible === 'function') {
+        const ownProfileOpen = !profilePage?.hidden && profilePage?.style.display !== 'none';
+        setOwnProfileControlsVisible(!!ownProfileOpen);
+    }
     document.querySelector('.trash')?.setAttribute('title', outrideIsAdmin ? 'Админ-панель / уведомления' : 'Уведомления');
     outrideSubscribeNotifications();
 };

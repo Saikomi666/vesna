@@ -4799,3 +4799,22 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:700px){.nh-page{padding:14px}.nh-clue-actions{display:block}.nh-console form>div{flex-direction:column}}
 
 .nh-home-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.nh-home-news[hidden]{display:none}.nh-home-head{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:3px dotted #b94f7e;padding:10px 0;font-size:12px}.nh-home-head span{color:#b94f7e}.nh-home-card{background:#fff;border:4px solid #050505;box-shadow:4px 4px 0 #e7a6c4;padding:12px;min-width:0}.nh-home-card img{width:100%;height:130px;object-fit:cover}.nh-home-card small{color:#9b456d}.nh-home-card h3{font-size:13px}.nh-home-card p{font-size:11px;line-height:1.6}@media(max-width:700px){.nh-home-news{grid-template-columns:1fr}}
+
+/* Новая настройка главной: папка поверх декоративного фона */
+.hero .folder{z-index:5;right:3%;top:12px;width:clamp(210px,25vw,330px);height:clamp(190px,22vw,270px);pointer-events:none}
+.hero .folder-icon{filter:drop-shadow(7px 8px 0 rgba(0,0,0,.13))}
+.paint[hidden]{display:none!important}
+.nh-clue-card img,.nh-news-card img{max-width:100%;height:auto;display:block;margin:12px 0;border:3px solid #111}
+.nh-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nh-admin-editor{position:fixed;inset:0;z-index:10020;background:#0009;display:grid;place-items:center;padding:16px}
+.nh-admin-editor[hidden]{display:none!important}
+.nh-admin-editor-window{width:min(760px,96vw);max-height:92vh;overflow:auto;background:#f8edf2;border:5px solid #050505;box-shadow:8px 8px 0 #e7a6c4;padding:18px}
+.nh-admin-editor-window h3{margin-top:0}
+.nh-admin-editor-window label{display:block;margin:12px 0 6px}
+.nh-admin-editor-window input,.nh-admin-editor-window textarea{width:100%;box-sizing:border-box;padding:10px;border:3px solid #111;background:white;font:13px Arial,sans-serif}
+.nh-admin-editor-window textarea{min-height:180px;resize:vertical}
+.nh-admin-editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nh-admin-editor-actions button,.nh-card-actions button{padding:10px 14px;border:3px solid #111;background:#e7a6c4;color:white;font-weight:bold}
+.nh-editor-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nh-editor-preview img{width:90px;height:75px;object-fit:cover;border:2px solid #111}
+.nh-clue-actions button[hidden]{display:none!important}
