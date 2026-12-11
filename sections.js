@@ -214,18 +214,28 @@
       });
       modal.querySelector('#nhInfoImageSize').addEventListener('change', e => {
         if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
-        selectedInfoImage.style.width = e.target.value; selectedInfoImage.style.height = 'auto'; selectedInfoImage.style.maxWidth = '100%';
+        // Сохраняем выбранный размер как часть HTML публикации.
+        selectedInfoImage.style.width = e.target.value;
+        selectedInfoImage.dataset.originalWidth = e.target.value;
+        selectedInfoImage.style.height = 'auto';
+        selectedInfoImage.style.maxWidth = '100%';
       });
       modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('mousedown', rememberInfoCaret));
       modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('click', () => {
         if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
         const img = selectedInfoImage, side = btn.dataset.imageAlign;
-        img.style.clear = 'none'; img.style.float = side === 'center' ? 'none' : side;
+        // Меняем только выравнивание. Выбранные 25/50/75/100% не перезаписываем.
+        const width = img.style.width || img.dataset.originalWidth || modal.querySelector('#nhInfoImageSize').value || '75%';
+        img.style.clear = 'none';
+        img.style.float = side === 'center' ? 'none' : side;
         img.style.display = side === 'center' ? 'block' : 'inline-block';
-        img.style.width = side === 'center' ? (img.dataset.originalWidth || '75%') : '42%';
-        img.style.maxWidth = '100%'; img.style.height = 'auto';
+        img.style.width = width;
+        img.dataset.originalWidth = width;
+        img.style.maxWidth = '100%';
+        img.style.height = 'auto';
         img.style.margin = side === 'left' ? '5px 18px 12px 0' : side === 'right' ? '5px 0 12px 18px' : '12px auto';
         img.style.verticalAlign = 'top';
+        rememberInfoCaret();
       }));
       modal.querySelector('#nhInfoInsertImage').addEventListener('mousedown', rememberInfoCaret);
       modal.querySelector('#nhInfoInsertImage').addEventListener('click', () => { rememberInfoCaret(); modal.querySelector('#nhInfoImageFile').click(); });
