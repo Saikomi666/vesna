@@ -46,17 +46,49 @@
             <button type="button" data-level="6" aria-label="Отличное настроение" title="Отличное"></button>
         </div>
 
-        <p class="side-text">
-            ТУТ Я НЕ<br>
-            ПРИДУМАЛА<br>
-            ЧТО<br>
-            СДЕЛАТЬ<br>
-            НАДО<br>
-            НАПИХАТЬ-<br>
-            ПРИКОЛОВ<br>
-            КАКИХ<br>
-            НИБУДЬ
-        </p>
+        <section class="pet-widget" id="petWidget" aria-label="Мини-тамагочи">
+            <div class="pet-widget-head">
+                <span>ПИТОМЕЦ</span>
+                <span class="pet-online-dot" aria-hidden="true"></span>
+            </div>
+
+            <div class="pet-screen" id="petScreen">
+                <div class="pet-sky" aria-hidden="true">✦　·　✧</div>
+                <div class="pet-sprite" id="petSprite" aria-hidden="true">🐰</div>
+                <div class="pet-name" id="petNameDisplay">ЖДЁТ ТЕБЯ</div>
+                <div class="pet-mood" id="petMood">НОВЫЙ ДРУГ</div>
+            </div>
+
+            <div class="pet-stats" id="petStats" hidden>
+                <div class="pet-stat"><span>СЫТОСТЬ</span><div class="pet-meter"><i id="petHungerBar"></i></div></div>
+                <div class="pet-stat"><span>РАДОСТЬ</span><div class="pet-meter"><i id="petJoyBar"></i></div></div>
+                <div class="pet-stat"><span>УХОД</span><div class="pet-meter"><i id="petCareBar"></i></div></div>
+                <div class="pet-age" id="petAge">ДЕНЬ 1 / 60</div>
+            </div>
+
+            <div class="pet-setup" id="petSetup">
+                <div class="pet-setup-title">ВЫБЕРИ ДРУГА</div>
+                <div class="pet-choices">
+                    <button type="button" class="pet-choice" data-pet="bunny" aria-label="Зайчик">🐰</button>
+                    <button type="button" class="pet-choice" data-pet="cat" aria-label="Котик">🐱</button>
+                    <button type="button" class="pet-choice" data-pet="chick" aria-label="Птенчик">🐣</button>
+                </div>
+                <input id="petNameInput" type="text" maxlength="12" placeholder="ИМЯ ПИТОМЦА" autocomplete="off">
+                <button type="button" id="petStartButton" class="pet-main-button" disabled>ПОЗНАКОМИТЬСЯ</button>
+            </div>
+
+            <div class="pet-actions" id="petActions" hidden>
+                <div class="pet-actions-row">
+                    <button type="button" data-pet-action="feed" title="Покормить">🍓</button>
+                    <button type="button" data-pet-action="play" title="Поиграть">🎀</button>
+                    <button type="button" data-pet-action="clean" title="Убраться">🧹</button>
+                </div>
+                <div class="pet-action-status" id="petActionStatus" aria-live="polite">ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!</div>
+                <div class="pet-visit" id="petVisit" hidden>ДЕВОЧКА ЗАГЛЯНУЛА В ГОСТИ! ♡</div>
+                <button type="button" id="petResetButton" class="pet-reset-button">НАЧАТЬ ЗАНОВО</button>
+            </div>
+        </section>
+
 
         <button class="trash" type="button" aria-label="Мусор">
             <img src="trash.png" alt="" class="trash-icon">
@@ -587,6 +619,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 <script src="sections.js"></script>
+<script src="tamagotchi.js"></script>
 
 </body>
 </html>
