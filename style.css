@@ -5169,3 +5169,102 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
   .paint-main { grid-template-rows:auto minmax(270px,48vh)!important; }
   .paint-main .canvas { min-height:270px!important; }
 }
+
+/* ==========================================
+   FIX 12.12 — ИЗОБРАЖЕНИЯ В РАЗДЕЛЕ ИНФО
+   Белый блок адаптируется под содержимое
+========================================== */
+
+/* Белый блок учитывает высоту всех изображений */
+.nh-info-content {
+    display: flow-root !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 300px;
+    max-width: 100%;
+    overflow: visible !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+/* Каждый абзац учитывает плавающие изображения */
+.nh-info-content p {
+    display: flow-root;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+/* Общие настройки изображений */
+.nh-info-content img {
+    box-sizing: border-box;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain;
+    cursor: default;
+}
+
+/* Обтекание слева */
+.nh-info-content img[style*="float: left"],
+.nh-info-content img[style*="float:left"] {
+    float: left !important;
+    display: inline-block !important;
+    width: 42% !important;
+    max-width: 42% !important;
+    height: auto !important;
+    margin: 5px 18px 12px 0 !important;
+}
+
+/* Обтекание справа */
+.nh-info-content img[style*="float: right"],
+.nh-info-content img[style*="float:right"] {
+    float: right !important;
+    display: inline-block !important;
+    width: 42% !important;
+    max-width: 42% !important;
+    height: auto !important;
+    margin: 5px 0 12px 18px !important;
+}
+
+/* Изображение по центру */
+.nh-info-content img[style*="float: none"],
+.nh-info-content img[style*="float:none"] {
+    float: none !important;
+    display: block !important;
+    width: auto;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 16px auto !important;
+}
+
+/* Не даём картинкам выходить за границы редактора */
+.nh-info-rich-editor {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+}
+
+.nh-info-rich-editor img {
+    box-sizing: border-box;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Адаптация для телефона */
+@media (max-width: 720px) {
+    .nh-info-content img[style*="float: left"],
+    .nh-info-content img[style*="float:left"],
+    .nh-info-content img[style*="float: right"],
+    .nh-info-content img[style*="float:right"] {
+        width: 48% !important;
+        max-width: 48% !important;
+        margin: 5px 10px 10px 0 !important;
+    }
+
+    .nh-info-content {
+        padding: 12px !important;
+    }
+}
