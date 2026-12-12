@@ -265,7 +265,7 @@
         scene.remove();
         showMemoryCode();
       }, 1600);
-    }, 3900);
+    }, 4550);
   }
 
   function render() {
