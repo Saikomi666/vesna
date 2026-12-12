@@ -7,7 +7,7 @@
 
   const ASSET = 'pet-assets/';
   const PETS = {
-    autumn: {label:'ОСЕНЬ', egg:'🍂', idle:'fox-idle.gif', eat:'fox-eat.gif', happy:'fox-happy.gif', walk:'fox-walk.gif', sleep:'fox-sleep.gif'},
+    autumn: {label:'ОСЕНЬ', egg:'🍂', idle:'fox-idle.gif', eat:'fox-eat.gif', happy:'fox-happy.gif', walk:'fox-walk.gif', walkLeft:'fox-walk-left.gif', sleep:'fox-sleep.gif'},
     spring: {label:'ВЕСНА', egg:'🌸', emoji:'🦋'},
     summer: {label:'ЛЕТО', egg:'☀️', emoji:'🐦'},
     winter: {label:'ЗИМА', egg:'❄️', emoji:'🐻‍❄️'}
@@ -18,6 +18,9 @@
   let storageKey = 'nh_tamagotchi_guest_v3';
   let animationTimer = null;
   let roamTimer = null;
+  let walkDirection = 1;
+  // Временный режим разработчика: не меняет дату создания и сохранённый прогресс.
+  let devAgeOverride = null;
 
   const localDate = (d = new Date()) => {
     const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
@@ -28,7 +31,7 @@
     return Math.floor(Date.UTC(y,m-1,d)/86400000);
   };
   const clamp = n => Math.max(0,Math.min(100,Number(n)||0));
-  const petAge = () => Math.max(1,dayNumber(localDate())-dayNumber(localDate(new Date(state.createdAt)))+1);
+  const petAge = () => devAgeOverride ?? Math.max(1,dayNumber(localDate())-dayNumber(localDate(new Date(state.createdAt)))+1);
   const getPet = () => PETS[state?.type] || PETS.autumn;
   const isSleeping = () => !!state?.sleepUntil && Date.now() < state.sleepUntil;
 
@@ -72,7 +75,8 @@
     if (!sprite) return;
     const stroll=() => {
       if (!state || state.evolved || isSleeping()) { stopRoam(); return; }
-      setSprite('walk',true);
+      walkDirection *= -1;
+      setSprite('walk',true,walkDirection);
       sprite.classList.add('roaming');
       window.setTimeout(() => {
         if (!state || state.evolved || isSleeping()) return;
@@ -83,14 +87,15 @@
     roamTimer=window.setInterval(stroll,6500);
   }
 
-  function setSprite(kind='idle', roaming=false) {
+  function setSprite(kind='idle', roaming=false, direction=walkDirection) {
     const holder=$('petSprite');
     if (!holder || !state) return;
     const pet=getPet();
     holder.classList.toggle('is-guardian',!!state.evolved);
     holder.classList.toggle('roaming',!!roaming);
+    let spriteFile = kind === 'walk' && direction < 0 ? (pet.walkLeft || pet.walk) : (pet[kind] || pet.idle);
     let src=state.evolved ? ASSET+'autumn-human.gif' :
-      state.type==='autumn' ? ASSET+(pet[kind]||pet.idle) : '';
+      state.type==='autumn' ? ASSET+spriteFile : '';
     if (!src) {
       holder.innerHTML=`<span class="pet-fallback-sprite">${pet.emoji||pet.egg}</span>`;
       return;
@@ -106,6 +111,7 @@
     const name=$('petNameInput').value.trim().replace(/[<>]/g,'').slice(0,12);
     if (!name) return;
     const now=new Date().toISOString();
+    devAgeOverride=null;
     state={type:selectedPet,name,createdAt:now,lastVisit:localDate(),lastAction:{},
       hunger:82,joy:82,care:82,totalCareDays:1,lastVisitDay:localDate(),
       evolutionChoice:null,evolved:false,sleepUntil:null};
@@ -183,6 +189,11 @@
     $('petEvolveButton').hidden=!!state.evolved;
     $('petVisit').hidden=state.evolved||sleeping||Math.floor(Date.now()/86400000)%4!==0;
     if(state.evolved) $('petResetButton').textContent='НАЧАТЬ НОВУЮ ИСТОРИЮ';
+    const devButton = $('petDevDayButton');
+    if (devButton) {
+      devButton.textContent = devAgeOverride === 75 ? 'ВЫКЛЮЧИТЬ ТЕСТ ДНЯ 75' : 'DEV · ПРОВЕРИТЬ ДЕНЬ 75';
+      devButton.setAttribute('aria-pressed', String(devAgeOverride === 75));
+    }
   }
   function formatRemaining(ms) {
     const total=Math.max(0,Math.ceil(ms/60000)), h=Math.floor(total/60), m=total%60;
@@ -199,6 +210,23 @@
       if(state&&!state.evolved&&!isSleeping()) { setSprite('idle'); startRoam(); }
     },duration);
   }
+
+  // Кнопка разработчика нужна только для локальной проверки финального дня.
+  // Она временно подменяет отображаемый возраст и не записывает его в localStorage.
+  const devButton = document.createElement('button');
+  devButton.type = 'button';
+  devButton.id = 'petDevDayButton';
+  devButton.className = 'pet-dev-button';
+  devButton.textContent = 'DEV · ПРОВЕРИТЬ ДЕНЬ 75';
+  devButton.addEventListener('click', () => {
+    if (!state) return;
+    devAgeOverride = devAgeOverride === 75 ? null : 75;
+    render();
+    $('petActionStatus').textContent = devAgeOverride === 75
+      ? 'РЕЖИМ ТЕСТИРОВАНИЯ: ОТКРЫТ ДЕНЬ 75. ПРОГРЕСС НЕ ИЗМЕНЁН.'
+      : 'ТЕСТОВЫЙ РЕЖИМ ВЫКЛЮЧЕН. ВОЗРАСТ ВОССТАНОВЛЕН.';
+  });
+  $('petActions').appendChild(devButton);
 
   widget.querySelectorAll('.pet-choice').forEach(btn=>btn.addEventListener('click',()=>{
     selectedPet=btn.dataset.pet;
@@ -234,7 +262,7 @@
     state.lastVisitDay=localDate(); state.lastVisit=localDate();
     saveState(); render();
     $('petActionStatus').textContent=actionText[action]||'ПИТОМЕЦ РАД ТВОЕМУ ВИЗИТУ ♡';
-    playAnimation(action==='feed'?'eat':'happy');
+    playAnimation(action==='feed'?'eat':'happy', action==='feed'?5200:2600);
   }));
 
   $('petScreen').addEventListener('click',()=>{
@@ -242,12 +270,21 @@
   });
   $('petKeepButton').addEventListener('click',()=>{
     if(!state||petAge()<75||state.evolved)return;
+    if (devAgeOverride === 75) {
+      $('petActionStatus').textContent='ПРЕДПРОСМОТР: ВЫБОР «ОСТАВИТЬ ПИТОМЦА». ПРОГРЕСС НЕ ИЗМЕНЁН.';
+      return;
+    }
     state.evolutionChoice='keep'; state.lastVisitDay=localDate(); saveState(); render();
     $('petActionStatus').textContent='ТЫ РЕШИЛА ОСТАВИТЬ ПИТОМЦА. ВОЗМОЖНОСТЬ ЭВОЛЮЦИИ СОХРАНЯЕТСЯ.';
     $('petAge').textContent='МОЖНО ВЕРНУТЬСЯ К ВЫБОРУ ♡';
   });
   $('petEvolveButton').addEventListener('click',()=>{
     if(!state||petAge()<75||state.evolved)return;
+    if (devAgeOverride === 75) {
+      $('petActionStatus').textContent='ПРЕДПРОСМОТР ДИАЛОГОВ · ОСНОВНОЙ ПРОГРЕСС НЕ ИЗМЕНЯЕТСЯ.';
+      showAutumnStory();
+      return;
+    }
     state.evolutionChoice='evolve'; state.evolved=true; state.sleepUntil=null;
     state.lastVisitDay=localDate(); saveState(); render();
     $('petActionStatus').textContent='Тогда... давай вспомним всё вместе. ♡';
@@ -281,7 +318,7 @@
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
     widget.classList.remove('has-story'); $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();

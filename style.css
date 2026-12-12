@@ -5512,3 +5512,85 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 @media (max-width:760px) {
   /* На узких экранах сохраняем прежнее поведение боковой панели сайта. */
 }
+
+
+/* TAMAGOTCHI ROOM — дополнительные детали интерьера */
+.pet-room {
+  background:
+    linear-gradient(180deg, transparent 0 74%, rgba(255,255,255,.2) 74% 100%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.18) 22px 24px),
+    linear-gradient(180deg,#dcebc8 0%,#f7dce8 74%,#c99a75 74% 100%);
+}
+.pet-room::after {
+  content:"✦  ·  ✧";
+  position:absolute;
+  top:25px;
+  left:72px;
+  color:#fff8c9;
+  font:10px/1 monospace;
+  text-shadow:1px 1px #bd8ca4;
+  letter-spacing:4px;
+  opacity:.95;
+}
+.pet-room-window {
+  background:
+    linear-gradient(90deg,transparent 47%,#fff 48% 52%,transparent 53%),
+    linear-gradient(180deg,#c7e9ef 0 62%,#e8f4dc 63%);
+}
+.pet-room-shelf::before {
+  content:"";
+  position:absolute;
+  left:4px;
+  bottom:5px;
+  width:9px;
+  height:12px;
+  background:#e7a6c4;
+  border:2px solid #050505;
+  box-shadow:13px 2px 0 -1px #a9d21d,13px 2px 0 1px #050505;
+}
+.pet-room-shelf::after {
+  content:"";
+  position:absolute;
+  right:1px;
+  bottom:6px;
+  width:7px;
+  height:7px;
+  background:#f6d47c;
+  border:1px solid #050505;
+}
+.pet-room-plant {
+  color:#54813b;
+  text-shadow:1px 1px #050505, -5px 5px 0 #83a95b;
+}
+.pet-room-rug {
+  background:
+    repeating-linear-gradient(90deg,#e7a6c4 0 7px,#f4c8da 7px 11px);
+  box-shadow:0 3px 0 rgba(0,0,0,.12);
+}
+.pet-room-floor {
+  background:
+    repeating-linear-gradient(90deg,#b77d52 0 20px,#9a6847 20px 22px);
+}
+.pet-room .pet-sprite img {
+  image-rendering: pixelated;
+}
+.pet-sprite img {
+  transform-origin:center bottom;
+}
+
+/* Кнопка тестового режима — визуально отделена от обычных действий. */
+.pet-dev-button {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:6px 3px;
+  border:1px dashed #8f4568;
+  background:#fff;
+  color:#8f4568;
+  font:5px/1.6 'Press Start 2P',monospace;
+  letter-spacing:-.2px;
+}
+.pet-dev-button[aria-pressed="true"] {
+  background:#fff0a8;
+  border-style:solid;
+}
