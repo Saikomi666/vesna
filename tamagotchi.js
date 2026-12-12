@@ -144,6 +144,8 @@
   function showMemoryCode() {
     stopRoam();
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+    widget.querySelector('.pet-farewell-overlay')?.remove();
+    widget.classList.remove('pet-transforming');
     $('petScreen').hidden = true;
     $('petStats').hidden = true;
     $('petSetup').hidden = true;
@@ -161,6 +163,40 @@
       state.memoryCodeShown = true;
       saveState();
     }
+  }
+
+  function playAutumnFarewell() {
+    stopRoam();
+    if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+
+    const old = widget.querySelector('.pet-farewell-overlay');
+    if (old) old.remove();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'pet-farewell-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+
+    // Листья появляются по очереди, закручиваются вокруг Осени и уносятся вверх.
+    const leafTypes = ['🍂','🍁','🍂','🍃','🍁','🍂','🍃','🍁','🍂','🍃','🍁','🍂'];
+    leafTypes.forEach((leaf, i) => {
+      const particle = document.createElement('span');
+      particle.className = 'pet-farewell-leaf';
+      particle.textContent = leaf;
+      particle.style.setProperty('--leaf-x', `${(i * 37) % 94}%`);
+      particle.style.setProperty('--leaf-delay', `${(i % 6) * 150}ms`);
+      particle.style.setProperty('--leaf-drift', `${((i % 5) - 2) * 18}px`);
+      particle.style.setProperty('--leaf-spin', `${(i % 2 ? 1 : -1) * (240 + i * 35)}deg`);
+      overlay.appendChild(particle);
+    });
+
+    widget.appendChild(overlay);
+    widget.classList.add('pet-transforming');
+    $('petStory').hidden = true;
+
+    // Финальная сцена длится достаточно долго, чтобы увидеть превращение.
+    window.setTimeout(() => {
+      showMemoryCode();
+    }, 3300);
   }
 
   function render() {
@@ -376,7 +412,7 @@
     const renderStep=()=>{text.textContent=paragraphs[index];next.textContent=index===paragraphs.length-1?'ЗАВЕРШИТЬ':'ДАЛЬШЕ';};
     next.addEventListener('click',()=>{
       if(index<paragraphs.length-1){index++;renderStep();}
-      else{showMemoryCode();}
+      else{playAutumnFarewell();}
     });
     story.append(text,next); renderStep();
   }
