@@ -26,17 +26,21 @@
   const AUTUMN_THEME_KEY = 'nh_autumn_world_v1';
 
   function setAutumnTheme(enabled, persist = false) {
-    document.body.classList.toggle('autumn-world', !!enabled);
+    const active = !!enabled;
+    document.documentElement.classList.toggle('autumn-world', active);
+    document.body.classList.toggle('autumn-world', active);
     if (persist) {
       try {
-        if (enabled) localStorage.setItem(AUTUMN_THEME_KEY, '1');
+        if (active) localStorage.setItem(AUTUMN_THEME_KEY, '1');
         else localStorage.removeItem(AUTUMN_THEME_KEY);
       } catch (_) {}
     }
   }
 
+  // Restore the completed season before the page finishes rendering.
   try {
     if (localStorage.getItem(AUTUMN_THEME_KEY) === '1') {
+      document.documentElement.classList.add('autumn-world');
       document.body.classList.add('autumn-world');
     }
   } catch (_) {}
@@ -159,7 +163,6 @@
   }
 
   function showMemoryCode() {
-    widget.classList.remove('autumn-story-active');
     stopRoam();
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
     document.querySelector('.autumn-vn-scene')?.remove();
@@ -176,6 +179,7 @@
     widget.classList.remove('has-story');
     const head = widget.querySelector('.pet-widget-head');
     if (head) head.hidden = true;
+    widget.classList.remove('autumn-story-active');
     setAutumnTheme(true, !devEvolutionPreview);
     if (state && !devEvolutionPreview) {
       state.memoryCodeShown = true;
@@ -199,10 +203,14 @@
 
   function createAutumnScene() {
     document.querySelector('.autumn-vn-scene')?.remove();
-    // Stop the small pet room and hide its entire widget while the girl is on screen.
     stopRoam();
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+
+    // The mini tamagotchi must not remain behind the fullscreen girl.
     widget.classList.add('autumn-story-active');
+    const liveSprite = $('petSprite');
+    if (liveSprite) liveSprite.replaceChildren();
+
     const scene = document.createElement('div');
     scene.className = 'autumn-vn-scene is-transforming';
     scene.setAttribute('role', 'dialog');
@@ -218,7 +226,6 @@
     petForm.alt = '';
     // Берём именно исходный образ питомца: к этому моменту обычный спрайт уже мог смениться на девушку.
     petForm.src = `${ASSET}fox-idle.gif`;
-
     const girl = document.createElement('img');
     girl.className = 'autumn-vn-girl';
     girl.src = `${ASSET}autumn-human.gif`;
@@ -244,30 +251,29 @@
 
   function playAutumnFarewell(sceneParts) {
     const {scene, leaves, girl, dialogue, transformCaption} = sceneParts;
+
+    // Avoid double-clicks triggering multiple overlapping farewell timers.
     if (scene.dataset.farewellStarted === '1') return;
     scene.dataset.farewellStarted = '1';
 
-    // 1. Dialogue window folds away.
     dialogue.classList.add('is-fading');
-
-    // 2. Autumn's final line appears while she rises into the golden light.
+    girl.classList.add('is-departing');
     transformCaption.textContent = 'СПАСИБО, ЧТО СОХРАНИЛИ ЭТИ ВОСПОМИНАНИЯ';
     transformCaption.classList.remove('is-hidden');
-    girl.classList.add('is-departing');
     scene.classList.add('is-farewell');
 
-    // 3. A new, full-screen vortex of leaves begins after the dialogue starts fading.
+    // A fresh leaf storm begins only after the dialogue has started to leave.
     leaves.replaceChildren();
     makeAutumnLeaves(leaves, 84);
 
-    // Leaf stagger reaches 0.99s; wait for the full 4.4s flight before dissolving.
+    // 5.2s for the staggered leaf vortex + 1.4s for the final screen dissolve.
     window.setTimeout(() => {
       scene.classList.add('is-dissolving');
       window.setTimeout(() => {
         scene.remove();
         showMemoryCode();
-      }, 1700);
-    }, 5500);
+      }, 1450);
+    }, 5200);
   }
 
   function render() {
@@ -487,6 +493,11 @@
       petForm.classList.add('is-turning-into-leaves');
       girl.classList.add('is-arriving');
       transformCaption.textContent = 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
+
+      // Hard fallback: remove the fox even if the browser skips animationend.
+      window.setTimeout(() => {
+        if (petForm.isConnected) petForm.remove();
+      }, 1650);
     }, 1550);
 
     let index = 0;
@@ -522,7 +533,7 @@
     state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(false, true); document.querySelector('.autumn-vn-scene')?.remove(); if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
-    widget.classList.remove('has-story','memory-reveal'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
+    widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
   });
 
   if(typeof supabaseClient!=='undefined'&&supabaseClient?.auth) {
