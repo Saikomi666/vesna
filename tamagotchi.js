@@ -175,6 +175,7 @@
     widget.classList.remove('has-story');
     const head = widget.querySelector('.pet-widget-head');
     if (head) head.hidden = true;
+    widget.classList.remove('autumn-story-active');
     setAutumnTheme(true, !devEvolutionPreview);
     if (state && !devEvolutionPreview) {
       state.memoryCodeShown = true;
@@ -198,6 +199,7 @@
 
   function createAutumnScene() {
     document.querySelector('.autumn-vn-scene')?.remove();
+    widget.classList.add('autumn-story-active');
     const scene = document.createElement('div');
     scene.className = 'autumn-vn-scene is-transforming';
     scene.setAttribute('role', 'dialog');
@@ -213,6 +215,12 @@
     petForm.alt = '';
     // Берём именно исходный образ питомца: к этому моменту обычный спрайт уже мог смениться на девушку.
     petForm.src = `${ASSET}fox-idle.gif`;
+    petForm.addEventListener('animationend', event => {
+      if (event.animationName === 'autumn-pet-dissolve') {
+        petForm.hidden = true;
+        petForm.remove();
+      }
+    });
 
     const girl = document.createElement('img');
     girl.className = 'autumn-vn-girl';
@@ -238,18 +246,26 @@
   }
 
   function playAutumnFarewell(sceneParts) {
-    const {scene, leaves, girl, dialogue} = sceneParts;
+    const {scene, leaves, girl, dialogue, transformCaption} = sceneParts;
     dialogue.classList.add('is-fading');
     girl.classList.add('is-departing');
+    transformCaption.textContent = 'СПАСИБО, ЧТО СОХРАНИЛ ЭТИ ВОСПОМИНАНИЯ';
+    transformCaption.classList.remove('is-hidden');
     scene.classList.add('is-farewell');
-    makeAutumnLeaves(leaves, 54);
+
+    // Новый вихрь листьев: очищаем старые частицы, чтобы финальная сцена
+    // не обрывалась раньше окончания анимации.
+    leaves.replaceChildren();
+    makeAutumnLeaves(leaves, 72);
+
+    // Даём листьям и силуэту полностью раствориться, затем гасим весь экран.
     window.setTimeout(() => {
       scene.classList.add('is-dissolving');
       window.setTimeout(() => {
         scene.remove();
         showMemoryCode();
-      }, 1200);
-    }, 2500);
+      }, 1600);
+    }, 3900);
   }
 
   function render() {
@@ -504,7 +520,7 @@
     state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(false, true); document.querySelector('.autumn-vn-scene')?.remove(); if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
-    widget.classList.remove('has-story','memory-reveal'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
+    widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
   });
 
   if(typeof supabaseClient!=='undefined'&&supabaseClient?.auth) {

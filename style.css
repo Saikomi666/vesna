@@ -5732,3 +5732,143 @@ body.autumn-world .percent { color: #fff7eb; text-shadow: 2px 2px #754126; }
 @media (prefers-reduced-motion: reduce) {
   .autumn-vn-scene *, .autumn-vn-scene *::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* ==========================================================
+   AUTUMN WORLD POLISH — chat palette, tools and final scene
+========================================================== */
+
+/* Не показываем маленький спрайт питомца за полноэкранной девушкой. */
+.pet-widget.autumn-story-active {
+  visibility: hidden !important;
+}
+
+/* Палитра сообщений сохраняет индивидуальный цвет каждой кнопки. */
+body.autumn-world .paint .colors {
+  background: #e7c9a5 !important;
+  border-top: 2px solid #8a4b2d;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55);
+}
+body.autumn-world .paint .colors button {
+  background: var(--swatch) !important;
+  color: transparent !important;
+  border: 2px solid #6f432c !important;
+  box-shadow: 1px 2px 0 rgba(67,38,24,.25);
+  transition: transform .12s ease, outline-color .12s ease, box-shadow .12s ease;
+}
+body.autumn-world .paint .colors button:hover {
+  background: var(--swatch) !important;
+  transform: translateY(-2px);
+  outline: 2px solid #fff0d9;
+  outline-offset: 1px;
+}
+body.autumn-world .paint .colors button.selected {
+  background: var(--swatch) !important;
+  outline: 3px dashed #63351f !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff0d9, 2px 3px 0 rgba(67,38,24,.35);
+}
+body.autumn-world .color-pair span {
+  border-color: #633b27;
+  box-shadow: 1px 1px 0 rgba(67,38,24,.2);
+}
+
+/* Общий стиль инструментов чата в осенней теме. */
+body.autumn-world .paint-title {
+  background: linear-gradient(90deg, #a9552f, #cf7840) !important;
+  color: #fff3df;
+  border-color: #63351f;
+}
+body.autumn-world .toolbar button {
+  background: linear-gradient(180deg, #f8e8d2, #dfbd96) !important;
+  color: #57321f !important;
+  border: 2px solid #75452b !important;
+  box-shadow: 2px 2px 0 #9c6845;
+}
+body.autumn-world .toolbar button:hover,
+body.autumn-world .toolbar button.active {
+  background: #c8753f !important;
+  color: #fff8eb !important;
+  border-color: #63351f !important;
+}
+body.autumn-world .tool-box {
+  background: #f5e4ce !important;
+  border-color: #9c6845 !important;
+  color: #593723;
+}
+body.autumn-world .chat-compose {
+  background: #e8cfad;
+  border-top: 2px solid #9a5c36;
+}
+body.autumn-world .chat-compose input {
+  border: 2px solid #9b6949;
+  background: #fffaf1;
+  color: #3a241a;
+}
+body.autumn-world .chat-compose button {
+  background: #bd713d !important;
+  color: #fff8ed !important;
+  border: 2px solid #754126 !important;
+  box-shadow: 2px 2px 0 #754126;
+}
+body.autumn-world .chat-compose button:hover {
+  background: #d58a4d !important;
+}
+body.autumn-world .message-nick { color: #865039; }
+body.autumn-world .message-item.message-selected .user-message {
+  outline-color: #c8753f;
+}
+
+/* Финальное прощание: вихрь листьев, уход Осени и растворение сцены. */
+.autumn-vn-scene.is-farewell .autumn-vn-glow {
+  animation: autumn-final-flare 3.8s ease-in-out forwards;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf {
+  animation-duration: 3.2s;
+  animation-iteration-count: 1;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-transform-caption {
+  top: 10%;
+  width: min(90vw, 900px);
+  color: #ffe8c7;
+  animation: autumn-farewell-caption 1.2s ease-in-out infinite alternate;
+}
+.autumn-vn-scene.is-dissolving {
+  opacity: 0;
+  filter: blur(7px) sepia(.35);
+  transform: scale(1.025);
+  transition: opacity 1.6s ease, filter 1.6s ease, transform 1.6s ease;
+}
+.autumn-vn-scene.is-dissolving .autumn-vn-leaves {
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.autumn-vn-girl.is-departing {
+  animation: autumn-girl-depart 3.5s cubic-bezier(.2,.65,.25,1) forwards;
+}
+@keyframes autumn-final-flare {
+  0% { opacity: .8; transform: translate(-50%,-50%) scale(.9); }
+  45% { opacity: 1; transform: translate(-50%,-50%) scale(1.45); }
+  100% { opacity: .08; transform: translate(-50%,-50%) scale(2.15); }
+}
+@keyframes autumn-farewell-caption {
+  from { opacity: .55; text-shadow: 0 0 8px #d98a3b; }
+  to { opacity: 1; text-shadow: 0 0 24px #ffc45f, 2px 2px #3a2117; }
+}
+
+/* Код воспоминания — аккуратный финальный элемент виджета. */
+body.autumn-world .pet-widget.memory-reveal {
+  background: linear-gradient(145deg, #fff4e3, #e8c9a8) !important;
+  border: 3px solid #70432b !important;
+  box-shadow: 5px 5px 0 #b9794d;
+}
+body.autumn-world .pet-widget.memory-reveal .pet-story.pet-memory-code {
+  color: #754126;
+  background: #fff8ed;
+  border: 2px solid #9b6949;
+  box-shadow: inset 0 0 0 2px #f0dfc8;
+  text-align: center;
+  font-size: 7px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
