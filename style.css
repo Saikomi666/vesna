@@ -6073,3 +6073,153 @@ html.autumn-world body .colors button:hover {
 .autumn-vn-scene.cosmic-finale { background:#050611 !important; }
 .autumn-vn-scene.cosmic-finale .autumn-vn-girl.is-departing { z-index:5 !important; }
 .autumn-vn-scene.cosmic-finale .autumn-vn-dialogue { z-index:15 !important; }
+
+/* ==========================================================
+   VISUAL REFINEMENT — PIXEL STORYBOOK, NOT GENERIC AI COSMOS
+   Calm surfaces, controlled highlights, clean botanical shapes.
+========================================================== */
+.hero {
+  height: 224px !important;
+  padding: 22px clamp(22px,3vw,48px) !important;
+  background: #d8a06e !important;
+  border-bottom: 5px solid #553322 !important;
+  box-shadow: inset 0 -7px 0 rgba(87,49,29,.10) !important;
+}
+.hero .grid-pattern {
+  inset: 0 0 0 0 !important;
+  opacity: .18 !important;
+  background-color: #d8a06e !important;
+  background-image: linear-gradient(90deg,rgba(255,239,213,.34) 1px,transparent 1px),linear-gradient(rgba(255,239,213,.34) 1px,transparent 1px) !important;
+  background-size: 24px 24px !important;
+  mask-image: linear-gradient(90deg,#000 0%,#000 65%,transparent 100%) !important;
+}
+.hero-word { gap: clamp(12px,2vw,24px) !important; max-width: 76% !important; }
+.loader-bg {
+  width: 76px !important; height: 76px !important;
+  border-radius: 0 !important;
+  background: #f3dfc5 !important;
+  border: 4px solid #553322 !important;
+  box-shadow: 4px 4px 0 #9c6845 !important;
+}
+.loader { width: 48px !important; height: 48px !important; }
+.hero h1 {
+  padding: 10px 0 !important;
+  color: #fff0d9 !important;
+  font-size: clamp(25px,3.8vw,54px) !important;
+  line-height: 1.35 !important;
+  text-shadow: 3px 3px 0 #754126, 5px 5px 0 rgba(72,39,23,.18) !important;
+  overflow-wrap: anywhere;
+}
+.hero h1::before { display:none !important; }
+.folder {
+  right: clamp(18px,4vw,58px) !important;
+  top: 14px !important;
+  width: clamp(132px,16vw,205px) !important;
+  height: 192px !important;
+  display:grid !important;
+  place-items:center !important;
+  background: rgba(245,224,198,.34) !important;
+  border: 3px solid rgba(91,53,32,.48) !important;
+  box-shadow: 5px 5px 0 rgba(91,53,32,.22) !important;
+}
+.folder-icon { width: 92% !important; height: 92% !important; object-fit:contain !important; }
+
+/* Compact, coherent tamagotchi panel: readable hierarchy and no noisy glow. */
+.pet-widget {
+  max-width: 204px !important;
+  margin: 76px auto 110px !important;
+  padding: 9px !important;
+  background: #f1e2cd !important;
+  border: 3px solid #4a2d20 !important;
+  box-shadow: 4px 4px 0 #9c6845 !important;
+  color: #382419 !important;
+}
+.pet-widget-head {
+  padding: 3px 2px 8px !important;
+  border-bottom: 2px solid #b78a62 !important;
+  color: #70452d !important;
+  font-size: 7px !important;
+  letter-spacing: .02em !important;
+}
+.pet-online-dot { background:#a8b86a !important; border-color:#4a2d20 !important; box-shadow:none !important; }
+.pet-screen {
+  margin: 9px 0 !important;
+  padding: 8px 5px !important;
+  background: #e4c9a7 !important;
+  border: 3px solid #4a2d20 !important;
+  box-shadow: inset 0 0 0 2px rgba(255,247,232,.72) !important;
+}
+.pet-name { color:#4b2d1d !important; font-size:7px !important; }
+.pet-mood { color:#875332 !important; font-size:5px !important; }
+.pet-stats { gap:7px !important; margin:9px 1px !important; }
+.pet-stat { grid-template-columns: 1fr 62px !important; gap:5px !important; color:#543522 !important; font-size:5px !important; }
+.pet-meter { height:7px !important; border:1px solid #67442c !important; background:#f8efdf !important; }
+.pet-meter i { background:#9aaf72 !important; }
+.pet-stat:nth-child(2) .pet-meter i { background:#d49b75 !important; }
+.pet-stat:nth-child(3) .pet-meter i { background:#c5a45f !important; }
+.pet-age { color:#875332 !important; font-size:5px !important; padding-top:5px !important; }
+.pet-choices { gap:5px !important; }
+.pet-choice { background:#f8efdf !important; border:2px solid #67442c !important; box-shadow:2px 2px 0 #b78a62 !important; }
+.pet-choice.selected { background:#d9b78e !important; outline:2px solid #875332 !important; }
+.pet-setup-title { color:#70452d !important; font-size:6px !important; line-height:1.7 !important; }
+.pet-setup input { background:#fff9ef !important; border-color:#67442c !important; color:#382419 !important; }
+.pet-main-button,.pet-reset-button,.pet-story button {
+  background:#b9784b !important; color:#fff5e8 !important;
+  border:2px solid #4a2d20 !important; box-shadow:2px 2px 0 #875332 !important;
+  text-shadow:none !important;
+}
+.pet-reset-button { background:#f8efdf !important; color:#70452d !important; }
+.pet-action-status,.pet-visit { color:#70452d !important; }
+.pet-visit { background:#e4c9a7 !important; border-color:#875332 !important; }
+.pet-story { background:#fff8ec !important; border-color:#67442c !important; color:#382419 !important; }
+
+/* True leaf silhouettes: no emoji glyphs, no accidental horizontal garlands. */
+.autumn-vn-leaf.leaf-shape {
+  width: clamp(12px,1.35vw,19px) !important;
+  height: clamp(19px,2vw,28px) !important;
+  font-size: 0 !important;
+  background: linear-gradient(135deg,#d9a45d 0%,#b86d3e 58%,#75452d 100%) !important;
+  clip-path: polygon(50% 0%,68% 17%,96% 28%,82% 53%,68% 77%,49% 100%,34% 78%,10% 59%,0 34%,31% 21%) !important;
+  border-radius: 0 !important;
+  filter: drop-shadow(0 2px 2px rgba(35,20,13,.35)) !important;
+  transform-origin: 50% 85% !important;
+}
+.autumn-vn-leaf.leaf-tone-1 { background:linear-gradient(135deg,#d6b36c,#a66a3c 75%) !important; }
+.autumn-vn-leaf.leaf-tone-2 { background:linear-gradient(135deg,#a8a06b,#64734f 78%) !important; }
+.autumn-vn-leaf.leaf-tone-3 { background:linear-gradient(135deg,#c98958,#8b4937 78%) !important; }
+.autumn-vn-leaf.leaf-shape::after {
+  content:""; position:absolute; left:49%; top:13%; width:1px; height:73%;
+  background:rgba(255,231,184,.58); transform:rotate(8deg); transform-origin:top;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf.leaf-shape { animation-duration: 12s !important; }
+
+/* Refined rift: narrow fracture, warm mineral light, restrained starfield. */
+.autumn-vn-scene.cosmic-finale { background:#080912 !important; }
+.autumn-vn-scene.cosmic-finale .autumn-vn-glow {
+  background:radial-gradient(ellipse at 50% 52%,rgba(190,139,84,.13),rgba(74,54,49,.06) 34%,transparent 70%) !important;
+  filter:blur(20px) !important;
+}
+.cosmic-rift { width:min(38vw,540px) !important; }
+.cosmic-rift-back,.cosmic-rift-edge { clip-path:polygon(48% 0,53% 10%,49% 19%,56% 29%,51% 39%,55% 49%,49% 60%,54% 70%,49% 82%,52% 92%,49% 100%,44% 100%,47% 91%,43% 81%,47% 70%,43% 60%,47% 49%,43% 39%,48% 29%,44% 19%,49% 10%) !important; }
+.cosmic-rift-edge { border:1px solid rgba(241,211,164,.66) !important; box-shadow:0 0 8px rgba(229,190,135,.38),0 0 22px rgba(174,123,79,.18) !important; }
+.cosmic-rift-cracks { opacity:.2 !important; }
+.cosmic-galaxy { filter:saturate(.72) !important; }
+.cosmic-galaxy-arm { opacity:.55 !important; filter:blur(18px) !important; }
+.cosmic-galaxy-core { width:10% !important; box-shadow:0 0 18px 5px rgba(255,221,167,.48) !important; }
+.cosmic-star { box-shadow:0 0 3px 1px rgba(238,207,162,.34) !important; }
+.cosmic-vortex { border-color:rgba(204,166,116,.13) !important; box-shadow:0 0 25px rgba(186,143,93,.10),inset 0 0 25px rgba(186,143,93,.08) !important; }
+.cosmic-mote.is-leaf:before { opacity:.92 !important; }
+.cosmic-mote.is-star:before { text-shadow:0 0 4px rgba(245,223,182,.42) !important; }
+
+@media (max-width:1100px) {
+  .hero { height:205px !important; }
+  .folder { width:145px !important; height:165px !important; }
+}
+@media (max-width:720px) {
+  .hero { height:150px !important; padding:12px !important; }
+  .hero-word { max-width:76% !important; gap:8px !important; }
+  .loader-bg { width:42px !important; height:42px !important; border-width:2px !important; }
+  .loader { width:28px !important; height:28px !important; }
+  .hero h1 { font-size:clamp(15px,4.2vw,24px) !important; }
+  .folder { width:76px !important; height:92px !important; right:8px !important; top:25px !important; }
+}

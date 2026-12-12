@@ -196,15 +196,15 @@
   }
 
   function makeAutumnLeaves(host, count = 34) {
-    const leaves = ['🍂','🍁','🍃','✦'];
+    // Clean, vector-like leaf silhouettes instead of emoji glyphs.
     for (let i = 0; i < count; i++) {
       const leaf = document.createElement('span');
-      leaf.className = 'autumn-vn-leaf';
-      leaf.textContent = leaves[i % leaves.length];
+      leaf.className = `autumn-vn-leaf leaf-shape leaf-tone-${i % 4}`;
       leaf.style.setProperty('--x', `${(i * 47) % 100}%`);
-      leaf.style.setProperty('--delay', `${(i % 16) * 320}ms`);
+      leaf.style.setProperty('--delay', `${i * 95}ms`);
       leaf.style.setProperty('--drift', `${((i % 7) - 3) * 30}px`);
       leaf.style.setProperty('--spin', `${(i % 2 ? 1 : -1) * (260 + i * 31)}deg`);
+      leaf.style.setProperty('--leaf-scale', `${0.72 + (i % 5) * 0.12}`);
       host.appendChild(leaf);
     }
   }
@@ -264,7 +264,7 @@
     layer.setAttribute('aria-hidden', 'true');
 
     const starfield = document.createElement('div'); starfield.className = 'cosmic-starfield';
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 84; i++) {
       const star = document.createElement('i');
       star.className = 'cosmic-star';
       star.style.setProperty('--sx', `${(i * 73.17) % 100}%`);
@@ -289,15 +289,13 @@
 
     // Separate leaf/star motes follow a spiral around the untouched character art.
     const motes = document.createElement('div'); motes.className = 'cosmic-leaf-motes';
-    const symbols = ['🍂','✦','🍁','✧','🍃','⋆'];
-    for (let i = 0; i < 72; i++) {
+    for (let i = 0; i < 54; i++) {
       const mote = document.createElement('i');
       mote.className = 'cosmic-mote' + (i % 3 === 0 ? ' is-star' : ' is-leaf');
-      mote.textContent = symbols[i % symbols.length];
       mote.style.setProperty('--a', `${i * 5}deg`);
       mote.style.setProperty('--delay', `${(i % 18) * .11}s`);
-      mote.style.setProperty('--radius', `${90 + (i % 8) * 22}px`);
-      mote.style.setProperty('--size', `${12 + (i % 4) * 4}px`);
+      mote.style.setProperty('--radius', `${76 + (i % 7) * 18}px`);
+      mote.style.setProperty('--size', `${9 + (i % 4) * 3}px`);
       motes.appendChild(mote);
     }
     scene.appendChild(layer);
@@ -310,26 +308,26 @@
     style.textContent = `
       .autumn-vn-scene.cosmic-finale{overflow:hidden!important;background:#050611!important;isolation:isolate!important;}
       .cosmic-finale-layer{position:absolute!important;inset:0!important;z-index:1!important;overflow:hidden!important;pointer-events:none!important;opacity:0;animation:cosmicLayerIn 2.2s ease-out .15s forwards!important;}
-      .cosmic-starfield{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(28,27,64,.28),transparent 66%);}
-      .cosmic-star{position:absolute;left:var(--sx);top:var(--sy);width:var(--ss);height:var(--ss);border-radius:50%;background:#fff5d8;box-shadow:0 0 7px 2px rgba(255,215,155,.7);opacity:0;animation:cosmicTwinkle 2.8s ease-in-out var(--sd) infinite alternate;}
-      .cosmic-rift{position:absolute;left:50%;top:43%;width:min(54vw,760px);height:min(112vh,1100px);transform:translate(-50%,-50%) scaleX(.04) scaleY(.1);opacity:0;filter:drop-shadow(0 0 22px #ffc66f) drop-shadow(0 0 70px rgba(255,155,70,.55));}
-      .cosmic-rift-back{position:absolute;inset:0;clip-path:polygon(47% 0,55% 7%,51% 16%,61% 24%,54% 33%,62% 42%,55% 51%,63% 59%,54% 68%,59% 77%,51% 87%,55% 100%,42% 100%,46% 88%,37% 79%,43% 68%,35% 58%,43% 49%,36% 39%,44% 30%,38% 20%,46% 11%);background:linear-gradient(90deg,rgba(255,175,79,.16),#fff1c8 48%,#ffb75d 53%,rgba(255,181,92,.16));box-shadow:0 0 40px #ffd18b;}
-      .cosmic-galaxy{position:absolute;inset:3% 12%;clip-path:polygon(47% 0,56% 8%,51% 17%,59% 26%,53% 35%,60% 44%,54% 53%,60% 62%,53% 71%,57% 81%,50% 100%,42% 100%,46% 85%,38% 76%,44% 65%,37% 55%,44% 45%,38% 35%,45% 25%,40% 15%);background:radial-gradient(ellipse at 50% 48%,#fff5d8 0%,#ffe0a0 4%,#e6a8ff 12%,#6b5ec9 26%,#24275f 45%,#080b22 72%,#02030b 100%);box-shadow:inset 0 0 65px #fff0c8;}
-      .cosmic-galaxy:before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(from 25deg at 50% 50%,rgba(255,223,164,.0) 0deg,rgba(255,223,164,.0) 13deg,rgba(255,223,164,.65) 15deg,rgba(143,143,255,.0) 19deg,rgba(143,143,255,.0) 30deg);filter:blur(10px);animation:cosmicGalaxySpin 16s linear infinite;}
-      .cosmic-galaxy-arm{position:absolute;left:50%;top:50%;width:115%;height:28%;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);background:linear-gradient(90deg,transparent,rgba(255,214,164,.12),rgba(255,239,207,.85),rgba(160,166,255,.28),transparent);filter:blur(14px);animation:cosmicArm 8s ease-in-out infinite alternate;}
+      .cosmic-starfield{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(70,48,42,.16),transparent 64%);}
+      .cosmic-star{position:absolute;left:var(--sx);top:var(--sy);width:var(--ss);height:var(--ss);border-radius:50%;background:#fff5d8;box-shadow:0 0 4px 1px rgba(238,207,162,.42);opacity:0;animation:cosmicTwinkle 2.8s ease-in-out var(--sd) infinite alternate;}
+      .cosmic-rift{position:absolute;left:50%;top:43%;width:min(42vw,610px);height:min(104vh,980px);transform:translate(-50%,-50%) scaleX(.04) scaleY(.1);opacity:0;filter:drop-shadow(0 0 9px rgba(231,177,104,.42)) drop-shadow(0 0 30px rgba(135,91,55,.24));}
+      .cosmic-rift-back{position:absolute;inset:0;clip-path:polygon(47% 0,55% 7%,51% 16%,61% 24%,54% 33%,62% 42%,55% 51%,63% 59%,54% 68%,59% 77%,51% 87%,55% 100%,42% 100%,46% 88%,37% 79%,43% 68%,35% 58%,43% 49%,36% 39%,44% 30%,38% 20%,46% 11%);background:linear-gradient(90deg,rgba(180,126,69,.08),rgba(226,190,133,.88) 48%,rgba(245,214,164,.92) 51%,rgba(180,126,69,.08));box-shadow:0 0 18px rgba(220,177,119,.42);}
+      .cosmic-galaxy{position:absolute;inset:3% 12%;clip-path:polygon(47% 0,56% 8%,51% 17%,59% 26%,53% 35%,60% 44%,54% 53%,60% 62%,53% 71%,57% 81%,50% 100%,42% 100%,46% 85%,38% 76%,44% 65%,37% 55%,44% 45%,38% 35%,45% 25%,40% 15%);background:radial-gradient(ellipse at 50% 48%,#fff0ce 0%,#d9aa70 5%,#8d6a56 15%,#40344a 30%,#17182d 52%,#090b18 76%,#03040b 100%);box-shadow:inset 0 0 42px rgba(241,203,146,.34);}
+      .cosmic-galaxy:before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(from 25deg at 50% 50%,rgba(255,223,164,.0) 0deg,rgba(255,223,164,.0) 13deg,rgba(255,223,164,.65) 15deg,rgba(193,157,112,.0) 19deg,rgba(193,157,112,.0) 30deg);filter:blur(10px);animation:cosmicGalaxySpin 16s linear infinite;}
+      .cosmic-galaxy-arm{position:absolute;left:50%;top:50%;width:115%;height:28%;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);background:linear-gradient(90deg,transparent,rgba(255,214,164,.12),rgba(255,239,207,.85),rgba(210,176,132,.18),transparent);filter:blur(14px);animation:cosmicArm 8s ease-in-out infinite alternate;}
       .cosmic-galaxy-core{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0%,#fff3c8 15%,#ffc36d 34%,rgba(255,170,93,.2) 65%,transparent 72%);box-shadow:0 0 35px 12px rgba(255,221,167,.8);animation:cosmicCorePulse 2.2s ease-in-out infinite alternate;}
       .cosmic-rift-edge{position:absolute;inset:-2%;clip-path:polygon(47% 0,55% 7%,51% 16%,61% 24%,54% 33%,62% 42%,55% 51%,63% 59%,54% 68%,59% 77%,51% 87%,55% 100%,42% 100%,46% 88%,37% 79%,43% 68%,35% 58%,43% 49%,36% 39%,44% 30%,38% 20%,46% 11%);border:4px solid rgba(255,235,191,.9);box-shadow:0 0 22px #fff0c8,0 0 50px #ffb75d;}
-      .cosmic-rift-cracks{position:absolute;inset:0;background:repeating-linear-gradient(102deg,transparent 0 46px,rgba(255,231,184,.7) 47px,transparent 49px 93px);mix-blend-mode:screen;opacity:.5;filter:blur(1px);}
-      .cosmic-lens-flare{position:absolute;left:50%;top:43%;width:160vw;height:2px;transform:translate(-50%,-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(255,226,172,.15),#fff5dc,rgba(255,202,123,.25),transparent);box-shadow:0 0 35px 12px rgba(255,205,127,.42);}
+      .cosmic-rift-cracks{position:absolute;inset:0;background:linear-gradient(78deg,transparent 0 28%,rgba(255,231,190,.34) 28.15%,transparent 28.5% 61%,rgba(255,231,190,.22) 61.2%,transparent 61.5%),linear-gradient(103deg,transparent 0 43%,rgba(255,231,190,.2) 43.15%,transparent 43.5%);mix-blend-mode:screen;opacity:.34;filter:blur(.5px);}
+      .cosmic-lens-flare{position:absolute;left:50%;top:43%;width:125vw;height:1px;transform:translate(-50%,-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(255,226,172,.1),rgba(255,245,220,.78),rgba(255,202,123,.12),transparent);box-shadow:0 0 18px 5px rgba(255,205,127,.2);}
       .cosmic-vortex{position:absolute;left:50%;top:45%;width:min(80vw,1000px);aspect-ratio:1;border:1px solid rgba(255,215,163,.25);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.3);box-shadow:0 0 45px rgba(255,186,100,.18),inset 0 0 45px rgba(255,186,100,.13);}
       .cosmic-leaf-motes{position:absolute;left:50%;top:57%;width:0;height:0;z-index:7;pointer-events:none;}
-      .cosmic-mote{position:absolute;left:0;top:0;font-style:normal;font-size:var(--size);opacity:0;filter:drop-shadow(0 0 7px rgba(255,206,125,.8));transform:rotate(var(--a)) translateX(0);}
+      .cosmic-mote{position:absolute;left:0;top:0;width:var(--size);height:var(--size);font-style:normal;opacity:0;transform:rotate(var(--a)) translateX(0);}.cosmic-mote.is-leaf:before{content:'';position:absolute;inset:1px 2px 1px 1px;background:linear-gradient(135deg,#d9a45d,#8c5737);clip-path:polygon(50% 0,68% 18%,100% 34%,82% 55%,70% 82%,48% 100%,34% 76%,8% 59%,0 35%,31% 22%);box-shadow:0 0 5px rgba(219,166,98,.3)}.cosmic-mote.is-star:before{content:'✦';position:absolute;inset:-2px;color:#f5dfb6;font-size:var(--size);line-height:1;text-shadow:0 0 5px rgba(245,223,182,.55)}
       .cosmic-finale .cosmic-mote{animation:cosmicMoteOrbit 7s cubic-bezier(.2,.65,.25,1) var(--delay) infinite;}
-      .cosmic-finale .cosmic-mote.is-star{color:#fff2cf;text-shadow:0 0 10px #ffe2a5;}
+      .cosmic-finale .cosmic-mote.is-star{color:#fff2cf;text-shadow:0 0 6px rgba(255,226,165,.6);}
       .autumn-vn-scene.cosmic-finale.is-farewell .autumn-vn-girl.is-departing{z-index:5!important;animation:cosmicGirlRelease 13s cubic-bezier(.18,.7,.2,1) 11s forwards!important;}
       .cosmic-finale .autumn-vn-leaves{z-index:4!important;}
       .autumn-vn-scene.cosmic-finale.is-farewell .autumn-vn-leaf{animation:cosmicLeafLift 12s ease-in-out infinite!important;}
-      .cosmic-finale .autumn-vn-glow{z-index:0!important;opacity:.75!important;background:radial-gradient(ellipse at 50% 56%,rgba(255,182,98,.24),rgba(90,75,154,.16) 34%,transparent 72%)!important;}
+      .cosmic-finale .autumn-vn-glow{z-index:0!important;opacity:.75!important;background:radial-gradient(ellipse at 50% 56%,rgba(197,145,91,.16),rgba(74,58,66,.08) 34%,transparent 72%)!important;}
       .cosmic-finale .autumn-vn-transform-caption{z-index:12!important;text-shadow:0 0 12px #ffd99c,0 0 34px #ffb45c!important;}
       .cosmic-finale .autumn-vn-dialogue{z-index:15!important;}
       .cosmic-finale.is-rift-opening .cosmic-rift{animation:cosmicRiftOpen 3.8s cubic-bezier(.15,.78,.2,1) .2s forwards;}
@@ -353,7 +351,7 @@
       @keyframes cosmicCorePulse{from{transform:translate(-50%,-50%) scale(.78);opacity:.72}to{transform:translate(-50%,-50%) scale(1.25);opacity:1}}
       @keyframes cosmicMoteOrbit{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--radius)) scale(.5)}20%{opacity:1}75%{opacity:.95;transform:rotate(calc(var(--a) + 230deg)) translateX(calc(var(--radius) * .58)) scale(1.1)}100%{opacity:0;transform:rotate(calc(var(--a) + 430deg)) translateX(12px) scale(.15)}}
       @keyframes cosmicLeafLift{0%{opacity:0;transform:translate3d(0,8vh,0) rotate(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate3d(calc(var(--drift) * .6),-110vh,0) rotate(var(--spin)) scale(.3)}}
-      @keyframes cosmicGirlRelease{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 20px #ffc46e)}25%{opacity:1;transform:translateX(-50%) translateY(-28px) scale(1.02);filter:brightness(1.45) drop-shadow(0 0 48px #ffe2a5)}55%{opacity:.72;transform:translateX(-50%) translateY(-100px) scale(.8);filter:brightness(1.9) sepia(.35) blur(3px)}100%{opacity:0;transform:translateX(-50%) translateY(-210px) scale(.18);filter:brightness(2.5) blur(20px)}}
+      @keyframes cosmicGirlRelease{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 12px rgba(224,175,112,.38))}25%{opacity:1;transform:translateX(-50%) translateY(-28px) scale(1.02);filter:brightness(1.45) drop-shadow(0 0 48px #ffe2a5)}55%{opacity:.72;transform:translateX(-50%) translateY(-100px) scale(.8);filter:brightness(1.9) sepia(.35) blur(3px)}100%{opacity:0;transform:translateX(-50%) translateY(-210px) scale(.18);filter:brightness(2.5) blur(20px)}}
       @keyframes cosmicMoteIntoRift{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--radius)) scale(.7)}25%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 900deg)) translateX(0) scale(.1)}}
       @keyframes cosmicRiftClose{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(.025) scaleY(1.25)}}
       @keyframes cosmicGalaxyExpand{0%{filter:brightness(1);transform:scale(1)}100%{filter:brightness(2.4);transform:scale(2.8)}}
