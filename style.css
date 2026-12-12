@@ -5994,3 +5994,76 @@ html.autumn-world body .colors button:hover {
   .autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing { animation-duration: 22s !important; }
   .autumn-vn-scene.is-farewell .autumn-vn-dialogue.is-fading { animation-duration: 1.25s !important; }
 }
+
+/* GOLDEN GATES — explicit layered portal animation (25-second finale). */
+.autumn-vn-scene.is-farewell { background:#160e0b !important; }
+.autumn-vn-scene.is-farewell .autumn-vn-glow {
+  opacity:1 !important;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,215,145,.48),rgba(226,139,52,.19) 34%,transparent 72%) !important;
+  animation:golden-scene-breathe 5s ease-in-out infinite alternate !important;
+  z-index:1 !important;
+}
+.autumn-golden-portal {
+  position:absolute; z-index:2; left:50%; top:44%; width:min(66vw,760px);
+  aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none;
+  opacity:0; filter:drop-shadow(0 0 24px rgba(255,190,92,.4));
+}
+.autumn-golden-portal.is-opening { animation:golden-portal-arrive 3.8s cubic-bezier(.16,.72,.2,1) forwards; }
+.autumn-golden-halo,.autumn-golden-ring,.autumn-golden-inner,.autumn-golden-core,.autumn-golden-orbit {
+  position:absolute; left:50%; top:50%; border-radius:50%; transform:translate(-50%,-50%);
+}
+.autumn-golden-halo { width:75%; height:75%; background:radial-gradient(circle,rgba(255,235,184,.48),rgba(243,164,70,.19) 42%,transparent 72%); filter:blur(20px); opacity:0; }
+.autumn-golden-ring {
+  width:67%; height:67%; border:3px solid rgba(255,224,166,.95);
+  box-shadow:0 0 10px #fff0c8,0 0 28px #ffc15f,inset 0 0 24px rgba(255,195,99,.75);
+  background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,239,197,.95) 10%,transparent 13% 27%,rgba(255,198,105,.9) 30%,transparent 34% 55%,rgba(255,239,197,.9) 58%,transparent 62% 78%,rgba(255,198,105,.9) 82%,transparent 86%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 2px));
+  opacity:0; transform:translate(-50%,-50%) scale(.12) rotate(-80deg);
+}
+.autumn-golden-inner { width:53%; height:53%; border:1px solid rgba(255,224,166,.7); box-shadow:0 0 16px rgba(255,196,105,.7),inset 0 0 32px rgba(255,205,126,.38); opacity:0; }
+.autumn-golden-core { width:43%; height:43%; background:radial-gradient(ellipse,rgba(255,249,221,.95),rgba(255,205,126,.54) 26%,rgba(205,105,38,.22) 56%,transparent 72%); filter:blur(4px); opacity:0; }
+.autumn-golden-orbit { width:78%; height:78%; border:1px dashed rgba(255,213,147,.68); opacity:0; }
+.is-opening .autumn-golden-halo { animation:golden-halo-bloom 5s ease-out .2s forwards; }
+.is-opening .autumn-golden-ring { animation:golden-ring-turn 22s cubic-bezier(.16,.72,.24,1) .25s forwards; }
+.is-opening .autumn-golden-inner { animation:golden-inner-bloom 7s ease-out .7s forwards; }
+.is-opening .autumn-golden-core { animation:golden-core-pulse 8s ease-in-out 1s infinite alternate; }
+.is-opening .autumn-golden-orbit { animation:golden-orbit-turn 18s linear .5s infinite; }
+.autumn-golden-spark { position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:50%; background:#fff0c4; box-shadow:0 0 9px 3px #ffc15f; opacity:0; transform:rotate(var(--spark-angle)) translateX(0) scale(.2); }
+.is-opening .autumn-golden-spark { animation:golden-spark-burst 4.8s ease-out var(--spark-delay) infinite; }
+.autumn-farewell-lightwash { position:absolute; z-index:8; inset:-15%; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 46%,rgba(255,236,190,.65),rgba(255,184,86,.19) 32%,transparent 68%); mix-blend-mode:screen; }
+.autumn-vn-scene.is-farewell .autumn-farewell-lightwash { animation:golden-lightwash 24s ease-in-out forwards; }
+.autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+  z-index:5 !important; animation:golden-girl-ascent 22s cubic-bezier(.22,.68,.18,1) forwards !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaves { z-index:7 !important; }
+.autumn-vn-scene.is-farewell .autumn-vn-transform-caption { z-index:10 !important; }
+.autumn-vn-scene.is-farewell .autumn-vn-leaf { animation-duration:18s !important; }
+@keyframes golden-portal-arrive { 0%{opacity:0;transform:translate(-50%,-50%) scale(.35)} 45%{opacity:1} 100%{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+@keyframes golden-halo-bloom { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)} 35%{opacity:1;transform:translate(-50%,-50%) scale(1.05)} 100%{opacity:.82;transform:translate(-50%,-50%) scale(1.18)} }
+@keyframes golden-ring-turn { 0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-80deg)} 18%{opacity:1} 58%{transform:translate(-50%,-50%) scale(1.08) rotate(170deg)} 100%{opacity:.86;transform:translate(-50%,-50%) scale(1) rotate(640deg)} }
+@keyframes golden-inner-bloom { 0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)} 35%{opacity:.9} 100%{opacity:.65;transform:translate(-50%,-50%) scale(1) rotate(-120deg)} }
+@keyframes golden-core-pulse { from{opacity:.5;transform:translate(-50%,-50%) scale(.8)} to{opacity:1;transform:translate(-50%,-50%) scale(1.16)} }
+@keyframes golden-orbit-turn { from{opacity:.65;transform:translate(-50%,-50%) rotate(0)} to{opacity:.65;transform:translate(-50%,-50%) rotate(360deg)} }
+@keyframes golden-spark-burst { 0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(0) scale(.2)} 18%{opacity:1} 72%{opacity:.8;transform:rotate(var(--spark-angle)) translateX(var(--spark-distance)) scale(1)} 100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(calc(var(--spark-distance) * 1.8)) scale(.1)} }
+@keyframes golden-scene-breathe { from{filter:brightness(.92)} to{filter:brightness(1.2)} }
+@keyframes golden-lightwash { 0%,35%{opacity:0} 52%{opacity:.16} 76%{opacity:.4} 92%{opacity:.72} 100%{opacity:0} }
+@keyframes golden-girl-ascent {
+  0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 18px #f4bd70)}
+  20%{opacity:1;transform:translateX(-50%) translateY(-12px) scale(1.025);filter:brightness(1.25) drop-shadow(0 0 36px #ffd58a)}
+  45%{opacity:1;transform:translateX(-50%) translateY(-25px) scale(1.02);filter:brightness(1.55) sepia(.12) drop-shadow(0 0 55px #ffcf78)}
+  65%{opacity:.82;transform:translateX(-50%) translateY(-75px) scale(.9);filter:brightness(1.9) sepia(.28) drop-shadow(0 0 65px #ffcf78)}
+  84%{opacity:.38;transform:translateX(-50%) translateY(-145px) scale(.58);filter:blur(7px) brightness(2.2)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-230px) scale(.2);filter:blur(22px) brightness(2.8)}
+}
+@media (max-width:700px) { .autumn-golden-portal { width:min(94vw,620px); top:42%; } }
+@media (prefers-reduced-motion: reduce) {
+  .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening { animation:golden-portal-arrive 3.8s cubic-bezier(.16,.72,.2,1) forwards !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-halo { animation:golden-halo-bloom 5s ease-out .2s forwards !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-ring { animation:golden-ring-turn 22s cubic-bezier(.16,.72,.24,1) .25s forwards !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-inner { animation:golden-inner-bloom 7s ease-out .7s forwards !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-core { animation:golden-core-pulse 8s ease-in-out 1s infinite alternate !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-orbit { animation:golden-orbit-turn 18s linear .5s infinite !important; }
+  .autumn-vn-scene.is-farewell .is-opening .autumn-golden-spark { animation:golden-spark-burst 4.8s ease-out var(--spark-delay) infinite !important; }
+  .autumn-vn-scene.is-farewell .autumn-farewell-lightwash { animation:golden-lightwash 24s ease-in-out forwards !important; }
+}

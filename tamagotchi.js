@@ -257,6 +257,34 @@
     return {scene, leaves, petForm, girl, transformCaption, dialogue, line, next};
   }
 
+  function createGoldenPortal(scene) {
+    // Build the portal as real DOM layers rather than pseudo-elements, so it
+    // remains visible even if other scene styles or browser motion settings interfere.
+    scene.querySelector('.autumn-golden-portal')?.remove();
+    const portal = document.createElement('div');
+    portal.className = 'autumn-golden-portal';
+    portal.setAttribute('aria-hidden', 'true');
+    const halo = document.createElement('div'); halo.className = 'autumn-golden-halo';
+    const ring = document.createElement('div'); ring.className = 'autumn-golden-ring';
+    const inner = document.createElement('div'); inner.className = 'autumn-golden-inner';
+    const core = document.createElement('div'); core.className = 'autumn-golden-core';
+    const orbit = document.createElement('div'); orbit.className = 'autumn-golden-orbit';
+    portal.append(halo, ring, inner, core, orbit);
+    for (let i = 0; i < 44; i++) {
+      const spark = document.createElement('i');
+      spark.className = 'autumn-golden-spark';
+      spark.style.setProperty('--spark-angle', `${i * 8.1818}deg`);
+      spark.style.setProperty('--spark-delay', `${(i % 11) * 0.13}s`);
+      spark.style.setProperty('--spark-distance', `${110 + (i % 7) * 19}px`);
+      portal.appendChild(spark);
+    }
+    scene.appendChild(portal);
+    // Force style calculation before adding the active class on the next frame.
+    void portal.offsetWidth;
+    requestAnimationFrame(() => portal.classList.add('is-opening'));
+    return portal;
+  }
+
   function playAutumnFarewell(sceneParts) {
     const {scene, leaves, girl, dialogue, transformCaption} = sceneParts;
 
@@ -269,6 +297,12 @@
     transformCaption.textContent = 'Я ОСТАНУСЬ В КАЖДОЙ ИСТОРИИ…';
     transformCaption.classList.remove('is-hidden');
     scene.classList.add('is-farewell', 'is-portal-opening');
+    createGoldenPortal(scene);
+    // Add a visible light wash and a second wave of fine sparks around the girl.
+    const lightWash = document.createElement('div');
+    lightWash.className = 'autumn-farewell-lightwash';
+    lightWash.setAttribute('aria-hidden', 'true');
+    scene.appendChild(lightWash);
 
     // Оригинальная торжественная мелодия звучит только в финальной сцене.
     stopFarewellMusic();
