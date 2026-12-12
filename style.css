@@ -5922,20 +5922,276 @@ body.autumn-world .percent {
 }
 
 
-/* HERO REDESIGN — clean pixel-art plaque, no oversized white glow */
-.hero{
-  height:250px!important; min-height:250px!important; padding:24px 34px!important;
-  display:flex!important; align-items:center!important; justify-content:flex-start!important;
-  background:#d28a4f!important; border-bottom:4px solid #3a241a!important;
-  box-shadow:inset 0 -7px 0 rgba(58,36,26,.10);
+
+/* =========================================================
+   NEW HORIZON — PREMIUM PIXEL HERO / NAV REDESIGN
+   Overrides only the top banner and section navigation.
+   ========================================================= */
+:root {
+  --nh-ink: #34231f;
+  --nh-espresso: #493027;
+  --nh-copper: #b96538;
+  --nh-copper-deep: #91472d;
+  --nh-cream: #f3e5d2;
+  --nh-paper: #ead4b5;
+  --nh-line: #6d4330;
 }
-.hero .grid-pattern{inset:12px 12px 12px 12px!important;opacity:.12!important;background-color:#f3e5d2!important;filter:none!important;mask-image:linear-gradient(90deg,#000 0%,#000 76%,transparent 100%)!important;}
-.hero-word{z-index:3!important;display:flex!important;align-items:center!important;gap:22px!important;width:min(76%,1000px)!important;min-width:0!important;padding:20px 24px!important;background:#f3e5d2!important;border:4px solid #3a241a!important;outline:2px solid #f8e9d4;box-shadow:7px 7px 0 rgba(58,36,26,.35),inset 0 0 0 3px #dfbd98!important;}
-.hero h1{position:relative!important;z-index:1!important;flex:1 1 auto!important;min-width:0!important;padding:0!important;margin:0!important;color:#bd713d!important;font-size:clamp(25px,3.2vw,48px)!important;line-height:1.35!important;letter-spacing:-.04em!important;text-shadow:2px 2px 0 #fff0dc!important;overflow-wrap:normal!important;white-space:normal!important;}
-.hero h1::before{display:none!important;content:none!important;}
-.hero .loader-bg{width:72px!important;height:72px!important;flex:0 0 72px!important;border-radius:0!important;background:#e8cfad!important;border:3px solid #9c6845!important;box-shadow:3px 3px 0 #9c6845!important;}
-.hero .loader{width:48px!important;height:48px!important;object-fit:contain!important;}
-.hero .folder{z-index:4!important;right:3%!important;top:50%!important;transform:translateY(-50%)!important;width:clamp(150px,18vw,235px)!important;height:clamp(145px,17vw,220px)!important;}
-.hero .folder-icon{filter:drop-shadow(4px 5px 0 rgba(58,36,26,.25))!important;}
-@media(max-width:1100px){.hero{height:210px!important;min-height:210px!important;padding:18px!important}.hero-word{width:78%!important;padding:16px!important;gap:14px!important}.hero .loader-bg{width:58px!important;height:58px!important;flex-basis:58px!important}.hero .loader{width:39px!important;height:39px!important}.hero .folder{width:clamp(125px,18vw,185px)!important;height:clamp(120px,17vw,175px)!important}}
-@media(max-width:760px){.hero{height:auto!important;min-height:118px!important;padding:12px!important;justify-content:center!important}.hero-word{width:100%!important;padding:10px!important;gap:9px!important;justify-content:flex-start!important}.hero h1{font-size:clamp(15px,4.2vw,24px)!important;text-align:left!important;max-width:none!important}.hero .loader-bg{width:38px!important;height:38px!important;flex-basis:38px!important}.hero .loader{width:27px!important;height:27px!important}.hero .folder{display:none!important}}
+
+.hero {
+  position: relative !important;
+  isolation: isolate;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 250px !important;
+  height: clamp(250px, 23vw, 330px) !important;
+  padding: 34px clamp(24px, 5vw, 78px) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background:
+    linear-gradient(115deg, rgba(255,244,225,.20), transparent 42%),
+    linear-gradient(135deg, #d69a68 0%, #c77b49 58%, #b9683c 100%) !important;
+  border: 0 !important;
+  border-bottom: 7px solid var(--nh-espresso) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.22), inset 0 -2px rgba(68,35,25,.12) !important;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  border: 1px solid rgba(255,239,213,.24);
+  pointer-events: none;
+}
+
+.hero .grid-pattern {
+  inset: 0 !important;
+  right: 0 !important;
+  opacity: .10 !important;
+  background-image:
+    linear-gradient(rgba(255,244,225,.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,244,225,.25) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  filter: none !important;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 78%, transparent) !important;
+}
+
+.hero-word {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(14px, 2vw, 28px) !important;
+  width: min(74%, 1080px) !important;
+  max-width: 74% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+.hero-word .loader-bg {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 clamp(54px, 6vw, 82px) !important;
+  width: clamp(54px, 6vw, 82px) !important;
+  height: clamp(54px, 6vw, 82px) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 2px solid rgba(255,239,213,.72) !important;
+  transform: rotate(45deg);
+}
+
+.hero-word .loader {
+  width: 72% !important;
+  height: 72% !important;
+  object-fit: contain !important;
+  image-rendering: pixelated;
+  transform: rotate(-45deg);
+  filter: none !important;
+}
+
+.hero h1 {
+  position: relative !important;
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 0 9px !important;
+  color: #fff0d9 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 3px solid rgba(255,239,213,.65) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: clamp(27px, 4.1vw, 64px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: .035em !important;
+  text-shadow: 3px 3px 0 #8e4d32, 6px 6px 0 rgba(71,39,29,.16) !important;
+  white-space: nowrap !important;
+}
+
+.hero h1::before,
+.hero h1::after {
+  display: none !important;
+  content: none !important;
+}
+
+.hero .folder {
+  position: absolute !important;
+  z-index: 4 !important;
+  top: 50% !important;
+  right: clamp(28px, 6vw, 100px) !important;
+  bottom: auto !important;
+  width: clamp(125px, 15vw, 205px) !important;
+  height: clamp(145px, 17vw, 225px) !important;
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+
+.hero .folder-icon {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  filter: drop-shadow(0 7px 0 rgba(71,39,29,.18)) !important;
+}
+
+/* Navigation: clean, tactile pixel buttons, no bulky white glow */
+.nav {
+  position: relative !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: clamp(7px, 1.2vw, 18px) !important;
+  height: 72px !important;
+  min-height: 72px !important;
+  padding: 10px clamp(12px, 2vw, 28px) !important;
+  box-sizing: border-box !important;
+  background: #59382c !important;
+  border: 0 !important;
+  border-bottom: 6px solid #392720 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.10) !important;
+}
+
+.nav button {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 4px 8px !important;
+  color: #4a2d24 !important;
+  background: #ecd7b9 !important;
+  border: 2px solid #38251f !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px #fff0d8, 3px 3px 0 rgba(25,15,12,.28) !important;
+  text-shadow: none !important;
+  font-size: clamp(11px, 1.45vw, 20px) !important;
+  line-height: 1 !important;
+  letter-spacing: .015em !important;
+  transition: background .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease !important;
+}
+
+.nav button:hover {
+  background: #f5e8d2 !important;
+  color: #8d472c !important;
+  transform: translateY(-2px) !important;
+  box-shadow: inset 0 0 0 2px #fff8eb, 3px 5px 0 rgba(25,15,12,.28) !important;
+}
+
+.nav button.active {
+  color: #fff1dc !important;
+  background: #b96138 !important;
+  border-color: #35231e !important;
+  box-shadow: inset 0 0 0 2px #e6a477, 3px 3px 0 rgba(25,15,12,.28) !important;
+}
+
+.nav button.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 18px;
+  height: 3px;
+  background: #f2d6ad;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 210px !important;
+    height: 230px !important;
+    padding: 24px !important;
+  }
+  .hero-word {
+    width: 72% !important;
+    max-width: 72% !important;
+    gap: 12px !important;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 38px) !important;
+    white-space: normal !important;
+  }
+  .hero .folder {
+    right: 18px !important;
+    width: 125px !important;
+    height: 150px !important;
+  }
+  .nav {
+    gap: 7px !important;
+    padding-inline: 9px !important;
+  }
+  .nav button {
+    font-size: clamp(9px, 1.5vw, 13px) !important;
+    padding-inline: 3px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 158px !important;
+    height: 158px !important;
+    padding: 15px 12px !important;
+  }
+  .hero::before { inset: 7px; }
+  .hero-word {
+    width: calc(100% - 88px) !important;
+    max-width: calc(100% - 88px) !important;
+    gap: 9px !important;
+  }
+  .hero-word .loader-bg {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .hero h1 {
+    font-size: clamp(15px, 4.1vw, 23px) !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    padding-bottom: 5px !important;
+  }
+  .hero .folder {
+    display: block !important;
+    right: 10px !important;
+    width: 78px !important;
+    height: 105px !important;
+  }
+  .nav {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 7px !important;
+    padding: 8px !important;
+  }
+  .nav button {
+    min-height: 38px !important;
+    height: auto !important;
+    font-size: clamp(9px, 2.7vw, 12px) !important;
+  }
+}
