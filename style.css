@@ -6067,3 +6067,9 @@ html.autumn-world body .colors button:hover {
   .autumn-vn-scene.is-farewell .is-opening .autumn-golden-spark { animation:golden-spark-burst 4.8s ease-out var(--spark-delay) infinite !important; }
   .autumn-vn-scene.is-farewell .autumn-farewell-lightwash { animation:golden-lightwash 24s ease-in-out forwards !important; }
 }
+
+
+/* DAY 75 — COSMIC RIFT FINALE. Runtime animation is also embedded in JS as a cache-safe fallback. */
+.autumn-vn-scene.cosmic-finale { background:#050611 !important; }
+.autumn-vn-scene.cosmic-finale .autumn-vn-girl.is-departing { z-index:5 !important; }
+.autumn-vn-scene.cosmic-finale .autumn-vn-dialogue { z-index:15 !important; }

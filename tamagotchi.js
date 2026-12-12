@@ -257,161 +257,171 @@
     return {scene, leaves, petForm, girl, transformCaption, dialogue, line, next};
   }
 
-  function createGoldenPortal(scene) {
-    // Build the portal as real DOM layers rather than pseudo-elements, so it
-    // remains visible even if other scene styles or browser motion settings interfere.
-    scene.querySelector('.autumn-golden-portal')?.remove();
-    const portal = document.createElement('div');
-    portal.className = 'autumn-golden-portal';
-    portal.setAttribute('aria-hidden', 'true');
-    const halo = document.createElement('div'); halo.className = 'autumn-golden-halo';
-    const ring = document.createElement('div'); ring.className = 'autumn-golden-ring';
-    const inner = document.createElement('div'); inner.className = 'autumn-golden-inner';
-    const core = document.createElement('div'); core.className = 'autumn-golden-core';
-    const orbit = document.createElement('div'); orbit.className = 'autumn-golden-orbit';
-    portal.append(halo, ring, inner, core, orbit);
-    for (let i = 0; i < 44; i++) {
-      const spark = document.createElement('i');
-      spark.className = 'autumn-golden-spark';
-      spark.style.setProperty('--spark-angle', `${i * 8.1818}deg`);
-      spark.style.setProperty('--spark-delay', `${(i % 11) * 0.13}s`);
-      spark.style.setProperty('--spark-distance', `${110 + (i % 7) * 19}px`);
-      portal.appendChild(spark);
+  function createCosmicRift(scene, leaves, girl) {
+    scene.querySelector('.cosmic-finale-layer')?.remove();
+    const layer = document.createElement('div');
+    layer.className = 'cosmic-finale-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const starfield = document.createElement('div'); starfield.className = 'cosmic-starfield';
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('i');
+      star.className = 'cosmic-star';
+      star.style.setProperty('--sx', `${(i * 73.17) % 100}%`);
+      star.style.setProperty('--sy', `${(i * 37.91) % 100}%`);
+      star.style.setProperty('--ss', `${1 + (i % 4) * .65}px`);
+      star.style.setProperty('--sd', `${(i % 17) * -.23}s`);
+      starfield.appendChild(star);
     }
-    scene.appendChild(portal);
 
-    // Inject the finale's critical animation rules at runtime. This deliberately
-    // comes after the site's many legacy autumn rules, so older !important
-    // declarations and reduced-motion settings cannot silently cancel the gate.
-    scene.querySelector('#autumn-golden-runtime-style')?.remove();
-    const runtimeStyle = document.createElement('style');
-    runtimeStyle.id = 'autumn-golden-runtime-style';
-    runtimeStyle.textContent = `
-      .autumn-vn-scene.is-farewell .autumn-golden-portal {
-        display:block!important; visibility:visible!important; position:absolute!important;
-        z-index:2!important; left:50%!important; top:44%!important;
-        width:min(66vw,760px)!important; aspect-ratio:1!important;
-        opacity:0!important; transform:translate(-50%,-50%) scale(.25)!important;
-        pointer-events:none!important; filter:drop-shadow(0 0 34px #ffc15f)!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening {
-        animation:autumnGatePop 1.35s cubic-bezier(.16,.72,.2,1) .05s forwards!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-ring {
-        width:68%!important;height:68%!important;border:5px solid #ffe4a8!important;
-        box-shadow:0 0 12px #fff0c8,0 0 30px #ffc15f,0 0 70px #e79a42,inset 0 0 24px #ffc15f!important;
-        opacity:0!important; transform:translate(-50%,-50%) scale(.2) rotate(-80deg)!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-ring {
-        animation:autumnGateRing 5s ease-out .15s forwards!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-halo {
-        width:92%!important;height:92%!important;opacity:0!important;
-        background:radial-gradient(ellipse,rgba(255,244,208,.72),rgba(255,183,76,.32) 42%,transparent 72%)!important;
-        filter:blur(18px)!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-halo {
-        animation:autumnGateHalo 4s ease-out .1s forwards!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-inner {
-        width:51%!important;height:51%!important;border:2px solid rgba(255,237,190,.9)!important;
-        box-shadow:0 0 24px #ffc15f,inset 0 0 42px rgba(255,205,126,.65)!important;opacity:0!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-inner {
-        animation:autumnGateInner 3s ease-out .35s forwards!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-core {
-        width:42%!important;height:42%!important;opacity:0!important;
-        background:radial-gradient(ellipse,rgba(255,255,225,.98),rgba(255,207,126,.72) 30%,rgba(224,132,49,.24) 62%,transparent 74%)!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-core {
-        animation:autumnGateCore 2.8s ease-in-out .5s infinite alternate!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-orbit {
-        width:80%!important;height:80%!important;border:2px dashed rgba(255,224,166,.8)!important;opacity:0!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-orbit {
-        animation:autumnGateOrbit 16s linear .3s infinite!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-golden-spark { opacity:0!important; }
-      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-spark {
-        animation:autumnGateSpark 3.4s ease-out var(--spark-delay) infinite!important;
-      }
-      .autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
-        z-index:3!important; animation:autumnGirlLeaves 18s cubic-bezier(.22,.68,.18,1) 2.8s forwards!important;
-      }
-      @keyframes autumnGatePop { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:1;transform:translate(-50%,-50%) scale(1)} }
-      @keyframes autumnGateRing { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-80deg)} 35%{opacity:1} 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(280deg)} }
-      @keyframes autumnGateHalo { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)} 55%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:.9;transform:translate(-50%,-50%) scale(1)} }
-      @keyframes autumnGateInner { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:.9;transform:translate(-50%,-50%) scale(1)} }
-      @keyframes autumnGateCore { from{opacity:.55;transform:translate(-50%,-50%) scale(.8)} to{opacity:1;transform:translate(-50%,-50%) scale(1.2)} }
-      @keyframes autumnGateOrbit { from{opacity:.8;transform:translate(-50%,-50%) rotate(0)} to{opacity:.8;transform:translate(-50%,-50%) rotate(360deg)} }
-      @keyframes autumnGateSpark { 0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(0) scale(.2)} 25%{opacity:1} 100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(calc(var(--spark-distance) * 1.8)) scale(.1)} }
-      @keyframes autumnGirlLeaves { 0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 22px #ffc15f)} 25%{opacity:1;transform:translateX(-50%) translateY(-20px) scale(1.02);filter:brightness(1.5) drop-shadow(0 0 48px #ffd58a)} 60%{opacity:.75;transform:translateX(-50%) translateY(-95px) scale(.8);filter:brightness(2) sepia(.25) blur(2px)} 100%{opacity:0;transform:translateX(-50%) translateY(-230px) scale(.22);filter:brightness(2.8) blur(20px)} }
-      @media(max-width:700px){.autumn-vn-scene.is-farewell .autumn-golden-portal{width:94vw!important;top:42%!important}}
+    const rift = document.createElement('div'); rift.className = 'cosmic-rift';
+    const riftBack = document.createElement('div'); riftBack.className = 'cosmic-rift-back';
+    const galaxy = document.createElement('div'); galaxy.className = 'cosmic-galaxy';
+    const galaxyArm = document.createElement('div'); galaxyArm.className = 'cosmic-galaxy-arm';
+    const galaxyCore = document.createElement('div'); galaxyCore.className = 'cosmic-galaxy-core';
+    const riftEdge = document.createElement('div'); riftEdge.className = 'cosmic-rift-edge';
+    const riftCracks = document.createElement('div'); riftCracks.className = 'cosmic-rift-cracks';
+    rift.append(riftBack, galaxy, galaxyArm, galaxyCore, riftEdge, riftCracks);
+
+    const lens = document.createElement('div'); lens.className = 'cosmic-lens-flare';
+    const vortex = document.createElement('div'); vortex.className = 'cosmic-vortex';
+    layer.append(starfield, rift, lens, vortex);
+
+    // Separate leaf/star motes follow a spiral around the untouched character art.
+    const motes = document.createElement('div'); motes.className = 'cosmic-leaf-motes';
+    const symbols = ['🍂','✦','🍁','✧','🍃','⋆'];
+    for (let i = 0; i < 72; i++) {
+      const mote = document.createElement('i');
+      mote.className = 'cosmic-mote' + (i % 3 === 0 ? ' is-star' : ' is-leaf');
+      mote.textContent = symbols[i % symbols.length];
+      mote.style.setProperty('--a', `${i * 5}deg`);
+      mote.style.setProperty('--delay', `${(i % 18) * .11}s`);
+      mote.style.setProperty('--radius', `${90 + (i % 8) * 22}px`);
+      mote.style.setProperty('--size', `${12 + (i % 4) * 4}px`);
+      motes.appendChild(mote);
+    }
+    scene.appendChild(layer);
+    scene.appendChild(motes);
+
+    // Inject critical animation rules at runtime to avoid stale stylesheet/cache issues.
+    scene.querySelector('#cosmic-finale-runtime-style')?.remove();
+    const style = document.createElement('style');
+    style.id = 'cosmic-finale-runtime-style';
+    style.textContent = `
+      .autumn-vn-scene.cosmic-finale{overflow:hidden!important;background:#050611!important;isolation:isolate!important;}
+      .cosmic-finale-layer{position:absolute!important;inset:0!important;z-index:1!important;overflow:hidden!important;pointer-events:none!important;opacity:0;animation:cosmicLayerIn 2.2s ease-out .15s forwards!important;}
+      .cosmic-starfield{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(28,27,64,.28),transparent 66%);}
+      .cosmic-star{position:absolute;left:var(--sx);top:var(--sy);width:var(--ss);height:var(--ss);border-radius:50%;background:#fff5d8;box-shadow:0 0 7px 2px rgba(255,215,155,.7);opacity:0;animation:cosmicTwinkle 2.8s ease-in-out var(--sd) infinite alternate;}
+      .cosmic-rift{position:absolute;left:50%;top:43%;width:min(54vw,760px);height:min(112vh,1100px);transform:translate(-50%,-50%) scaleX(.04) scaleY(.1);opacity:0;filter:drop-shadow(0 0 22px #ffc66f) drop-shadow(0 0 70px rgba(255,155,70,.55));}
+      .cosmic-rift-back{position:absolute;inset:0;clip-path:polygon(47% 0,55% 7%,51% 16%,61% 24%,54% 33%,62% 42%,55% 51%,63% 59%,54% 68%,59% 77%,51% 87%,55% 100%,42% 100%,46% 88%,37% 79%,43% 68%,35% 58%,43% 49%,36% 39%,44% 30%,38% 20%,46% 11%);background:linear-gradient(90deg,rgba(255,175,79,.16),#fff1c8 48%,#ffb75d 53%,rgba(255,181,92,.16));box-shadow:0 0 40px #ffd18b;}
+      .cosmic-galaxy{position:absolute;inset:3% 12%;clip-path:polygon(47% 0,56% 8%,51% 17%,59% 26%,53% 35%,60% 44%,54% 53%,60% 62%,53% 71%,57% 81%,50% 100%,42% 100%,46% 85%,38% 76%,44% 65%,37% 55%,44% 45%,38% 35%,45% 25%,40% 15%);background:radial-gradient(ellipse at 50% 48%,#fff5d8 0%,#ffe0a0 4%,#e6a8ff 12%,#6b5ec9 26%,#24275f 45%,#080b22 72%,#02030b 100%);box-shadow:inset 0 0 65px #fff0c8;}
+      .cosmic-galaxy:before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(from 25deg at 50% 50%,rgba(255,223,164,.0) 0deg,rgba(255,223,164,.0) 13deg,rgba(255,223,164,.65) 15deg,rgba(143,143,255,.0) 19deg,rgba(143,143,255,.0) 30deg);filter:blur(10px);animation:cosmicGalaxySpin 16s linear infinite;}
+      .cosmic-galaxy-arm{position:absolute;left:50%;top:50%;width:115%;height:28%;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);background:linear-gradient(90deg,transparent,rgba(255,214,164,.12),rgba(255,239,207,.85),rgba(160,166,255,.28),transparent);filter:blur(14px);animation:cosmicArm 8s ease-in-out infinite alternate;}
+      .cosmic-galaxy-core{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0%,#fff3c8 15%,#ffc36d 34%,rgba(255,170,93,.2) 65%,transparent 72%);box-shadow:0 0 35px 12px rgba(255,221,167,.8);animation:cosmicCorePulse 2.2s ease-in-out infinite alternate;}
+      .cosmic-rift-edge{position:absolute;inset:-2%;clip-path:polygon(47% 0,55% 7%,51% 16%,61% 24%,54% 33%,62% 42%,55% 51%,63% 59%,54% 68%,59% 77%,51% 87%,55% 100%,42% 100%,46% 88%,37% 79%,43% 68%,35% 58%,43% 49%,36% 39%,44% 30%,38% 20%,46% 11%);border:4px solid rgba(255,235,191,.9);box-shadow:0 0 22px #fff0c8,0 0 50px #ffb75d;}
+      .cosmic-rift-cracks{position:absolute;inset:0;background:repeating-linear-gradient(102deg,transparent 0 46px,rgba(255,231,184,.7) 47px,transparent 49px 93px);mix-blend-mode:screen;opacity:.5;filter:blur(1px);}
+      .cosmic-lens-flare{position:absolute;left:50%;top:43%;width:160vw;height:2px;transform:translate(-50%,-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(255,226,172,.15),#fff5dc,rgba(255,202,123,.25),transparent);box-shadow:0 0 35px 12px rgba(255,205,127,.42);}
+      .cosmic-vortex{position:absolute;left:50%;top:45%;width:min(80vw,1000px);aspect-ratio:1;border:1px solid rgba(255,215,163,.25);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.3);box-shadow:0 0 45px rgba(255,186,100,.18),inset 0 0 45px rgba(255,186,100,.13);}
+      .cosmic-leaf-motes{position:absolute;left:50%;top:57%;width:0;height:0;z-index:7;pointer-events:none;}
+      .cosmic-mote{position:absolute;left:0;top:0;font-style:normal;font-size:var(--size);opacity:0;filter:drop-shadow(0 0 7px rgba(255,206,125,.8));transform:rotate(var(--a)) translateX(0);}
+      .cosmic-finale .cosmic-mote{animation:cosmicMoteOrbit 7s cubic-bezier(.2,.65,.25,1) var(--delay) infinite;}
+      .cosmic-finale .cosmic-mote.is-star{color:#fff2cf;text-shadow:0 0 10px #ffe2a5;}
+      .autumn-vn-scene.cosmic-finale.is-farewell .autumn-vn-girl.is-departing{z-index:5!important;animation:cosmicGirlRelease 13s cubic-bezier(.18,.7,.2,1) 11s forwards!important;}
+      .cosmic-finale .autumn-vn-leaves{z-index:4!important;}
+      .autumn-vn-scene.cosmic-finale.is-farewell .autumn-vn-leaf{animation:cosmicLeafLift 12s ease-in-out infinite!important;}
+      .cosmic-finale .autumn-vn-glow{z-index:0!important;opacity:.75!important;background:radial-gradient(ellipse at 50% 56%,rgba(255,182,98,.24),rgba(90,75,154,.16) 34%,transparent 72%)!important;}
+      .cosmic-finale .autumn-vn-transform-caption{z-index:12!important;text-shadow:0 0 12px #ffd99c,0 0 34px #ffb45c!important;}
+      .cosmic-finale .autumn-vn-dialogue{z-index:15!important;}
+      .cosmic-finale.is-rift-opening .cosmic-rift{animation:cosmicRiftOpen 3.8s cubic-bezier(.15,.78,.2,1) .2s forwards;}
+      .cosmic-finale.is-rift-opening .cosmic-lens-flare{animation:cosmicLens 1.7s ease-out .65s forwards;}
+      .cosmic-finale.is-rift-opening .cosmic-vortex{animation:cosmicVortexIn 4s ease-out 1s forwards,cosmicVortexSpin 18s linear 5s infinite;}
+      .cosmic-finale.is-rift-opening .cosmic-galaxy{animation:cosmicGalaxyBreathe 5s ease-in-out infinite alternate;}
+      .cosmic-finale.is-leaf-release .cosmic-mote{animation:cosmicMoteIntoRift 5s cubic-bezier(.3,.1,.7,.9) var(--delay) forwards;}
+      .cosmic-finale.is-galaxy-reveal .cosmic-rift{animation:cosmicRiftClose 2.8s ease-in forwards;}
+      .cosmic-finale.is-galaxy-reveal .cosmic-galaxy{animation:cosmicGalaxyExpand 3.2s ease-out forwards;}
+      .cosmic-finale.is-galaxy-reveal .cosmic-finale-layer{animation:cosmicLayerBrighten 3.5s ease-out forwards!important;}
+      .cosmic-finale.is-dissolving .cosmic-finale-layer{animation:cosmicFinalFade 1.5s ease-in forwards!important;}
+      @keyframes cosmicLayerIn{to{opacity:1}}
+      @keyframes cosmicTwinkle{from{opacity:.18;transform:scale(.6)}to{opacity:1;transform:scale(1.7)}}
+      @keyframes cosmicRiftOpen{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.04) scaleY(.1);filter:brightness(2)}55%{opacity:1;transform:translate(-50%,-50%) scaleX(1.16) scaleY(1.02)}100%{opacity:1;transform:translate(-50%,-50%) scaleX(1) scaleY(1)}}
+      @keyframes cosmicLens{0%{transform:translate(-50%,-50%) scaleX(0);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) scaleX(1);opacity:0}}
+      @keyframes cosmicVortexIn{to{opacity:.65;transform:translate(-50%,-50%) scale(1)}}
+      @keyframes cosmicVortexSpin{to{transform:translate(-50%,-50%) rotate(360deg) scale(1)}}
+      @keyframes cosmicGalaxySpin{to{transform:rotate(360deg)}}
+      @keyframes cosmicGalaxyBreathe{from{filter:saturate(.9) brightness(.92)}to{filter:saturate(1.35) brightness(1.3)}}
+      @keyframes cosmicArm{from{transform:translate(-50%,-50%) rotate(-35deg) scaleX(.75)}to{transform:translate(-50%,-50%) rotate(28deg) scaleX(1.15)}}
+      @keyframes cosmicCorePulse{from{transform:translate(-50%,-50%) scale(.78);opacity:.72}to{transform:translate(-50%,-50%) scale(1.25);opacity:1}}
+      @keyframes cosmicMoteOrbit{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--radius)) scale(.5)}20%{opacity:1}75%{opacity:.95;transform:rotate(calc(var(--a) + 230deg)) translateX(calc(var(--radius) * .58)) scale(1.1)}100%{opacity:0;transform:rotate(calc(var(--a) + 430deg)) translateX(12px) scale(.15)}}
+      @keyframes cosmicLeafLift{0%{opacity:0;transform:translate3d(0,8vh,0) rotate(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate3d(calc(var(--drift) * .6),-110vh,0) rotate(var(--spin)) scale(.3)}}
+      @keyframes cosmicGirlRelease{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 20px #ffc46e)}25%{opacity:1;transform:translateX(-50%) translateY(-28px) scale(1.02);filter:brightness(1.45) drop-shadow(0 0 48px #ffe2a5)}55%{opacity:.72;transform:translateX(-50%) translateY(-100px) scale(.8);filter:brightness(1.9) sepia(.35) blur(3px)}100%{opacity:0;transform:translateX(-50%) translateY(-210px) scale(.18);filter:brightness(2.5) blur(20px)}}
+      @keyframes cosmicMoteIntoRift{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--radius)) scale(.7)}25%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 900deg)) translateX(0) scale(.1)}}
+      @keyframes cosmicRiftClose{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(.025) scaleY(1.25)}}
+      @keyframes cosmicGalaxyExpand{0%{filter:brightness(1);transform:scale(1)}100%{filter:brightness(2.4);transform:scale(2.8)}}
+      @keyframes cosmicLayerBrighten{0%{opacity:1;filter:brightness(1)}65%{opacity:1;filter:brightness(2.5)}100%{opacity:.12;filter:brightness(2.8)}}
+      @keyframes cosmicFinalFade{to{opacity:0;filter:brightness(2.2)}}
+      @media(max-width:700px){.cosmic-rift{width:95vw;height:100vh;top:42%}.cosmic-leaf-motes{top:60%}}
+      @media(prefers-reduced-motion:reduce){.autumn-vn-scene.cosmic-finale .cosmic-finale-layer{animation:cosmicLayerIn 2.2s ease-out .15s forwards!important}.autumn-vn-scene.cosmic-finale.is-rift-opening .cosmic-rift{animation:cosmicRiftOpen 3.8s cubic-bezier(.15,.78,.2,1) .2s forwards!important}.autumn-vn-scene.cosmic-finale.is-rift-opening .cosmic-lens-flare{animation:cosmicLens 1.7s ease-out .65s forwards!important}.autumn-vn-scene.cosmic-finale.is-rift-opening .cosmic-star{animation:cosmicTwinkle 2.8s ease-in-out var(--sd) infinite alternate!important}.autumn-vn-scene.cosmic-finale.is-leaf-release .cosmic-mote{animation:cosmicMoteIntoRift 5s cubic-bezier(.3,.1,.7,.9) var(--delay) forwards!important}.autumn-vn-scene.cosmic-finale.is-farewell .autumn-vn-girl.is-departing{animation:cosmicGirlRelease 13s cubic-bezier(.18,.7,.2,1) 11s forwards!important}}
     `;
-    scene.appendChild(runtimeStyle);
-
-    // Force style calculation before activating the portal.
-    void portal.offsetWidth;
-    requestAnimationFrame(() => portal.classList.add('is-opening'));
-    return portal;
+    scene.appendChild(style);
+    void layer.offsetWidth;
+    return {layer, rift, motes};
   }
 
   function playAutumnFarewell(sceneParts) {
     const {scene, leaves, girl, dialogue, transformCaption} = sceneParts;
-
-    // Avoid double-clicks triggering multiple overlapping farewell timers.
     if (scene.dataset.farewellStarted === '1') return;
     scene.dataset.farewellStarted = '1';
 
     dialogue.classList.add('is-fading');
     girl.classList.add('is-departing');
-    transformCaption.textContent = 'Я ОСТАНУСЬ В КАЖДОЙ ИСТОРИИ…';
+    transformCaption.textContent = 'ВСЁ, ЧТО МЫ ЛЮБИЛИ, СТАНЕТ ЧАСТЬЮ ЗВЁЗД…';
     transformCaption.classList.remove('is-hidden');
-    scene.classList.add('is-farewell', 'is-portal-opening');
-    createGoldenPortal(scene);
-    // Add a visible light wash and a second wave of fine sparks around the girl.
-    const lightWash = document.createElement('div');
-    lightWash.className = 'autumn-farewell-lightwash';
-    lightWash.setAttribute('aria-hidden', 'true');
-    scene.appendChild(lightWash);
+    scene.classList.add('is-farewell', 'cosmic-finale', 'is-rift-opening');
+    const cosmic = createCosmicRift(scene, leaves, girl);
 
-    // Оригинальная торжественная мелодия звучит только в финальной сцене.
     stopFarewellMusic();
     farewellAudio = new Audio(`${ASSET}autumn-farewell-theme.wav`);
     farewellAudio.preload = 'auto';
-    farewellAudio.volume = 0.78;
+    farewellAudio.volume = 0.9;
     const musicStart = farewellAudio.play();
-    if (musicStart && typeof musicStart.catch === 'function') {
-      musicStart.catch(error => console.warn('Не удалось запустить музыку финала:', error));
-    }
+    if (musicStart && typeof musicStart.catch === 'function') musicStart.catch(error => console.warn('Не удалось запустить музыку финала:', error));
 
-    // Новый вихрь листьев раскрывается постепенно на протяжении всей кат-сцены.
     leaves.replaceChildren();
     makeAutumnLeaves(leaves, 112);
 
-    // Плавно приглушаем музыку перед финальным золотым затуханием.
+    // 0–8s: space tears open; 8–15s: the autumn world loses gravity.
     window.setTimeout(() => {
-      if (!farewellAudio) return;
-      const startedAt = Date.now();
-      const initialVolume = farewellAudio.volume;
-      farewellFadeTimer = window.setInterval(() => {
-        if (!farewellAudio) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; return; }
-        const progress = Math.min(1, (Date.now() - startedAt) / 2600);
-        farewellAudio.volume = initialVolume * (1 - progress);
-        if (progress >= 1) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; }
-      }, 80);
-    }, 24200);
+      scene.classList.add('is-leaf-release');
+      transformCaption.textContent = 'ОСЕНЬ СТАНОВИТСЯ ЧАСТЬЮ ВСЕЛЕННОЙ';
+    }, 8500);
 
-    // 25 секунд на портал и прощание, затем мягкий переход к коду памяти.
+    // 15–23s: the character dissolves into leaves and stardust.
+    window.setTimeout(() => {
+      girl.classList.add('is-cosmic-release');
+      transformCaption.textContent = 'ДО ВСТРЕЧИ СРЕДИ ЗВЁЗД';
+    }, 11000);
+
+    // 23–27s: the rift collapses into a final galaxy-wide flare.
+    window.setTimeout(() => {
+      scene.classList.add('is-galaxy-reveal');
+      transformCaption.classList.add('is-hidden');
+    }, 23000);
+
+    // 27–30s: fade to the memory code. Keep the complete scene at 30 seconds.
     window.setTimeout(() => {
       scene.classList.add('is-dissolving');
-      window.setTimeout(() => {
-        scene.remove();
-        showMemoryCode();
-      }, 1700);
-    }, 25000);
+      if (farewellAudio) {
+        const startedAt = Date.now();
+        const initialVolume = farewellAudio.volume;
+        farewellFadeTimer = window.setInterval(() => {
+          if (!farewellAudio) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; return; }
+          const progress = Math.min(1, (Date.now() - startedAt) / 1400);
+          farewellAudio.volume = initialVolume * (1 - progress);
+          if (progress >= 1) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; stopFarewellMusic(); }
+        }, 70);
+      }
+      window.setTimeout(() => { scene.remove(); showMemoryCode(); }, 1500);
+    }, 28500);
   }
 
   function render() {
