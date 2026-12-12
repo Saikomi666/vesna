@@ -5513,41 +5513,168 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
   /* На узких экранах сохраняем прежнее поведение боковой панели сайта. */
 }
 
+/* RESTORED: fullscreen Autumn visual-novel scene styles */
+.autumn-vn-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 70% 48%, rgba(255,209,132,.35), transparent 48%),
+    linear-gradient(180deg, rgba(28,18,14,.94), rgba(69,39,26,.97));
+  opacity: 1;
+  transition: opacity 1.2s ease, background 1s ease;
+}
+.autumn-vn-glow {
+  position: absolute;
+  width: min(70vw, 780px);
+  aspect-ratio: 1;
+  left: 50%; top: 42%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,193,94,.46), rgba(209,111,42,.14) 43%, transparent 72%);
+  filter: blur(12px);
+  animation: autumn-glow-pulse 2.8s ease-in-out infinite alternate;
+}
+.autumn-vn-pet-form,
+.autumn-vn-girl {
+  position: absolute;
+  z-index: 3;
+  left: 50%; bottom: 8vh;
+  height: min(74vh, 760px);
+  width: auto;
+  max-width: 76vw;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 24px rgba(255,179,73,.55));
+}
+.autumn-vn-pet-form {
+  height: min(30vh, 290px);
+  bottom: 32vh;
+  z-index: 5;
+  animation: autumn-pet-awaken 1.55s ease-in-out both;
+}
+.autumn-vn-girl {
+  opacity: 0;
+  transform: translateX(-50%) translateY(36px) scale(.84);
+  filter: drop-shadow(0 0 35px rgba(255,177,76,.6));
+}
+.autumn-vn-scene.is-revealing-girl .autumn-vn-girl,
+.autumn-vn-girl.is-arriving {
+  animation: autumn-girl-reveal 1.8s cubic-bezier(.16,.78,.22,1) forwards;
+}
+.autumn-vn-pet-form.is-turning-into-leaves {
+  animation: autumn-pet-dissolve 1.5s ease-in forwards;
+}
+.autumn-vn-transform-caption {
+  position: absolute;
+  z-index: 8;
+  left: 50%; top: 13%;
+  transform: translateX(-50%);
+  color: #ffe3b6;
+  font: clamp(10px,1.5vw,17px)/1.8 'Press Start 2P', monospace;
+  text-align: center;
+  letter-spacing: .12em;
+  text-shadow: 0 0 18px #d98a3b, 2px 2px #3a2117;
+  animation: autumn-caption-flicker 1.1s ease-in-out infinite alternate;
+}
+.autumn-vn-transform-caption.is-hidden { opacity: 0; transition: opacity .6s; }
+.autumn-vn-leaves { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.autumn-vn-leaf {
+  position: absolute;
+  left: var(--x);
+  bottom: -50px;
+  font-size: clamp(18px,2.4vw,34px);
+  opacity: 0;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.25));
+  animation: autumn-vn-leaf-flight 4.5s cubic-bezier(.18,.62,.34,1) var(--delay) infinite;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf { animation-duration: 2.8s; animation-iteration-count: 1; }
+.autumn-vn-dialogue {
+  position: absolute;
+  z-index: 12;
+  left: 50%; bottom: clamp(18px,4vh,48px);
+  transform: translateX(-50%);
+  width: min(1120px, calc(100vw - 48px));
+  min-height: 190px;
+  padding: 24px 30px 22px;
+  border: 3px solid #e4a35f;
+  outline: 2px solid rgba(255,225,182,.3);
+  background: linear-gradient(135deg, rgba(38,25,20,.96), rgba(72,43,29,.96));
+  box-shadow: 0 0 0 5px rgba(20,12,8,.35), 0 12px 45px rgba(0,0,0,.48);
+  color: #fff0d9;
+}
+.autumn-vn-dialogue[hidden] { display: none !important; }
+.autumn-vn-name {
+  position: absolute;
+  left: 26px; top: -25px;
+  padding: 9px 18px;
+  border: 2px solid #e4a35f;
+  background: #7d4329;
+  color: #fff0d9;
+  font: 14px 'Press Start 2P', monospace;
+  letter-spacing: .08em;
+}
+.autumn-vn-line {
+  min-height: 92px;
+  padding: 8px 4px 18px;
+  font: clamp(14px,1.5vw,21px)/1.75 Georgia, 'Times New Roman', serif;
+  letter-spacing: .015em;
+  text-shadow: 0 1px 1px #1a100c;
+}
+.autumn-vn-dialogue.line-enter .autumn-vn-line { animation: autumn-line-enter .32s ease-out both; }
+.autumn-vn-next {
+  display: block;
+  margin: 0 0 0 auto;
+  min-width: 170px;
+  padding: 13px 20px;
+  border: 2px solid #f0c28e;
+  background: #bd713d;
+  color: #fff8ed;
+  font: 11px 'Press Start 2P', monospace;
+  box-shadow: 4px 4px 0 #24150e;
+}
+.autumn-vn-next:hover { background: #d28a4f; }
+.autumn-vn-dialogue.is-fading { opacity: 0; transform: translate(-50%,20px); transition: .7s ease; }
+.autumn-vn-girl.is-departing { animation: autumn-girl-depart 2.7s ease-in forwards; }
+.autumn-vn-scene.is-dissolving { opacity: 0; }
+@keyframes autumn-glow-pulse { from {opacity:.55; transform:translate(-50%,-50%) scale(.82)} to {opacity:1; transform:translate(-50%,-50%) scale(1.16)} }
+@keyframes autumn-pet-awaken { 0% {opacity:0; transform:translateX(-50%) scale(.4); filter:brightness(1)} 45% {opacity:1; transform:translateX(-50%) scale(1.2); filter:brightness(2.4) drop-shadow(0 0 35px #ffc45f)} 100% {opacity:1; transform:translateX(-50%) scale(1); filter:brightness(1.6) drop-shadow(0 0 28px #ffc45f)} }
+@keyframes autumn-girl-reveal { 0% {opacity:0; transform:translateX(-50%) translateY(36px) scale(.84); filter:brightness(2.2) drop-shadow(0 0 50px #ffc45f)} 45% {opacity:1; transform:translateX(-50%) translateY(-12px) scale(1.03)} 100% {opacity:1; transform:translateX(-50%) translateY(0) scale(1); filter:drop-shadow(0 0 28px rgba(255,177,76,.45)} }
+@keyframes autumn-pet-dissolve { 0% {opacity:1; filter:brightness(1)} 35% {opacity:1; filter:brightness(3) blur(1px)} 100% {opacity:0; transform:translateX(-50%) translateY(-65px) scale(.25); filter:brightness(3) blur(12px)} }
+@keyframes autumn-vn-leaf-flight { 0% {opacity:0; transform:translate3d(0,0,0) rotate(0) scale(.45)} 12% {opacity:1} 55% {opacity:.95; transform:translate3d(var(--drift),-48vh,0) rotate(var(--spin)) scale(1.1)} 100% {opacity:0; transform:translate3d(calc(var(--drift) * -1),-110vh,0) rotate(calc(var(--spin) * 1.4)) scale(.5)} }
+@keyframes autumn-caption-flicker { from {opacity:.65; text-shadow:0 0 8px #d98a3b} to {opacity:1; text-shadow:0 0 25px #ffc45f,2px 2px #3a2117} }
+@keyframes autumn-line-enter { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+@keyframes autumn-girl-depart { 0% {opacity:1; transform:translateX(-50%) translateY(0) scale(1)} 45% {opacity:.9; transform:translateX(-50%) translateY(-35px) scale(1.04); filter:brightness(1.8)} 100% {opacity:0; transform:translateX(-50%) translateY(-120px) scale(.7); filter:blur(12px) brightness(2.2)} }
+@media (max-width: 700px) {
+  .autumn-vn-girl { height: min(65vh, 570px); max-width: 96vw; bottom: 19vh; }
+  .autumn-vn-dialogue { width: calc(100vw - 22px); min-height: 170px; padding: 20px 16px 14px; bottom: 12px; }
+  .autumn-vn-line { font-size: 15px; min-height: 90px; }
+  .autumn-vn-next { min-width: 130px; font-size: 9px; }
+  .autumn-vn-name { font-size: 10px; left: 14px; }
+  .autumn-vn-transform-caption { width: 90%; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autumn-vn-scene *, .autumn-vn-scene *::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
 
-/* ===== OUTRIDE AUTUMN FIX v8: applied to the live selectors ===== */
+
+/* AUTUMN REPAIR v9: exact live DOM selectors */
 #petWidget.autumn-story-active {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* Developer test button injected by tamagotchi.js */
-.pet-dev-button {
-  display: block;
-  width: 100%;
-  margin: 7px 0;
-  padding: 8px 5px;
-  border: 2px solid #222;
-  background: #fff0c9;
-  color: #56321f;
-  font: 700 9px/1.4 'Press Start 2P', monospace;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 #9c6845;
-}
-.pet-dev-button:hover {
-  background: #d99555;
-  color: #2b1b15;
-}
-.pet-dev-button[hidden] { display: none !important; }
-
-/* Restore each individual chat-message color swatch.
-   The older autumn theme had a broad .paint button rule that flattened them. */
+/* The chat palette uses .colors > button and --swatch inline variables. */
 body.autumn-world .colors button,
 body.autumn-world .colors button:hover,
 body.autumn-world .colors button.selected {
   background: var(--swatch) !important;
   background-color: var(--swatch) !important;
-  border: 2px solid #6f432c !important;
   opacity: 1 !important;
 }
 body.autumn-world .colors {
@@ -5555,68 +5682,34 @@ body.autumn-world .colors {
   visibility: visible !important;
   opacity: 1 !important;
 }
-body.autumn-world .colors button:hover {
-  outline: 2px solid #fff1dc !important;
-  outline-offset: 1px;
-  transform: translateY(-2px);
-}
-body.autumn-world .colors button.selected {
-  outline: 3px dashed #3a241a !important;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px #fff0d9, 2px 2px 0 rgba(58,36,26,.35);
-}
 
-/* Full farewell: dialogue window folds away, the leaf storm fills the screen,
-   then the character and scene dissolve before the memory code appears. */
+/* Restore the large, clear farewell animation. */
 .autumn-vn-dialogue.is-fading {
-  animation: autumn-v8-dialogue-away 1.25s cubic-bezier(.55,.05,.8,.35) forwards !important;
+  animation: autumn-v9-dialogue-away 1.2s cubic-bezier(.55,.05,.8,.35) forwards !important;
   pointer-events: none !important;
 }
 .autumn-vn-scene.is-farewell .autumn-vn-leaf {
-  animation-name: autumn-v8-leaf-vortex !important;
-  animation-duration: 3.8s !important;
-  animation-delay: var(--delay) !important;
+  animation-duration: 4.2s !important;
   animation-iteration-count: 1 !important;
-  animation-timing-function: cubic-bezier(.18,.62,.34,1) !important;
 }
 .autumn-vn-scene.is-farewell .autumn-vn-glow {
-  animation: autumn-v8-gold-flare 4.8s ease-in forwards !important;
+  animation: autumn-v9-glow-out 4.2s ease-in forwards !important;
 }
 .autumn-vn-girl.is-departing {
-  animation: autumn-girl-depart 4.4s ease-in forwards !important;
+  animation: autumn-girl-depart 3.8s ease-in forwards !important;
 }
 .autumn-vn-scene.is-dissolving {
   opacity: 0 !important;
-  filter: blur(10px) sepia(.45) !important;
-  transform: scale(1.025);
-  transition: opacity 1.65s ease, filter 1.65s ease, transform 1.65s ease !important;
+  filter: blur(9px) sepia(.35) !important;
+  transform: scale(1.02);
+  transition: opacity 1.5s ease, filter 1.5s ease, transform 1.5s ease !important;
 }
-@keyframes autumn-v8-dialogue-away {
-  0% { opacity:1; transform:translate(-50%,0) scale(1); filter:blur(0); }
-  35% { opacity:.9; transform:translate(-50%,14px) scale(1.02); filter:blur(1px); }
-  100% { opacity:0; transform:translate(-50%,90px) scale(.93); filter:blur(9px); }
+@keyframes autumn-v9-dialogue-away {
+  0% { opacity:1; transform:translateX(-50%) translateY(0) scale(1); filter:blur(0); }
+  100% { opacity:0; transform:translateX(-50%) translateY(65px) scale(.94); filter:blur(8px); }
 }
-@keyframes autumn-v8-leaf-vortex {
-  0% { opacity:0; transform:translate3d(0,30px,0) rotate(0) scale(.4); }
-  12% { opacity:1; }
-  48% { opacity:1; transform:translate3d(var(--drift),-48vh,0) rotate(var(--spin)) scale(1.2); }
-  76% { opacity:.9; transform:translate3d(calc(var(--drift) * -1),-78vh,0) rotate(calc(var(--spin) * 1.25)) scale(.9); }
-  100% { opacity:0; transform:translate3d(var(--drift),-112vh,0) rotate(calc(var(--spin) * 1.7)) scale(.35); }
-}
-@keyframes autumn-v8-gold-flare {
-  0% { opacity:.25; transform:translate(-50%,-50%) scale(.7); }
-  38% { opacity:1; transform:translate(-50%,-50%) scale(1.5); }
-  78% { opacity:.8; transform:translate(-50%,-50%) scale(2.1); }
-  100% { opacity:0; transform:translate(-50%,-50%) scale(2.5); }
-}
-
-/* Do not let the OS reduced-motion preference accidentally erase this
-   explicitly requested story sequence. */
-@media (prefers-reduced-motion: reduce) {
-  .autumn-vn-scene.is-farewell .autumn-vn-leaf,
-  .autumn-vn-scene.is-farewell .autumn-vn-glow,
-  .autumn-vn-girl.is-departing,
-  .autumn-vn-dialogue.is-fading {
-    animation-duration: 3.8s !important;
-  }
+@keyframes autumn-v9-glow-out {
+  0% { opacity:.35; transform:translate(-50%,-50%) scale(.8); }
+  45% { opacity:1; transform:translate(-50%,-50%) scale(1.6); }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(2.4); }
 }
