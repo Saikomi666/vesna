@@ -5491,10 +5491,15 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 }
 .pet-sprite.is-guardian { width:128px; height:136px; }
 .pet-sprite.is-guardian img { width:128px; height:128px; }
-.pet-sprite.roaming { animation:pet-room-roam 5.2s ease-in-out infinite alternate; }
-@keyframes pet-room-roam {
+.pet-sprite.roaming.walk-right { animation:pet-room-roam-right 2.8s linear forwards; }
+.pet-sprite.roaming.walk-left { animation:pet-room-roam-left 2.8s linear forwards; }
+@keyframes pet-room-roam-right {
   0% { transform:translateX(calc(-50% - 34px)); }
   100% { transform:translateX(calc(-50% + 34px)); }
+}
+@keyframes pet-room-roam-left {
+  0% { transform:translateX(calc(-50% + 34px)); }
+  100% { transform:translateX(calc(-50% - 34px)); }
 }
 .pet-sleep-overlay {
   position:absolute; z-index:4; inset:0 0 auto auto;
@@ -5594,3 +5599,8 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
   background:#fff0a8;
   border-style:solid;
 }
+
+
+/* DEV: test-day counter remains a local preview; the mirrored GIF keeps alpha. */
+.pet-dev-button { cursor:pointer; }
+.pet-sprite.roaming { will-change:transform; }
