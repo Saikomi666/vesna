@@ -53,9 +53,16 @@
             </div>
 
             <div class="pet-screen" id="petScreen">
-                <div class="pet-sky" aria-hidden="true">✦　·　✧</div>
-                <div class="pet-sprite" id="petSprite" aria-hidden="true">
-                    <img src="pet-assets/fox-idle.gif" alt="" draggable="false">
+                <div class="pet-room" id="petRoom">
+                    <div class="pet-room-window"><span>✦</span><span>✧</span><span>·</span></div>
+                    <div class="pet-room-shelf"></div>
+                    <div class="pet-room-plant">♣</div>
+                    <div class="pet-room-rug"></div>
+                    <div class="pet-sprite" id="petSprite" aria-hidden="true">
+                        <img src="pet-assets/fox-idle.gif" alt="" draggable="false">
+                    </div>
+                    <div class="pet-room-floor"></div>
+                    <div class="pet-sleep-overlay" id="petSleepOverlay" hidden>☾　Z z z</div>
                 </div>
                 <div class="pet-name" id="petNameDisplay">ЖДЁТ ТЕБЯ</div>
                 <div class="pet-mood" id="petMood">ВЫБЕРИ СЕЗОННОЕ ЯЙЦО</div>
@@ -84,7 +91,7 @@
                 <div class="pet-actions-row">
                     <button type="button" data-pet-action="feed" title="Покормить" aria-label="Покормить">🍓</button>
                     <button type="button" data-pet-action="play" title="Поиграть" aria-label="Поиграть">🎀</button>
-                    <button type="button" data-pet-action="clean" title="Убраться" aria-label="Убраться">🧹</button>
+                    <button type="button" data-pet-action="sleep" id="petSleepButton" title="Уложить спать" aria-label="Сон">🌙</button>
                 </div>
                 <div class="pet-action-status" id="petActionStatus" aria-live="polite">ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!</div>
                 <div class="pet-visit" id="petVisit" hidden>ДЕВОЧКА ЗАГЛЯНУЛА В ГОСТИ! ♡</div>

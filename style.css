@@ -5420,3 +5420,95 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 @media (prefers-reduced-motion: reduce) {
     .pet-sprite img { animation: none !important; }
 }
+
+
+/* TAMAGOTCHI ROOM — маленькая пиксельная комната */
+.pet-widget { max-width: 220px; }
+.pet-screen {
+  padding: 6px 5px 7px;
+  min-height: 0;
+  background: linear-gradient(180deg,#eaf4cf 0%,#f8e4ed 100%);
+}
+.pet-room {
+  position: relative;
+  height: 154px;
+  overflow: hidden;
+  border: 2px solid #050505;
+  background:
+    linear-gradient(180deg, transparent 0 74%, rgba(255,255,255,.18) 74% 100%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.16) 22px 24px),
+    linear-gradient(180deg,#d9e8c1 0%,#f5dce5 74%,#c99a75 74% 100%);
+  image-rendering: pixelated;
+}
+.pet-room::before {
+  content:"";
+  position:absolute; left:0; right:0; top:0; height:7px;
+  background:repeating-linear-gradient(90deg,#a9d21d 0 12px,#e7a6c4 12px 24px);
+  border-bottom:2px solid #050505;
+}
+.pet-room-window {
+  position:absolute; top:18px; left:12px; width:48px; height:42px;
+  border:3px solid #050505; background:#d8f1f0;
+  box-shadow:inset 0 0 0 3px #fff;
+  display:flex; justify-content:space-around; align-items:center;
+  color:#e7a6c4; font:12px monospace;
+}
+.pet-room-window::after {
+  content:""; position:absolute; left:50%; top:0; bottom:0;
+  border-left:2px solid #050505;
+}
+.pet-room-shelf {
+  position:absolute; right:12px; top:39px; width:48px; height:7px;
+  background:#a76d45; border:2px solid #050505;
+  box-shadow:0 -10px 0 -2px #e7a6c4, 0 -10px 0 0 #050505;
+}
+.pet-room-plant {
+  position:absolute; right:20px; top:18px; color:#426c19;
+  font:24px/1 monospace; text-shadow:1px 1px #050505;
+}
+.pet-room-rug {
+  position:absolute; left:25%; bottom:6px; width:50%; height:18px;
+  background:#e7a6c4; border:2px solid #050505;
+  border-radius:50%;
+}
+.pet-room-floor {
+  position:absolute; left:0; right:0; bottom:0; height:7px;
+  border-top:2px solid #050505;
+  background:repeating-linear-gradient(90deg,#a76d45 0 22px,#8d5c3c 22px 24px);
+  z-index:3;
+}
+.pet-sprite {
+  position:absolute; z-index:2; left:50%; bottom:5px;
+  width:94px; height:106px; min-height:0; padding:0;
+  display:flex; align-items:flex-end; justify-content:center;
+  transform:translateX(-50%);
+  animation:none; filter:none;
+}
+.pet-sprite img {
+  display:block; width:96px; height:96px; max-width:none;
+  object-fit:contain; object-position:center bottom;
+  image-rendering:pixelated; margin:0;
+}
+.pet-sprite.is-guardian { width:128px; height:136px; }
+.pet-sprite.is-guardian img { width:128px; height:128px; }
+.pet-sprite.roaming { animation:pet-room-roam 5.2s ease-in-out infinite alternate; }
+@keyframes pet-room-roam {
+  0% { transform:translateX(calc(-50% - 34px)); }
+  100% { transform:translateX(calc(-50% + 34px)); }
+}
+.pet-sleep-overlay {
+  position:absolute; z-index:4; inset:0 0 auto auto;
+  padding:7px 9px; color:#fff; background:rgba(35,42,76,.78);
+  border-left:2px solid #050505; border-bottom:2px solid #050505;
+  font:10px monospace; letter-spacing:2px;
+}
+.pet-room.sleeping { background:
+  linear-gradient(rgba(25,31,65,.58),rgba(25,31,65,.58)),
+  linear-gradient(180deg,#7180a7 0%,#b4a0b7 74%,#876d63 74% 100%); }
+.pet-room.sleeping .pet-room-window { background:#66769c; }
+.pet-sleep-overlay[hidden] { display:none!important; }
+.pet-actions-row button[data-pet-action="sleep"] { background:#e9e9ff; }
+.pet-action-status { min-height:30px; }
+@media (max-width:760px) {
+  /* На узких экранах сохраняем прежнее поведение боковой панели сайта. */
+}
