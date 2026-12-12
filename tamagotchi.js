@@ -258,22 +258,22 @@
 
     dialogue.classList.add('is-fading');
     girl.classList.add('is-departing');
-    transformCaption.textContent = 'СПАСИБО, ЧТО СОХРАНИЛИ ЭТИ ВОСПОМИНАНИЯ';
+    transformCaption.textContent = 'Я ОСТАНУСЬ В КАЖДОЙ ИСТОРИИ…';
     transformCaption.classList.remove('is-hidden');
-    scene.classList.add('is-farewell');
+    scene.classList.add('is-farewell', 'is-portal-opening');
 
-    // A fresh leaf storm begins only after the dialogue has started to leave.
+    // Новый вихрь листьев собирается вокруг Осени и уносит её силуэт.
     leaves.replaceChildren();
-    makeAutumnLeaves(leaves, 84);
+    makeAutumnLeaves(leaves, 96);
 
-    // 5.2s for the staggered leaf vortex + 1.4s for the final screen dissolve.
+    // Даём анимации ухода завершиться, затем растворяем сам портал.
     window.setTimeout(() => {
       scene.classList.add('is-dissolving');
       window.setTimeout(() => {
         scene.remove();
         showMemoryCode();
-      }, 1450);
-    }, 5200);
+      }, 1700);
+    }, 5600);
   }
 
   function render() {

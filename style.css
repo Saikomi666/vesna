@@ -5561,9 +5561,8 @@ body.autumn-world .news-card {
   border-color: #3a241a !important;
 }
 body.autumn-world .nav button:not(.active),
-body.autumn-world .paint button,
-body.autumn-world .toolbar button,
-body.autumn-world .colors button {
+body.autumn-world .paint button:not(.colors button),
+body.autumn-world .toolbar button {
   background-color: #e8cfad;
   color: #3a241a;
 }
@@ -5911,6 +5910,75 @@ body.autumn-world .percent {
   12% { opacity:1; }
   50% { opacity:1; transform:translate3d(var(--drift),-48vh,0) rotate(var(--spin)) scale(1.15); }
   100% { opacity:0; transform:translate3d(calc(var(--drift) * -1.5),-115vh,0) rotate(calc(var(--spin) * 1.7)) scale(.45); }
+}
+
+
+/* AUTUMN FAREWELL — the girl dissolves into a warm leaf portal. */
+.autumn-vn-scene.is-farewell::before,
+.autumn-vn-scene.is-farewell::after {
+  content:""; position:absolute; left:50%; top:43%;
+  width:min(58vw,680px); aspect-ratio:1; border-radius:50%;
+  pointer-events:none; z-index:4; opacity:0;
+  transform:translate(-50%,-50%) scale(.18);
+}
+.autumn-vn-scene.is-farewell::before {
+  border:2px solid rgba(255,218,151,.9);
+  box-shadow:0 0 24px #ffc66b,inset 0 0 45px rgba(255,185,87,.35);
+  animation:autumn-portal-ring 4.8s cubic-bezier(.16,.72,.24,1) .15s forwards;
+}
+.autumn-vn-scene.is-farewell::after {
+  width:min(38vw,440px);
+  background:radial-gradient(circle,rgba(255,238,190,.78) 0%,rgba(231,151,72,.25) 36%,transparent 70%);
+  filter:blur(12px); animation:autumn-portal-heart 4.8s ease-in .1s forwards;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+  transform-origin:50% 70%;
+  animation:autumn-v11-girl-leaf-release 5.1s cubic-bezier(.22,.68,.18,1) forwards !important;
+  will-change:transform,opacity,filter;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-transform-caption {
+  text-shadow:0 0 12px #ffd38a,0 0 28px #d8873d;
+  letter-spacing:.12em;
+  animation:autumn-caption-glow 1.4s ease-in-out infinite alternate !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf { animation-duration:4.8s !important; }
+@keyframes autumn-portal-ring {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.18) rotate(-35deg)}
+  18% {opacity:.95}
+  68% {opacity:.7;transform:translate(-50%,-50%) scale(1.12) rotate(145deg)}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(240deg);filter:blur(8px)}
+}
+@keyframes autumn-portal-heart {
+  0%,15% {opacity:0;transform:translate(-50%,-50%) scale(.2)}
+  48% {opacity:.85;transform:translate(-50%,-50%) scale(1.05)}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(1.8);filter:blur(25px)}
+}
+@keyframes autumn-v11-girl-leaf-release {
+  0% {opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 18px #f4bd70)}
+  22% {opacity:1;transform:translateX(-50%) translateY(-18px) scale(1.035);filter:brightness(1.45) drop-shadow(0 0 42px #ffd58a)}
+  48% {opacity:.95;transform:translateX(-50%) translateY(-68px) scale(.92) rotate(-2deg);filter:brightness(1.8) sepia(.35) drop-shadow(0 0 55px #ffcf78)}
+  72% {opacity:.58;transform:translateX(-50%) translateY(-115px) scale(.72) rotate(5deg);filter:blur(3px) brightness(2)}
+  100% {opacity:0;transform:translateX(-50%) translateY(-185px) scale(.28) rotate(13deg);filter:blur(18px) brightness(2.6)}
+}
+@keyframes autumn-caption-glow {
+  from {opacity:.72;text-shadow:0 0 8px #f4bd70}
+  to {opacity:1;text-shadow:0 0 18px #ffd58a,0 0 34px #d8873d}
+}
+
+/* AUTUMN CHAT PALETTE FIX: preserve each individual --swatch value. */
+body.autumn-world .colors { background:#e8cfad !important; }
+body.autumn-world .colors button,
+html.autumn-world body .colors button {
+  background:var(--swatch) !important; color:transparent !important;
+  border:2px solid #70452d !important; box-shadow:none !important; opacity:1 !important;
+}
+body.autumn-world .colors button.selected,
+html.autumn-world body .colors button.selected {
+  outline:3px dashed #3a241a !important; outline-offset:2px !important; transform:translateY(-1px);
+}
+body.autumn-world .colors button:hover,
+html.autumn-world body .colors button:hover {
+  outline:2px solid #fff3e2 !important; outline-offset:2px !important; filter:brightness(1.12);
 }
 
 /* The story explicitly requests a visible animation, so keep its motion
