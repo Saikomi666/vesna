@@ -5734,189 +5734,252 @@ body.autumn-world .percent { color: #fff7eb; text-shadow: 2px 2px #754126; }
 }
 
 
-/* ==========================================================
-   OUTRIDE AUTUMN ENDING v10 — authoritative final theme
-   The body class is set by tamagotchi.js and persisted in localStorage.
-========================================================== */
-html.autumn-world,
-body.autumn-world {
-  --lime: #c66b32 !important;
-  --blue: #e8cfad !important;
-  --autumn-accent: #87472d !important;
-  --soft-pink: #f3e5d2 !important;
-  --soft-lime: #e9c79d !important;
-  --lime-mid: #d99555 !important;
-  --lime-shadow: #754126 !important;
-  background: #4a3026 !important;
-  color: #2b1b15 !important;
-}
-
-/* The pet widget must vanish completely during the VN scene,
-   including its original fox GIF and its room background. */
-#petWidget.autumn-story-active,
-.pet-widget.autumn-story-active {
-  display: none !important;
+/* Во время полноэкранной истории убираем весь маленький виджет питомца:
+   иначе исходный лис остаётся виден под девушкой. */
+#petWidget.autumn-story-active {
   visibility: hidden !important;
-  opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* Full site surfaces */
-body.autumn-world .topbar,
-body.autumn-world .nav,
-body.autumn-world .percent {
-  background: #c66b32 !important;
-  border-color: #3a241a !important;
-}
-body.autumn-world .layout,
-body.autumn-world .left,
-body.autumn-world .main,
-body.autumn-world .lower,
-body.autumn-world .articles,
-body.autumn-world .article,
-body.autumn-world .right {
-  background-color: #f3e5d2 !important;
-  color: #2b1b15 !important;
-}
-body.autumn-world .hero {
-  background: #d28a4f !important;
-  border-color: #3a241a !important;
-}
-body.autumn-world .grid-pattern {
-  background-color: #c66b32 !important;
-  opacity: .25 !important;
-  filter: sepia(1) saturate(1.35) !important;
-}
-body.autumn-world .our-tide,
-body.autumn-world .hero h1 {
-  color: #c66b32 !important;
-  text-shadow: 2px 2px #87472d, 4px 4px #f3e5d2 !important;
-}
-body.autumn-world .profile,
-body.autumn-world .top-logout,
-body.autumn-world .nav button,
-body.autumn-world .article button,
-body.autumn-world .pet-main-button,
-body.autumn-world .pet-reset-button {
-  background: #e8cfad !important;
-  color: #56321f !important;
-  border-color: #3a241a !important;
-  box-shadow: inset 0 0 0 2px #fff3e2, 3px 3px 0 #9c6845 !important;
-  text-shadow: none !important;
-}
-body.autumn-world .nav button.active,
-body.autumn-world .article button:hover,
-body.autumn-world .profile:hover {
-  background: #c66b32 !important;
-  color: #fff3e2 !important;
-}
-body.autumn-world .paint,
-body.autumn-world .paint-main,
-body.autumn-world .paint-tools,
-body.autumn-world .toolbar,
-body.autumn-world .tool-box,
-body.autumn-world .paint-status,
+
+/* FIX: сохраняем реальные индивидуальные цвета палитры Paint в осенней теме.
+   Не перекрашивать все образцы одним бежевым цветом. */
 body.autumn-world .colors {
-  background-color: #e8cfad !important;
-  border-color: #9c6845 !important;
+  background: #e8cfad !important;
+  border-top: 2px solid #9a6948 !important;
 }
-body.autumn-world .paint-title {
-  background: #bd713d !important;
-  color: #fff3e2 !important;
-  border-color: #63351f !important;
+body.autumn-world .colors button,
+body.autumn-world .colors button:hover,
+body.autumn-world .colors button.selected {
+  background: var(--swatch) !important;
+  background-color: var(--swatch) !important;
+  border: 2px solid #6f432c !important;
 }
-body.autumn-world .toolbar button {
-  background: #f8e8d2 !important;
-  color: #57321f !important;
-  border-color: #75452b !important;
+body.autumn-world .colors button:hover {
+  outline: 2px solid #fff1dc !important;
+  outline-offset: 1px;
+  transform: translateY(-1px);
 }
-body.autumn-world .toolbar button:hover,
-body.autumn-world .toolbar button.active {
-  background: #c8753f !important;
-  color: #fff8eb !important;
-}
-/* Do not flatten the chat's user-selectable swatches. */
-body.autumn-world .colors i {
-  border-color: #70452d !important;
-}
-body.autumn-world .article,
-body.autumn-world .article-card,
-body.autumn-world .news-card,
-body.autumn-world .section-card {
-  border-color: #70452d !important;
-  box-shadow: 4px 4px 0 #c99568 !important;
-}
-body.autumn-world .article-row p,
-body.autumn-world .paint-status {
-  color: #563b2b !important;
-}
-body.autumn-world .percent {
-  color: #fff7eb !important;
-  text-shadow: 2px 2px #754126 !important;
+body.autumn-world .colors button.selected {
+  outline: 3px dashed #3a241a !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff0d9, 2px 2px 0 rgba(58,36,26,.35);
 }
 
-/* Reliable fox-to-girl transition and leaf-filled farewell. */
-.autumn-vn-scene {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  z-index: 2147483000 !important;
-  display: block !important;
-}
-.autumn-vn-pet-form.is-turning-into-leaves {
-  animation: autumn-v10-fox-burst 1.5s ease-in forwards !important;
-}
-.autumn-vn-scene.is-farewell .autumn-vn-dialogue.is-fading {
-  animation: autumn-v10-window-leave 1.25s cubic-bezier(.55,.05,.8,.35) forwards !important;
-  pointer-events: none !important;
-}
-.autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
-  animation: autumn-v10-girl-leave 4.7s ease-in forwards !important;
-}
-.autumn-vn-scene.is-farewell .autumn-vn-leaves {
-  display: block !important;
-  opacity: 1 !important;
+
+/* AUTUMN FAREWELL RESTORE — expressive dialogue-window fade + leaf vortex */
+.autumn-vn-dialogue.is-fading {
+  animation: autumn-dialogue-window-away 1.15s cubic-bezier(.55,.05,.8,.35) forwards !important;
+  pointer-events: none;
 }
 .autumn-vn-scene.is-farewell .autumn-vn-leaf {
-  animation: autumn-v10-leaf-storm 4.2s cubic-bezier(.18,.62,.34,1) var(--delay) forwards !important;
+  animation-name: autumn-farewell-leaf-flight !important;
+  animation-duration: 4.25s !important;
+  animation-iteration-count: 1 !important;
+  animation-timing-function: cubic-bezier(.18,.62,.34,1) !important;
 }
-.autumn-vn-scene.is-farewell .autumn-vn-transform-caption {
-  animation: autumn-caption-flicker 1s ease-in-out infinite alternate !important;
-  opacity: 1 !important;
+.autumn-vn-scene.is-farewell .autumn-vn-glow {
+  animation: autumn-farewell-glow 4.4s ease-in-out forwards !important;
+}
+.autumn-vn-girl.is-departing {
+  animation: autumn-girl-depart 3.7s ease-in forwards !important;
 }
 .autumn-vn-scene.is-dissolving {
   opacity: 0 !important;
-  filter: blur(12px) sepia(.5) !important;
-  transform: scale(1.035) !important;
-  transition: opacity 1.45s ease, filter 1.45s ease, transform 1.45s ease !important;
+  filter: blur(9px) sepia(.35) !important;
+  transform: scale(1.025);
+  transition: opacity 1.65s ease, filter 1.65s ease, transform 1.65s ease !important;
 }
-@keyframes autumn-v10-fox-burst {
-  0% { opacity:1; transform:translateX(-50%) scale(1); filter:brightness(1); }
-  35% { opacity:1; transform:translateX(-50%) scale(1.18); filter:brightness(3) blur(1px); }
-  100% { opacity:0; transform:translateX(-50%) translateY(-70px) scale(.18); filter:brightness(3) blur(13px); }
+@keyframes autumn-dialogue-window-away {
+  0% {
+    opacity: 1;
+    transform: translate(-50%,0) scale(1);
+    filter: blur(0);
+  }
+  35% {
+    opacity: .9;
+    transform: translate(-50%,12px) scale(1.015);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,85px) scale(.94);
+    filter: blur(8px);
+  }
 }
-@keyframes autumn-v10-window-leave {
-  0% { opacity:1; transform:translate(-50%,0) scale(1); filter:blur(0); }
-  35% { opacity:.9; transform:translate(-50%,18px) scale(1.015); filter:blur(1px); }
-  100% { opacity:0; transform:translate(-50%,110px) scale(.9); filter:blur(9px); }
+@keyframes autumn-farewell-leaf-flight {
+  0% {
+    opacity: 0;
+    transform: translate3d(0,35px,0) rotate(0deg) scale(.45);
+  }
+  12% { opacity: 1; }
+  42% {
+    opacity: 1;
+    transform: translate3d(calc(var(--drift) * -1),-35vh,0)
+      rotate(calc(var(--spin) * .65)) scale(1.15);
+  }
+  72% {
+    opacity: .95;
+    transform: translate3d(var(--drift),-72vh,0)
+      rotate(var(--spin)) scale(.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift) * -1.5),-115vh,0)
+      rotate(calc(var(--spin) * 1.5)) scale(.35);
+  }
 }
-@keyframes autumn-v10-girl-leave {
-  0% { opacity:1; transform:translateX(-50%) translateY(0) scale(1); filter:drop-shadow(0 0 28px #e6a14e); }
-  38% { opacity:1; transform:translateX(-50%) translateY(-45px) scale(1.035); filter:brightness(1.8) drop-shadow(0 0 45px #ffc45f); }
-  100% { opacity:0; transform:translateX(-50%) translateY(-145px) scale(.68); filter:blur(14px) brightness(2.4); }
-}
-@keyframes autumn-v10-leaf-storm {
-  0% { opacity:0; transform:translate3d(0,20px,0) rotate(0) scale(.4); }
-  12% { opacity:1; }
-  50% { opacity:1; transform:translate3d(var(--drift),-48vh,0) rotate(var(--spin)) scale(1.15); }
-  100% { opacity:0; transform:translate3d(calc(var(--drift) * -1.5),-115vh,0) rotate(calc(var(--spin) * 1.7)) scale(.45); }
+@keyframes autumn-farewell-glow {
+  0% { opacity: .35; transform: translate(-50%,-50%) scale(.75); }
+  38% { opacity: 1; transform: translate(-50%,-50%) scale(1.55); }
+  78% { opacity: .75; transform: translate(-50%,-50%) scale(2.05); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(2.45); }
 }
 
-/* The story explicitly requests a visible animation, so keep its motion
-   even when the operating system asks for reduced motion. */
+
+/* ==========================================================
+   OUTRIDE v11 — restore chat message color palette + Autumn farewell
+========================================================== */
+
+/* The paint palette buttons have their own data-color and --swatch values.
+   This selector intentionally outranks body.autumn-world .paint button. */
+body.autumn-world .paint .colors > button[data-color],
+body.autumn-world .paint .colors > button[data-color]:hover,
+body.autumn-world .paint .colors > button[data-color].selected {
+  background: var(--swatch) !important;
+  background-color: var(--swatch) !important;
+  color: transparent !important;
+  border: 2px solid #6f432c !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.autumn-world .paint .colors > button[data-color]:hover {
+  outline: 2px solid #fff1dc !important;
+  outline-offset: 2px !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 3px 0 rgba(67,38,24,.25) !important;
+}
+body.autumn-world .paint .colors > button[data-color].selected {
+  outline: 3px dashed #63351f !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #fff0d9, 2px 3px 0 rgba(67,38,24,.35) !important;
+}
+body.autumn-world .paint .colors {
+  background: #e8cfad !important;
+}
+body.autumn-world .paint .colors .color-pair span {
+  border: 2px solid #63351f !important;
+}
+
+/* The real widget is removed from view only while the full-screen story runs.
+   It is restored by showMemoryCode() after the farewell animation. */
+#petWidget.autumn-story-active {
+  display: none !important;
+}
+
+/* Make the farewell a deliberate sequence instead of cutting the leaf flight short. */
+.autumn-vn-scene.is-farewell .autumn-vn-dialogue.is-fading {
+  animation: autumn-v11-dialogue-out 1.35s cubic-bezier(.55,.05,.8,.35) forwards !important;
+  pointer-events: none !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+  animation: autumn-v11-girl-release 4.9s cubic-bezier(.45,.02,.7,.3) forwards !important;
+  transform-origin: 50% 85%;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-transform-caption {
+  animation: autumn-v11-caption-glow 2.2s ease-in-out 2 !important;
+  opacity: 1 !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-glow {
+  animation: autumn-v11-last-light 5.4s ease-in forwards !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaves {
+  z-index: 15 !important;
+  overflow: hidden !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf {
+  animation: autumn-v11-leaf-spiral 4.4s cubic-bezier(.18,.62,.34,1) var(--delay) 1 forwards !important;
+  will-change: transform, opacity;
+}
+.autumn-vn-scene.is-dissolving {
+  opacity: 0 !important;
+  filter: blur(14px) sepia(.35) brightness(1.2) !important;
+  transform: scale(1.035) !important;
+  transition: opacity 1.7s ease, filter 1.7s ease, transform 1.7s ease !important;
+}
+
+@keyframes autumn-v11-dialogue-out {
+  0% { opacity:1; transform:translate(-50%,0) scale(1); filter:blur(0); }
+  28% { opacity:1; transform:translate(-50%,8px) scale(1.015); }
+  100% { opacity:0; transform:translate(-50%,105px) scale(.9); filter:blur(12px); }
+}
+@keyframes autumn-v11-girl-release {
+  0% {
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1);
+    filter:drop-shadow(0 0 28px rgba(255,177,76,.7));
+  }
+  24% {
+    opacity:1;
+    transform:translateX(-50%) translateY(-18px) scale(1.035);
+    filter:brightness(1.45) drop-shadow(0 0 58px #ffc45f);
+  }
+  58% {
+    opacity:.92;
+    transform:translateX(-50%) translateY(-95px) scale(.94);
+    filter:brightness(1.8) drop-shadow(0 0 75px #ffcf78);
+  }
+  100% {
+    opacity:0;
+    transform:translateX(-50%) translateY(-175px) scale(.72);
+    filter:blur(16px) brightness(2.2);
+  }
+}
+@keyframes autumn-v11-leaf-spiral {
+  0% {
+    opacity:0;
+    transform:translate3d(0,35px,0) rotate(0deg) scale(.35);
+  }
+  10% { opacity:1; }
+  38% {
+    opacity:1;
+    transform:translate3d(calc(var(--drift) * -1.5),-30vh,0)
+      rotate(calc(var(--spin) * .55)) scale(1.2);
+  }
+  68% {
+    opacity:.95;
+    transform:translate3d(var(--drift),-70vh,0)
+      rotate(var(--spin)) scale(.95);
+  }
+  100% {
+    opacity:0;
+    transform:translate3d(calc(var(--drift) * -1.8),-118vh,0)
+      rotate(calc(var(--spin) * 1.55)) scale(.35);
+  }
+}
+@keyframes autumn-v11-last-light {
+  0% { opacity:.3; transform:translate(-50%,-50%) scale(.72); }
+  32% { opacity:1; transform:translate(-50%,-50%) scale(1.5); }
+  72% { opacity:.8; transform:translate(-50%,-50%) scale(2.15); }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(2.7); }
+}
+@keyframes autumn-v11-caption-glow {
+  0%,100% { opacity:.75; filter:brightness(1); }
+  50% { opacity:1; filter:brightness(1.8) drop-shadow(0 0 18px #ffc45f); }
+}
+
+/* Preserve the authored farewell animation even when reduced-motion is enabled. */
 @media (prefers-reduced-motion: reduce) {
-  .autumn-vn-scene.is-farewell .autumn-vn-leaf { animation-duration: 4.2s !important; }
-  .autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing { animation-duration: 4.7s !important; }
-  .autumn-vn-scene.is-farewell .autumn-vn-dialogue.is-fading { animation-duration: 1.25s !important; }
+  .autumn-vn-scene.is-farewell .autumn-vn-dialogue.is-fading {
+    animation: autumn-v11-dialogue-out 1.35s ease forwards !important;
+  }
+  .autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+    animation: autumn-v11-girl-release 4.9s ease forwards !important;
+  }
+  .autumn-vn-scene.is-farewell .autumn-vn-leaf {
+    animation: autumn-v11-leaf-spiral 4.4s ease var(--delay) 1 forwards !important;
+  }
+  .autumn-vn-scene.is-farewell .autumn-vn-glow {
+    animation: autumn-v11-last-light 5.4s ease forwards !important;
+  }
 }
