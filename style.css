@@ -5923,273 +5923,223 @@ body.autumn-world .percent {
 
 
 
-/* =========================================================
-   NEW HORIZON — PREMIUM PIXEL HERO / NAV REDESIGN
-   Overrides only the top banner and section navigation.
-   ========================================================= */
-:root {
-  --nh-ink: #34231f;
-  --nh-espresso: #493027;
-  --nh-copper: #b96538;
-  --nh-copper-deep: #91472d;
-  --nh-cream: #f3e5d2;
-  --nh-paper: #ead4b5;
-  --nh-line: #6d4330;
-}
+/* ==========================================================
+   NEW HORIZON — CLEAN PIXEL EDITION
+   Final overrides for /vesna/style.css
+   ========================================================== */
 
-.hero {
-  position: relative !important;
-  isolation: isolate;
+body.autumn-world .hero {
+  min-height: 250px !important;
+  height: clamp(250px, 22vw, 310px) !important;
+  padding: 28px clamp(22px, 4vw, 64px) !important;
   display: flex !important;
   align-items: center !important;
-  min-height: 250px !important;
-  height: clamp(250px, 23vw, 330px) !important;
-  padding: 34px clamp(24px, 5vw, 78px) !important;
   overflow: hidden !important;
-  box-sizing: border-box !important;
-  background:
-    linear-gradient(115deg, rgba(255,244,225,.20), transparent 42%),
-    linear-gradient(135deg, #d69a68 0%, #c77b49 58%, #b9683c 100%) !important;
+  background: linear-gradient(115deg, #dca06d 0%, #cd8653 55%, #bd7044 100%) !important;
   border: 0 !important;
-  border-bottom: 7px solid var(--nh-espresso) !important;
-  box-shadow: inset 0 1px rgba(255,255,255,.22), inset 0 -2px rgba(68,35,25,.12) !important;
+  border-bottom: 7px solid #493027 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.25) !important;
 }
-
-.hero::before {
+body.autumn-world .hero::after {
   content: "";
   position: absolute;
-  inset: 14px;
-  z-index: -1;
-  border: 1px solid rgba(255,239,213,.24);
+  inset: 12px;
+  border: 1px solid rgba(255,239,213,.38);
   pointer-events: none;
 }
-
-.hero .grid-pattern {
+body.autumn-world .hero .grid-pattern {
   inset: 0 !important;
-  right: 0 !important;
-  opacity: .10 !important;
+  background-color: transparent !important;
   background-image:
-    linear-gradient(rgba(255,244,225,.25) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,244,225,.25) 1px, transparent 1px) !important;
-  background-size: 24px 24px !important;
+    linear-gradient(rgba(255,239,213,.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,239,213,.16) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  opacity: .42 !important;
   filter: none !important;
-  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 78%, transparent) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 80%, transparent 100%) !important;
 }
-
-.hero-word {
-  position: relative !important;
-  z-index: 3 !important;
-  display: flex !important;
-  align-items: center !important;
+body.autumn-world .hero .hero-word {
+  width: min(76%, 1040px) !important;
+  max-width: 76% !important;
+  gap: clamp(13px, 2vw, 25px) !important;
   justify-content: flex-start !important;
-  gap: clamp(14px, 2vw, 28px) !important;
-  width: min(74%, 1080px) !important;
-  max-width: 74% !important;
-  min-width: 0 !important;
-  padding: 0 !important;
 }
-
-.hero-word .loader-bg {
-  display: grid !important;
-  place-items: center !important;
-  flex: 0 0 clamp(54px, 6vw, 82px) !important;
-  width: clamp(54px, 6vw, 82px) !important;
-  height: clamp(54px, 6vw, 82px) !important;
+body.autumn-world .hero .loader-bg {
+  flex: 0 0 clamp(58px, 6vw, 82px) !important;
+  width: clamp(58px, 6vw, 82px) !important;
+  height: clamp(58px, 6vw, 82px) !important;
   border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 2px solid rgba(255,239,213,.72) !important;
-  transform: rotate(45deg);
+  border: 2px solid #f4dfc3 !important;
+  background: rgba(91,52,37,.10) !important;
+  box-shadow: 4px 4px 0 rgba(71,39,29,.18) !important;
+  transform: rotate(45deg) !important;
 }
-
-.hero-word .loader {
+body.autumn-world .hero .loader {
   width: 72% !important;
   height: 72% !important;
   object-fit: contain !important;
-  image-rendering: pixelated;
-  transform: rotate(-45deg);
+  transform: rotate(-45deg) !important;
   filter: none !important;
 }
-
-.hero h1 {
-  position: relative !important;
-  display: inline-block !important;
+body.autumn-world .hero h1 {
   width: auto !important;
   max-width: 100% !important;
   margin: 0 !important;
-  padding: 0 0 9px !important;
-  color: #fff0d9 !important;
+  padding: 0 0 10px !important;
+  color: #fff0dc !important;
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 3px solid rgba(255,239,213,.65) !important;
-  box-shadow: none !important;
+  border-bottom: 3px solid rgba(255,239,213,.72) !important;
   border-radius: 0 !important;
-  font-size: clamp(27px, 4.1vw, 64px) !important;
-  line-height: 1.08 !important;
-  letter-spacing: .035em !important;
-  text-shadow: 3px 3px 0 #8e4d32, 6px 6px 0 rgba(71,39,29,.16) !important;
+  box-shadow: none !important;
+  font-size: clamp(25px, 4.2vw, 62px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: .025em !important;
+  text-shadow: 3px 3px 0 #87472d, 6px 6px 0 rgba(65,35,25,.15) !important;
   white-space: nowrap !important;
 }
-
-.hero h1::before,
-.hero h1::after {
-  display: none !important;
+body.autumn-world .hero h1::before,
+body.autumn-world .hero h1::after {
   content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
-
-.hero .folder {
-  position: absolute !important;
+body.autumn-world .hero .folder {
   z-index: 4 !important;
   top: 50% !important;
-  right: clamp(28px, 6vw, 100px) !important;
+  right: clamp(22px, 5vw, 78px) !important;
   bottom: auto !important;
-  width: clamp(125px, 15vw, 205px) !important;
-  height: clamp(145px, 17vw, 225px) !important;
+  width: clamp(118px, 14vw, 190px) !important;
+  height: clamp(140px, 17vw, 220px) !important;
   transform: translateY(-50%) !important;
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  opacity: 1 !important;
-  pointer-events: none !important;
 }
-
-.hero .folder-icon {
-  display: block !important;
+body.autumn-world .hero .folder-icon {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
   image-rendering: pixelated !important;
-  filter: drop-shadow(0 7px 0 rgba(71,39,29,.18)) !important;
+  filter: drop-shadow(0 7px 0 rgba(71,39,29,.17)) !important;
 }
 
-/* Navigation: clean, tactile pixel buttons, no bulky white glow */
-.nav {
-  position: relative !important;
+/* Navigation: quiet, tactile, matching the terracotta header */
+body.autumn-world .nav {
   display: flex !important;
   align-items: stretch !important;
   justify-content: space-between !important;
-  gap: clamp(7px, 1.2vw, 18px) !important;
-  height: 72px !important;
-  min-height: 72px !important;
-  padding: 10px clamp(12px, 2vw, 28px) !important;
-  box-sizing: border-box !important;
+  gap: clamp(6px, 1vw, 15px) !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  padding: 9px clamp(10px, 1.8vw, 24px) !important;
   background: #59382c !important;
   border: 0 !important;
   border-bottom: 6px solid #392720 !important;
-  box-shadow: inset 0 1px rgba(255,255,255,.10) !important;
 }
-
-.nav button {
-  position: relative !important;
+body.autumn-world .nav button {
   flex: 1 1 0 !important;
   min-width: 0 !important;
   height: 100% !important;
-  padding: 4px 8px !important;
+  padding: 4px 6px !important;
   color: #4a2d24 !important;
   background: #ecd7b9 !important;
   border: 2px solid #38251f !important;
   border-radius: 0 !important;
-  box-shadow: inset 0 0 0 2px #fff0d8, 3px 3px 0 rgba(25,15,12,.28) !important;
+  box-shadow: inset 0 0 0 2px #fff0d8, 3px 3px 0 rgba(25,15,12,.25) !important;
   text-shadow: none !important;
-  font-size: clamp(11px, 1.45vw, 20px) !important;
-  line-height: 1 !important;
-  letter-spacing: .015em !important;
-  transition: background .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease !important;
+  font-size: clamp(10px, 1.35vw, 18px) !important;
+  transition: background .16s ease, color .16s ease, transform .16s ease !important;
 }
-
-.nav button:hover {
-  background: #f5e8d2 !important;
+body.autumn-world .nav button:hover {
+  background: #f7ead5 !important;
   color: #8d472c !important;
   transform: translateY(-2px) !important;
-  box-shadow: inset 0 0 0 2px #fff8eb, 3px 5px 0 rgba(25,15,12,.28) !important;
 }
-
-.nav button.active {
+body.autumn-world .nav button.active {
   color: #fff1dc !important;
   background: #b96138 !important;
   border-color: #35231e !important;
-  box-shadow: inset 0 0 0 2px #e6a477, 3px 3px 0 rgba(25,15,12,.28) !important;
+  box-shadow: inset 0 0 0 2px #e6a477, 3px 3px 0 rgba(25,15,12,.25) !important;
 }
 
-.nav button.active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  width: 18px;
-  height: 3px;
-  background: #f2d6ad;
-  transform: translateX(-50%);
+/* Remove the community percentage gauge and its six mood swatches.
+   Keep the pet widget and its functions intact. */
+body.autumn-world .left .percent,
+body.autumn-world .left .swatches {
+  display: none !important;
+}
+body.autumn-world .left {
+  padding-top: 20px !important;
+}
+body.autumn-world .left .our-tide {
+  margin-bottom: 24px !important;
 }
 
 @media (max-width: 900px) {
-  .hero {
-    min-height: 210px !important;
-    height: 230px !important;
-    padding: 24px !important;
+  body.autumn-world .hero {
+    height: 220px !important;
+    min-height: 220px !important;
+    padding: 20px !important;
   }
-  .hero-word {
+  body.autumn-world .hero .folder {
+    right: 14px !important;
+    width: 118px !important;
+    height: 145px !important;
+  }
+  body.autumn-world .hero .hero-word {
     width: 72% !important;
     max-width: 72% !important;
-    gap: 12px !important;
   }
-  .hero h1 {
-    font-size: clamp(22px, 4vw, 38px) !important;
+  body.autumn-world .hero h1 {
+    font-size: clamp(21px, 4vw, 36px) !important;
     white-space: normal !important;
   }
-  .hero .folder {
-    right: 18px !important;
-    width: 125px !important;
-    height: 150px !important;
+  body.autumn-world .nav {
+    gap: 6px !important;
+    padding-inline: 8px !important;
   }
-  .nav {
-    gap: 7px !important;
-    padding-inline: 9px !important;
-  }
-  .nav button {
-    font-size: clamp(9px, 1.5vw, 13px) !important;
+  body.autumn-world .nav button {
+    font-size: clamp(9px, 1.4vw, 13px) !important;
     padding-inline: 3px !important;
   }
 }
-
 @media (max-width: 600px) {
-  .hero {
-    min-height: 158px !important;
+  body.autumn-world .hero {
     height: 158px !important;
-    padding: 15px 12px !important;
+    min-height: 158px !important;
+    padding: 14px 10px !important;
   }
-  .hero::before { inset: 7px; }
-  .hero-word {
+  body.autumn-world .hero .hero-word {
     width: calc(100% - 88px) !important;
     max-width: calc(100% - 88px) !important;
-    gap: 9px !important;
+    gap: 8px !important;
   }
-  .hero-word .loader-bg {
+  body.autumn-world .hero .loader-bg {
     flex-basis: 34px !important;
     width: 34px !important;
     height: 34px !important;
   }
-  .hero h1 {
-    font-size: clamp(15px, 4.1vw, 23px) !important;
-    line-height: 1.2 !important;
+  body.autumn-world .hero h1 {
+    font-size: clamp(14px, 4vw, 22px) !important;
     white-space: normal !important;
-    padding-bottom: 5px !important;
   }
-  .hero .folder {
+  body.autumn-world .hero .folder {
     display: block !important;
-    right: 10px !important;
-    width: 78px !important;
-    height: 105px !important;
+    right: 8px !important;
+    width: 75px !important;
+    height: 100px !important;
   }
-  .nav {
+  body.autumn-world .nav {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     height: auto !important;
     min-height: 0 !important;
-    gap: 7px !important;
+    gap: 6px !important;
     padding: 8px !important;
   }
-  .nav button {
+  body.autumn-world .nav button {
     min-height: 38px !important;
     height: auto !important;
     font-size: clamp(9px, 2.7vw, 12px) !important;
