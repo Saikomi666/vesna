@@ -141,6 +141,28 @@
     }
   }
 
+  function showMemoryCode() {
+    stopRoam();
+    if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+    $('petScreen').hidden = true;
+    $('petStats').hidden = true;
+    $('petSetup').hidden = true;
+    $('petActions').hidden = false;
+    const actions = $('petActions');
+    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton').forEach(el => { el.hidden = true; });
+    $('petStory').hidden = false;
+    $('petStory').classList.add('pet-memory-code');
+    $('petStory').textContent = 'Autumn_memory_for_you';
+    widget.classList.add('memory-reveal');
+    widget.classList.remove('has-story');
+    const head = widget.querySelector('.pet-widget-head');
+    if (head) head.hidden = true;
+    if (state && !devEvolutionPreview) {
+      state.memoryCodeShown = true;
+      saveState();
+    }
+  }
+
   function render() {
     const setup=$('petSetup'), actions=$('petActions'), stats=$('petStats');
     if (!state) {
@@ -153,6 +175,7 @@
       widget.classList.remove('has-story');
       return;
     }
+    if (state.memoryCodeShown && !devEvolutionPreview) { showMemoryCode(); return; }
     updateDecay();
     const sleeping=isSleeping();
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
@@ -230,7 +253,11 @@
       devAgeOverride = null;
       devEvolutionPreview = false;
       $('petStory').hidden = true;
-      widget.classList.remove('has-story');
+      $('petStory').classList.remove('pet-memory-code');
+      widget.classList.remove('has-story','memory-reveal');
+      const head = widget.querySelector('.pet-widget-head'); if (head) head.hidden = false;
+      $('petScreen').hidden = false;
+      $('petActions').querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
       render();
       $('petActionStatus').textContent = 'ТЕСТ ЗАВЕРШЁН. НАСТОЯЩИЙ ПРОГРЕСС ВОССТАНОВЛЕН.';
       return;
@@ -349,7 +376,7 @@
     const renderStep=()=>{text.textContent=paragraphs[index];next.textContent=index===paragraphs.length-1?'ЗАВЕРШИТЬ':'ДАЛЬШЕ';};
     next.addEventListener('click',()=>{
       if(index<paragraphs.length-1){index++;renderStep();}
-      else{story.hidden=true;widget.classList.remove('has-story');$('petActionStatus').textContent='ОСЕНЬ ВЕРНУЛАСЬ. ЕЁ ПОДАРОК ЖДЁТ ТЕБЯ В ИСТОРИИ.';}
+      else{showMemoryCode();}
     });
     story.append(text,next); renderStep();
   }
@@ -360,7 +387,7 @@
     state=null; devAgeOverride=null; devEvolutionPreview=false; if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
-    widget.classList.remove('has-story'); $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
+    widget.classList.remove('has-story','memory-reveal'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
   });
 
   if(typeof supabaseClient!=='undefined'&&supabaseClient?.auth) {

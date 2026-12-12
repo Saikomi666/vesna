@@ -5604,3 +5604,28 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 /* DEV: test-day counter remains a local preview; the mirrored GIF keeps alpha. */
 .pet-dev-button { cursor:pointer; }
 .pet-sprite.roaming { will-change:transform; }
+
+/* FINAL MEMORY REVEAL — after Autumn fades, only the memory code remains. */
+.pet-widget.memory-reveal {
+  max-width: 260px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.pet-widget.memory-reveal .pet-story.pet-memory-code {
+  display: block !important;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 28px 8px;
+  border: 0;
+  background: transparent;
+  color: #8f4568;
+  text-align: center;
+  font: 8px/1.8 'Press Start 2P', monospace;
+  letter-spacing: .3px;
+  overflow: visible;
+}
+.pet-widget.memory-reveal .pet-story.pet-memory-code button { display:none !important; }
