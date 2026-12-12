@@ -6223,3 +6223,125 @@ html.autumn-world body .colors button:hover {
   .hero h1 { font-size:clamp(15px,4.2vw,24px) !important; }
   .folder { width:76px !important; height:92px !important; right:8px !important; top:25px !important; }
 }
+
+
+/* ==========================================================
+   НОВЫЙ ГОРИЗОНТ — ЧИСТЫЙ СВЕТЛЫЙ БАННЕР + ВОССТАНОВЛЕННАЯ ПАЛИТРА
+   Белое поле между заголовком и папкой; синие пиксельные квадраты
+   сохранены. Палитра чата прокручивается по горизонтали и не обрезается.
+========================================================== */
+.hero {
+  background: #fff !important;
+  border-bottom: 2px solid #111 !important;
+  box-shadow: none !important;
+}
+
+.hero .grid-pattern {
+  inset: 8px 5px 5px 16px !important;
+  opacity: 1 !important;
+  filter: none !important;
+  background-color: #fff !important;
+  background-image:
+    repeating-linear-gradient(90deg, #80a8d7 0 14px, transparent 14px 24px),
+    repeating-linear-gradient(0deg, #80a8d7 0 14px, transparent 14px 24px) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  mask-image:
+    radial-gradient(ellipse 245px 156px at 88% 52%,
+      transparent 0%, transparent 70%, #000 100%),
+    linear-gradient(to right, #000 0%, #000 60%, transparent 95%, transparent 100%) !important;
+  mask-composite: intersect;
+}
+
+.hero h1 {
+  color: var(--blue) !important;
+  text-shadow: 2px 2px #fff !important;
+}
+.hero h1::before {
+  display: block !important;
+  background: #fff !important;
+  inset: -10px -14px !important;
+  border-radius: 0 !important;
+}
+.folder {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The swatches are a single scrollable row so none of the colors
+   disappear below the fixed-height palette container. */
+.paint .colors {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 49px !important;
+  max-height: none !important;
+  padding: 7px 8px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: #e8e8e8 !important;
+  border-top: 2px solid #fff !important;
+  scrollbar-width: thin;
+}
+.paint .colors .color-pair {
+  flex: 0 0 37px !important;
+}
+.paint .colors button,
+body.autumn-world .paint .colors button,
+html.autumn-world body .paint .colors button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  background: var(--swatch) !important;
+  border: 2px solid #555 !important;
+  box-shadow: none !important;
+  color: transparent !important;
+}
+.paint .colors button.selected,
+body.autumn-world .paint .colors button.selected,
+html.autumn-world body .paint .colors button.selected {
+  outline: 2px dashed #050505 !important;
+  outline-offset: 2px !important;
+  transform: translateY(-1px);
+}
+.paint .colors button:hover,
+body.autumn-world .paint .colors button:hover,
+html.autumn-world body .paint .colors button:hover {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 2px !important;
+  filter: brightness(1.12) !important;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    background: #fff !important;
+  }
+  .hero .grid-pattern {
+    opacity: 1 !important;
+    background-color: #fff !important;
+  }
+  .paint .colors {
+    min-height: 48px !important;
+    padding: 7px !important;
+    gap: 6px !important;
+  }
+  .paint .colors button,
+  body.autumn-world .paint .colors button,
+  html.autumn-world body .paint .colors button {
+    flex-basis: 23px !important;
+    width: 23px !important;
+    min-width: 23px !important;
+    height: 23px !important;
+  }
+}
