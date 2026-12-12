@@ -279,7 +279,80 @@
       portal.appendChild(spark);
     }
     scene.appendChild(portal);
-    // Force style calculation before adding the active class on the next frame.
+
+    // Inject the finale's critical animation rules at runtime. This deliberately
+    // comes after the site's many legacy autumn rules, so older !important
+    // declarations and reduced-motion settings cannot silently cancel the gate.
+    scene.querySelector('#autumn-golden-runtime-style')?.remove();
+    const runtimeStyle = document.createElement('style');
+    runtimeStyle.id = 'autumn-golden-runtime-style';
+    runtimeStyle.textContent = `
+      .autumn-vn-scene.is-farewell .autumn-golden-portal {
+        display:block!important; visibility:visible!important; position:absolute!important;
+        z-index:2!important; left:50%!important; top:44%!important;
+        width:min(66vw,760px)!important; aspect-ratio:1!important;
+        opacity:0!important; transform:translate(-50%,-50%) scale(.25)!important;
+        pointer-events:none!important; filter:drop-shadow(0 0 34px #ffc15f)!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening {
+        animation:autumnGatePop 1.35s cubic-bezier(.16,.72,.2,1) .05s forwards!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-ring {
+        width:68%!important;height:68%!important;border:5px solid #ffe4a8!important;
+        box-shadow:0 0 12px #fff0c8,0 0 30px #ffc15f,0 0 70px #e79a42,inset 0 0 24px #ffc15f!important;
+        opacity:0!important; transform:translate(-50%,-50%) scale(.2) rotate(-80deg)!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-ring {
+        animation:autumnGateRing 5s ease-out .15s forwards!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-halo {
+        width:92%!important;height:92%!important;opacity:0!important;
+        background:radial-gradient(ellipse,rgba(255,244,208,.72),rgba(255,183,76,.32) 42%,transparent 72%)!important;
+        filter:blur(18px)!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-halo {
+        animation:autumnGateHalo 4s ease-out .1s forwards!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-inner {
+        width:51%!important;height:51%!important;border:2px solid rgba(255,237,190,.9)!important;
+        box-shadow:0 0 24px #ffc15f,inset 0 0 42px rgba(255,205,126,.65)!important;opacity:0!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-inner {
+        animation:autumnGateInner 3s ease-out .35s forwards!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-core {
+        width:42%!important;height:42%!important;opacity:0!important;
+        background:radial-gradient(ellipse,rgba(255,255,225,.98),rgba(255,207,126,.72) 30%,rgba(224,132,49,.24) 62%,transparent 74%)!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-core {
+        animation:autumnGateCore 2.8s ease-in-out .5s infinite alternate!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-orbit {
+        width:80%!important;height:80%!important;border:2px dashed rgba(255,224,166,.8)!important;opacity:0!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-orbit {
+        animation:autumnGateOrbit 16s linear .3s infinite!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-golden-spark { opacity:0!important; }
+      .autumn-vn-scene.is-farewell .autumn-golden-portal.is-opening .autumn-golden-spark {
+        animation:autumnGateSpark 3.4s ease-out var(--spark-delay) infinite!important;
+      }
+      .autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+        z-index:3!important; animation:autumnGirlLeaves 18s cubic-bezier(.22,.68,.18,1) 2.8s forwards!important;
+      }
+      @keyframes autumnGatePop { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+      @keyframes autumnGateRing { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-80deg)} 35%{opacity:1} 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(280deg)} }
+      @keyframes autumnGateHalo { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)} 55%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 100%{opacity:.9;transform:translate(-50%,-50%) scale(1)} }
+      @keyframes autumnGateInner { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:.9;transform:translate(-50%,-50%) scale(1)} }
+      @keyframes autumnGateCore { from{opacity:.55;transform:translate(-50%,-50%) scale(.8)} to{opacity:1;transform:translate(-50%,-50%) scale(1.2)} }
+      @keyframes autumnGateOrbit { from{opacity:.8;transform:translate(-50%,-50%) rotate(0)} to{opacity:.8;transform:translate(-50%,-50%) rotate(360deg)} }
+      @keyframes autumnGateSpark { 0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(0) scale(.2)} 25%{opacity:1} 100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(calc(var(--spark-distance) * 1.8)) scale(.1)} }
+      @keyframes autumnGirlLeaves { 0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:drop-shadow(0 0 22px #ffc15f)} 25%{opacity:1;transform:translateX(-50%) translateY(-20px) scale(1.02);filter:brightness(1.5) drop-shadow(0 0 48px #ffd58a)} 60%{opacity:.75;transform:translateX(-50%) translateY(-95px) scale(.8);filter:brightness(2) sepia(.25) blur(2px)} 100%{opacity:0;transform:translateX(-50%) translateY(-230px) scale(.22);filter:brightness(2.8) blur(20px)} }
+      @media(max-width:700px){.autumn-vn-scene.is-farewell .autumn-golden-portal{width:94vw!important;top:42%!important}}
+    `;
+    scene.appendChild(runtimeStyle);
+
+    // Force style calculation before activating the portal.
     void portal.offsetWidth;
     requestAnimationFrame(() => portal.classList.add('is-opening'));
     return portal;
