@@ -23,6 +23,23 @@
   let devAgeOverride = null;
   let devCountTimer = null;
   let devEvolutionPreview = false;
+  const AUTUMN_THEME_KEY = 'nh_autumn_world_v1';
+
+  function setAutumnTheme(enabled, persist = false) {
+    document.body.classList.toggle('autumn-world', !!enabled);
+    if (persist) {
+      try {
+        if (enabled) localStorage.setItem(AUTUMN_THEME_KEY, '1');
+        else localStorage.removeItem(AUTUMN_THEME_KEY);
+      } catch (_) {}
+    }
+  }
+
+  try {
+    if (localStorage.getItem(AUTUMN_THEME_KEY) === '1') {
+      document.body.classList.add('autumn-world');
+    }
+  } catch (_) {}
 
   const localDate = (d = new Date()) => {
     const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
@@ -144,8 +161,7 @@
   function showMemoryCode() {
     stopRoam();
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
-    widget.querySelector('.pet-farewell-overlay')?.remove();
-    widget.classList.remove('pet-transforming');
+    document.querySelector('.autumn-vn-scene')?.remove();
     $('petScreen').hidden = true;
     $('petStats').hidden = true;
     $('petSetup').hidden = true;
@@ -159,44 +175,81 @@
     widget.classList.remove('has-story');
     const head = widget.querySelector('.pet-widget-head');
     if (head) head.hidden = true;
+    setAutumnTheme(true, !devEvolutionPreview);
     if (state && !devEvolutionPreview) {
       state.memoryCodeShown = true;
       saveState();
     }
   }
 
-  function playAutumnFarewell() {
-    stopRoam();
-    if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+  function makeAutumnLeaves(host, count = 34) {
+    const leaves = ['🍂','🍁','🍃','✦'];
+    for (let i = 0; i < count; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'autumn-vn-leaf';
+      leaf.textContent = leaves[i % leaves.length];
+      leaf.style.setProperty('--x', `${(i * 47) % 100}%`);
+      leaf.style.setProperty('--delay', `${(i % 12) * 90}ms`);
+      leaf.style.setProperty('--drift', `${((i % 7) - 3) * 30}px`);
+      leaf.style.setProperty('--spin', `${(i % 2 ? 1 : -1) * (260 + i * 31)}deg`);
+      host.appendChild(leaf);
+    }
+  }
 
-    const old = widget.querySelector('.pet-farewell-overlay');
-    if (old) old.remove();
+  function createAutumnScene() {
+    document.querySelector('.autumn-vn-scene')?.remove();
+    const scene = document.createElement('div');
+    scene.className = 'autumn-vn-scene is-transforming';
+    scene.setAttribute('role', 'dialog');
+    scene.setAttribute('aria-modal', 'true');
+    scene.setAttribute('aria-label', 'Возвращение Осени');
 
-    const overlay = document.createElement('div');
-    overlay.className = 'pet-farewell-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
+    const glow = document.createElement('div'); glow.className = 'autumn-vn-glow';
+    const leaves = document.createElement('div'); leaves.className = 'autumn-vn-leaves';
+    makeAutumnLeaves(leaves, 42);
 
-    // Листья появляются по очереди, закручиваются вокруг Осени и уносятся вверх.
-    const leafTypes = ['🍂','🍁','🍂','🍃','🍁','🍂','🍃','🍁','🍂','🍃','🍁','🍂'];
-    leafTypes.forEach((leaf, i) => {
-      const particle = document.createElement('span');
-      particle.className = 'pet-farewell-leaf';
-      particle.textContent = leaf;
-      particle.style.setProperty('--leaf-x', `${(i * 37) % 94}%`);
-      particle.style.setProperty('--leaf-delay', `${(i % 6) * 150}ms`);
-      particle.style.setProperty('--leaf-drift', `${((i % 5) - 2) * 18}px`);
-      particle.style.setProperty('--leaf-spin', `${(i % 2 ? 1 : -1) * (240 + i * 35)}deg`);
-      overlay.appendChild(particle);
-    });
+    const petForm = document.createElement('img');
+    petForm.className = 'autumn-vn-pet-form';
+    petForm.alt = '';
+    // Берём именно исходный образ питомца: к этому моменту обычный спрайт уже мог смениться на девушку.
+    petForm.src = `${ASSET}fox-idle.gif`;
 
-    widget.appendChild(overlay);
-    widget.classList.add('pet-transforming');
-    $('petStory').hidden = true;
+    const girl = document.createElement('img');
+    girl.className = 'autumn-vn-girl';
+    girl.src = `${ASSET}autumn-human.gif`;
+    girl.alt = 'Осень';
+    girl.draggable = false;
 
-    // Финальная сцена длится достаточно долго, чтобы увидеть превращение.
+    const transformCaption = document.createElement('div');
+    transformCaption.className = 'autumn-vn-transform-caption';
+    transformCaption.textContent = 'ВОСПОМИНАНИЯ ПРОБУЖДАЮТСЯ…';
+
+    const dialogue = document.createElement('section');
+    dialogue.className = 'autumn-vn-dialogue';
+    dialogue.hidden = true;
+    const name = document.createElement('div'); name.className = 'autumn-vn-name'; name.textContent = 'ОСЕНЬ';
+    const line = document.createElement('div'); line.className = 'autumn-vn-line'; line.setAttribute('aria-live', 'polite');
+    const next = document.createElement('button'); next.className = 'autumn-vn-next'; next.type = 'button'; next.textContent = 'ДАЛЬШЕ';
+    dialogue.append(name, line, next);
+
+    scene.append(glow, leaves, petForm, girl, transformCaption, dialogue);
+    document.body.appendChild(scene);
+    return {scene, leaves, petForm, girl, transformCaption, dialogue, line, next};
+  }
+
+  function playAutumnFarewell(sceneParts) {
+    const {scene, leaves, girl, dialogue} = sceneParts;
+    dialogue.classList.add('is-fading');
+    girl.classList.add('is-departing');
+    scene.classList.add('is-farewell');
+    makeAutumnLeaves(leaves, 54);
     window.setTimeout(() => {
-      showMemoryCode();
-    }, 3300);
+      scene.classList.add('is-dissolving');
+      window.setTimeout(() => {
+        scene.remove();
+        showMemoryCode();
+      }, 1200);
+    }, 2500);
   }
 
   function render() {
@@ -288,6 +341,8 @@
     if (devAgeOverride !== null || devEvolutionPreview) {
       devAgeOverride = null;
       devEvolutionPreview = false;
+      document.querySelector('.autumn-vn-scene')?.remove();
+      setAutumnTheme(false, false);
       $('petStory').hidden = true;
       $('petStory').classList.remove('pet-memory-code');
       widget.classList.remove('has-story','memory-reveal');
@@ -394,33 +449,59 @@
   });
 
   function showAutumnStory() {
-    const story=$('petStory'); widget.classList.add('has-story'); story.hidden=false; story.textContent='';
-    const paragraphs=[
+    const sceneParts = createAutumnScene();
+    const {scene, petForm, girl, transformCaption, dialogue, line, next} = sceneParts;
+    const paragraphs = [
       '«Ох... Как давно я не видела этот мир. Кажется, я немного задержалась с возвращением».',
       '«Приветствую тебя, хранитель. Хотя, полагаю, теперь мы можем обойтись без таких официальностей».',
       '«Меня зовут Осень. Когда-то я отвечала за архивы, историю Межзвёздной экспедиции и сохранность всего, что нельзя было позволить забыть».',
       '«Знаешь, память — удивительная вещь. Можно потерять целую библиотеку, стереть тысячи записей... Но иногда достаточно одного — памяти о том, что всё это существовало».',
-      '«Похоже, мне снова предстоит навести порядок в архивах. Надеюсь, ты не из тех, кто хранит все документы в одной папке под названием "Разное"?»',
+      '«Похоже, мне снова предстоит навести порядок в архивах. Надеюсь, ты не из тех, кто хранит все документы в одной папке под названием “Разное”?»',
       '«Что ж... Я вернулась. И, кажется, теперь у меня есть кое-кто, за кем стоит присматривать».',
       '«Спасибо, что был рядом все эти дни. Давай сохраним то, что ещё можно сохранить. И, может быть, создадим несколько новых историй. А это... небольшой подарок от меня. Думаю, он тебе пригодится. И ещё раз — спасибо, что провёл со мной эти дни».',
       'Осень оставляет тебе подарок — особый код. После этого она растворяется в тёплом осеннем ветре.',
       '«Тёплый осенний ветер хранит в своей памяти оттенки ваших воспоминаний».'
     ];
-    let index=0;
-    const next=document.createElement('button'); next.type='button';
-    const text=document.createElement('div');
-    const renderStep=()=>{text.textContent=paragraphs[index];next.textContent=index===paragraphs.length-1?'ЗАВЕРШИТЬ':'ДАЛЬШЕ';};
-    next.addEventListener('click',()=>{
-      if(index<paragraphs.length-1){index++;renderStep();}
-      else{playAutumnFarewell();}
+
+    // Сначала показываем питомца в центре золотого вихря, затем раскрываем девушку.
+    window.setTimeout(() => {
+      scene.classList.add('is-revealing-girl');
+      petForm.classList.add('is-turning-into-leaves');
+      girl.classList.add('is-arriving');
+      transformCaption.textContent = 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
+    }, 1550);
+
+    let index = 0;
+    const renderStep = () => {
+      line.textContent = paragraphs[index];
+      next.textContent = index === paragraphs.length - 1 ? 'ЗАВЕРШИТЬ' : 'ДАЛЬШЕ';
+      dialogue.classList.remove('line-enter');
+      void dialogue.offsetWidth;
+      dialogue.classList.add('line-enter');
+    };
+
+    window.setTimeout(() => {
+      transformCaption.classList.add('is-hidden');
+      dialogue.hidden = false;
+      scene.classList.remove('is-transforming');
+      scene.classList.add('is-dialogue');
+      renderStep();
+    }, 3900);
+
+    next.addEventListener('click', () => {
+      if (index < paragraphs.length - 1) {
+        index++;
+        renderStep();
+      } else {
+        playAutumnFarewell(sceneParts);
+      }
     });
-    story.append(text,next); renderStep();
   }
 
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; devAgeOverride=null; devEvolutionPreview=false; if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(false, true); document.querySelector('.autumn-vn-scene')?.remove(); if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
     widget.classList.remove('has-story','memory-reveal'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
