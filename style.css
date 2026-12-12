@@ -5345,3 +5345,78 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 @media(max-width:760px) {
     .pet-widget {display:none!important;}
 }
+
+
+/* ==========================================
+   TAMAGOTCHI — PIXEL GIF ANIMATIONS
+   ========================================== */
+.pet-widget { max-width: 196px; }
+.pet-screen { min-height: 132px; }
+.pet-sprite {
+    min-height: 76px;
+    padding: 3px 0;
+    animation: none;
+    filter: none;
+}
+.pet-sprite img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    max-width: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    margin: 0 auto;
+}
+.pet-sprite.is-guardian img {
+    width: 128px;
+    height: 128px;
+}
+.pet-choices { gap: 4px; }
+.pet-choice { width: 35px; height: 34px; font-size: 17px; }
+.pet-evolution {
+    margin: 8px 0 4px;
+    padding: 7px 5px;
+    border: 2px dashed #a9d21d;
+    background: #f5f9e8;
+    text-align: center;
+}
+.pet-evolution-title {
+    font-size: 6px;
+    line-height: 1.7;
+    color: #8f4568;
+}
+.pet-evolution p {
+    margin: 6px 0;
+    font: 6px/1.7 'Press Start 2P', monospace;
+}
+.pet-evolution[hidden], .pet-story[hidden] { display: none !important; }
+.pet-evolve-button { background: #a9d21d; color: #050505; text-shadow: none; }
+.pet-story {
+    margin: 7px 0;
+    padding: 7px 5px;
+    max-height: 210px;
+    overflow-y: auto;
+    border: 2px solid #050505;
+    background: #fff;
+    font: 6px/1.8 'Press Start 2P', monospace;
+    white-space: pre-line;
+    text-align: left;
+}
+.pet-widget.has-story { max-width: 260px; }
+.pet-story button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 7px 4px;
+    border: 2px solid #050505;
+    background: #e7a6c4;
+    color: #050505;
+    font: 6px 'Press Start 2P', monospace;
+}
+.pet-widget button:focus-visible, .pet-widget input:focus-visible {
+    outline: 2px dashed #a9d21d;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .pet-sprite img { animation: none !important; }
+}

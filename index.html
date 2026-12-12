@@ -54,24 +54,27 @@
 
             <div class="pet-screen" id="petScreen">
                 <div class="pet-sky" aria-hidden="true">✦　·　✧</div>
-                <div class="pet-sprite" id="petSprite" aria-hidden="true">🐰</div>
+                <div class="pet-sprite" id="petSprite" aria-hidden="true">
+                    <img src="pet-assets/fox-idle.gif" alt="" draggable="false">
+                </div>
                 <div class="pet-name" id="petNameDisplay">ЖДЁТ ТЕБЯ</div>
-                <div class="pet-mood" id="petMood">НОВЫЙ ДРУГ</div>
+                <div class="pet-mood" id="petMood">ВЫБЕРИ СЕЗОННОЕ ЯЙЦО</div>
             </div>
 
             <div class="pet-stats" id="petStats" hidden>
                 <div class="pet-stat"><span>СЫТОСТЬ</span><div class="pet-meter"><i id="petHungerBar"></i></div></div>
                 <div class="pet-stat"><span>РАДОСТЬ</span><div class="pet-meter"><i id="petJoyBar"></i></div></div>
                 <div class="pet-stat"><span>УХОД</span><div class="pet-meter"><i id="petCareBar"></i></div></div>
-                <div class="pet-age" id="petAge">ДЕНЬ 1 / 60</div>
+                <div class="pet-age" id="petAge">ДЕНЬ 1 / 75</div>
             </div>
 
             <div class="pet-setup" id="petSetup">
-                <div class="pet-setup-title">ВЫБЕРИ ДРУГА</div>
+                <div class="pet-setup-title">ВЫБЕРИ СЕЗОННОЕ ЯЙЦО</div>
                 <div class="pet-choices">
-                    <button type="button" class="pet-choice" data-pet="bunny" aria-label="Зайчик">🐰</button>
-                    <button type="button" class="pet-choice" data-pet="cat" aria-label="Котик">🐱</button>
-                    <button type="button" class="pet-choice" data-pet="chick" aria-label="Птенчик">🐣</button>
+                    <button type="button" class="pet-choice selected" data-pet="autumn" aria-label="Осень" title="Осень">🍂</button>
+                    <button type="button" class="pet-choice" data-pet="spring" aria-label="Весна" title="Весна">🌸</button>
+                    <button type="button" class="pet-choice" data-pet="summer" aria-label="Лето" title="Лето">☀️</button>
+                    <button type="button" class="pet-choice" data-pet="winter" aria-label="Зима" title="Зима">❄️</button>
                 </div>
                 <input id="petNameInput" type="text" maxlength="12" placeholder="ИМЯ ПИТОМЦА" autocomplete="off">
                 <button type="button" id="petStartButton" class="pet-main-button" disabled>ПОЗНАКОМИТЬСЯ</button>
@@ -79,12 +82,19 @@
 
             <div class="pet-actions" id="petActions" hidden>
                 <div class="pet-actions-row">
-                    <button type="button" data-pet-action="feed" title="Покормить">🍓</button>
-                    <button type="button" data-pet-action="play" title="Поиграть">🎀</button>
-                    <button type="button" data-pet-action="clean" title="Убраться">🧹</button>
+                    <button type="button" data-pet-action="feed" title="Покормить" aria-label="Покормить">🍓</button>
+                    <button type="button" data-pet-action="play" title="Поиграть" aria-label="Поиграть">🎀</button>
+                    <button type="button" data-pet-action="clean" title="Убраться" aria-label="Убраться">🧹</button>
                 </div>
                 <div class="pet-action-status" id="petActionStatus" aria-live="polite">ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!</div>
                 <div class="pet-visit" id="petVisit" hidden>ДЕВОЧКА ЗАГЛЯНУЛА В ГОСТИ! ♡</div>
+                <div class="pet-evolution" id="petEvolution" hidden>
+                    <div class="pet-evolution-title">ПОРА ВСПОМНИТЬ ПРОШЛОЕ</div>
+                    <p>Питомец чувствует, что внутри него скрыта важная память.</p>
+                    <button type="button" id="petKeepButton" class="pet-main-button">ОСТАВИТЬ ПИТОМЦА</button>
+                    <button type="button" id="petEvolveButton" class="pet-main-button pet-evolve-button">ПОМОЧЬ ВСПОМНИТЬ</button>
+                </div>
+                <div class="pet-story" id="petStory" hidden aria-live="polite"></div>
                 <button type="button" id="petResetButton" class="pet-reset-button">НАЧАТЬ ЗАНОВО</button>
             </div>
         </section>
