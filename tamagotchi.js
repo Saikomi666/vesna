@@ -23,6 +23,8 @@
   let devAgeOverride = null;
   let devCountTimer = null;
   let devEvolutionPreview = false;
+  let farewellAudio = null;
+  let farewellFadeTimer = null;
   const AUTUMN_THEME_KEY = 'nh_autumn_world_v1';
 
   function setAutumnTheme(enabled, persist = false) {
@@ -162,7 +164,13 @@
     }
   }
 
+  function stopFarewellMusic() {
+    if (farewellFadeTimer) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; }
+    if (farewellAudio) { farewellAudio.pause(); farewellAudio.currentTime = 0; farewellAudio = null; }
+  }
+
   function showMemoryCode() {
+    stopFarewellMusic();
     stopRoam();
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
     document.querySelector('.autumn-vn-scene')?.remove();
@@ -194,7 +202,7 @@
       leaf.className = 'autumn-vn-leaf';
       leaf.textContent = leaves[i % leaves.length];
       leaf.style.setProperty('--x', `${(i * 47) % 100}%`);
-      leaf.style.setProperty('--delay', `${(i % 12) * 90}ms`);
+      leaf.style.setProperty('--delay', `${(i % 16) * 320}ms`);
       leaf.style.setProperty('--drift', `${((i % 7) - 3) * 30}px`);
       leaf.style.setProperty('--spin', `${(i % 2 ? 1 : -1) * (260 + i * 31)}deg`);
       host.appendChild(leaf);
@@ -262,18 +270,41 @@
     transformCaption.classList.remove('is-hidden');
     scene.classList.add('is-farewell', 'is-portal-opening');
 
-    // Новый вихрь листьев собирается вокруг Осени и уносит её силуэт.
-    leaves.replaceChildren();
-    makeAutumnLeaves(leaves, 96);
+    // Оригинальная торжественная мелодия звучит только в финальной сцене.
+    stopFarewellMusic();
+    farewellAudio = new Audio(`${ASSET}autumn-farewell-theme.wav`);
+    farewellAudio.preload = 'auto';
+    farewellAudio.volume = 0.78;
+    const musicStart = farewellAudio.play();
+    if (musicStart && typeof musicStart.catch === 'function') {
+      musicStart.catch(error => console.warn('Не удалось запустить музыку финала:', error));
+    }
 
-    // Даём анимации ухода завершиться, затем растворяем сам портал.
+    // Новый вихрь листьев раскрывается постепенно на протяжении всей кат-сцены.
+    leaves.replaceChildren();
+    makeAutumnLeaves(leaves, 112);
+
+    // Плавно приглушаем музыку перед финальным золотым затуханием.
+    window.setTimeout(() => {
+      if (!farewellAudio) return;
+      const startedAt = Date.now();
+      const initialVolume = farewellAudio.volume;
+      farewellFadeTimer = window.setInterval(() => {
+        if (!farewellAudio) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; return; }
+        const progress = Math.min(1, (Date.now() - startedAt) / 2600);
+        farewellAudio.volume = initialVolume * (1 - progress);
+        if (progress >= 1) { clearInterval(farewellFadeTimer); farewellFadeTimer = null; }
+      }, 80);
+    }, 24200);
+
+    // 25 секунд на портал и прощание, затем мягкий переход к коду памяти.
     window.setTimeout(() => {
       scene.classList.add('is-dissolving');
       window.setTimeout(() => {
         scene.remove();
         showMemoryCode();
       }, 1700);
-    }, 5600);
+    }, 25000);
   }
 
   function render() {
@@ -529,7 +560,7 @@
 
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
-    stopRoam(); if(animationTimer)clearTimeout(animationTimer);
+    stopFarewellMusic(); stopRoam(); if(animationTimer)clearTimeout(animationTimer);
     state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(false, true); document.querySelector('.autumn-vn-scene')?.remove(); if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
