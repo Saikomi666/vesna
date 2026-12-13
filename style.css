@@ -6366,3 +6366,43 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
   filter: none !important;
   background-size: 24px 24px !important;
 }
+
+
+/* ==========================================================
+   NEW HORIZON — SHORT, GENTLE AUTUMN FAREWELL
+   Keep Autumn in place; dissolve the scene without a departure animation.
+========================================================== */
+.autumn-vn-scene.is-farewell .autumn-vn-girl.is-departing {
+  animation: none !important;
+  transform: translateX(-50%) !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 30px rgba(255, 207, 135, .42)) !important;
+  will-change: opacity, filter;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaves {
+  opacity: .24 !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-leaf {
+  animation: none !important;
+  opacity: .18 !important;
+}
+.autumn-vn-scene.is-farewell .autumn-vn-transform-caption {
+  animation: none !important;
+  opacity: 1 !important;
+  transition: opacity 1.1s ease !important;
+}
+.autumn-vn-scene.is-dissolving {
+  opacity: 0 !important;
+  filter: blur(9px) !important;
+  transform: scale(1.015) !important;
+  transition: opacity 1.8s ease, filter 1.8s ease, transform 1.8s ease !important;
+}
+.autumn-vn-scene.is-dissolving .autumn-vn-girl.is-departing {
+  opacity: 0 !important;
+  filter: blur(8px) brightness(1.2) !important;
+  transform: translateX(-50%) scale(.985) !important;
+  transition: opacity 1.8s ease, filter 1.8s ease, transform 1.8s ease !important;
+}
+.autumn-vn-scene.is-dissolving .autumn-vn-transform-caption {
+  opacity: 0 !important;
+}
