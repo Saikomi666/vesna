@@ -1890,9 +1890,16 @@ function filterArticlesBySection(section) {
     });
 
     if (folderImage) {
-        folderImage.src = isHome ? 'folder.png' : `folder-${section}.png`;
-        folderImage.alt = isHome ? 'Папка OUTRIDE' : `Папка раздела ${section.toUpperCase()}`;
-        folderImage.onerror = () => { folderImage.onerror = null; folderImage.src = 'folder.png'; };
+        // На главной используем персонажа, соответствующего активной теме.
+        // autumn-world — оранжевая тема (folder.png), обычная тема — розовая (folder-new.png).
+        const autumnTheme = document.body.classList.contains('autumn-world');
+        const homeFolder = autumnTheme ? 'folder.png' : 'folder-new.png';
+        folderImage.src = isHome ? homeFolder : `folder-${section}.png`;
+        folderImage.alt = isHome ? 'Персонаж главной страницы' : `Папка раздела ${section.toUpperCase()}`;
+        folderImage.onerror = () => {
+            folderImage.onerror = null;
+            folderImage.src = isHome ? homeFolder : 'folder.png';
+        };
     }
 
     const heading = document.querySelector('#sectionHeading');
