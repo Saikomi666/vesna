@@ -43,11 +43,11 @@
     const folderImage = document.querySelector('.folder .folder-icon');
     const useAutumnAssets = active && season === 'autumn';
     if (loaderImage) {
-      const nextSrc = useAutumnAssets ? 'loading.png' : 'loading-new.png';
+      const nextSrc = useAutumnAssets ? 'loading.png' : 'loading-2.png';
       if (!loaderImage.getAttribute('src')?.endsWith(nextSrc)) loaderImage.setAttribute('src', nextSrc);
     }
     if (folderImage) {
-      const nextSrc = useAutumnAssets ? 'folder.png' : 'folder-new.png';
+      const nextSrc = useAutumnAssets ? 'folder.png' : 'folder-2.png';
       if (!folderImage.getAttribute('src')?.endsWith(nextSrc)) folderImage.setAttribute('src', nextSrc);
     }
     document.documentElement.classList.add('pet-theme-ready');
