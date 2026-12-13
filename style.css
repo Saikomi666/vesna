@@ -6320,30 +6320,44 @@ html.autumn-world body .paint .colors button:hover {
    Белая подложка; пиксельные квадраты остаются оранжевыми.
    Размеры и остальные элементы баннера не меняются.
 ========================================================== */
+
+/* БЕЛЫЙ ФОН БАННЕРА */
 html.autumn-world body.autumn-world .main .hero {
   background: #fff !important;
 }
 
-html.autumn-world body.autumn-world .main .hero 
+/* ОРАНЖЕВЫЕ КВАДРАТИКИ */
 html.autumn-world body.autumn-world .main .hero .grid-pattern {
-  background-color: #80a8d7 !important;
+  background-color: #c66b32 !important;
+  background-image: none !important;
 
-  background-image:
+  mask-image:
     repeating-linear-gradient(
       90deg,
-      #80a8d7 0 10px,
+      #000 0 10px,
       transparent 10px 24px
     ),
     repeating-linear-gradient(
       0deg,
-      #80a8d7 0 10px,
+      #000 0 10px,
       transparent 10px 24px
     ) !important;
 
-  background-size: 24px 24px !important;
-  background-position: 0 0 !important;
-  background-repeat: repeat !important;
+  mask-composite: intersect !important;
+
+  -webkit-mask-image:
+    repeating-linear-gradient(
+      90deg,
+      #000 0 10px,
+      transparent 10px 24px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #000 0 10px,
+      transparent 10px 24px
+    ) !important;
+
   opacity: 1 !important;
   filter: none !important;
+  background-size: 24px 24px !important;
 }
-
