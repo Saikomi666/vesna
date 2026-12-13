@@ -40,6 +40,7 @@
     document.body.classList.toggle('winter-world', active && season === 'winter');
     document.documentElement.classList.toggle('summer-world', active && season === 'summer');
     document.body.classList.toggle('summer-world', active && season === 'summer');
+    updatePersistentSnow(active && season === 'winter');
 
     const loaderImage = document.querySelector('.hero-word .loader');
     const folderImage = document.querySelector('.folder .folder-icon');
@@ -62,6 +63,31 @@
       if (!folderImage.getAttribute('src')?.endsWith(folderSrc)) folderImage.setAttribute('src', folderSrc);
     }
     document.documentElement.classList.add('pet-theme-ready');
+  }
+  function updatePersistentSnow(enabled) {
+    let snow = document.getElementById('winterPersistentSnow');
+    if (!enabled) {
+      snow?.remove();
+      return;
+    }
+    if (snow) return;
+
+    snow = document.createElement('div');
+    snow.id = 'winterPersistentSnow';
+    snow.className = 'winter-persistent-snow';
+    snow.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 38; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'winter-persistent-flake';
+      flake.textContent = i % 4 === 0 ? '✦' : '❄';
+      flake.style.setProperty('--x', `${(i * 37) % 100}%`);
+      flake.style.setProperty('--delay', `${-(i * 410) % 18000}ms`);
+      flake.style.setProperty('--duration', `${11000 + (i % 7) * 900}ms`);
+      flake.style.setProperty('--drift', `${((i % 9) - 4) * 18}px`);
+      flake.style.setProperty('--size', `${10 + (i % 5) * 3}px`);
+      snow.appendChild(flake);
+    }
+    document.body.appendChild(snow);
   }
   function setAutumnTheme(enabled) { setSeasonTheme('autumn', enabled); }
   function setCurrentSeasonTheme(enabled = true) {

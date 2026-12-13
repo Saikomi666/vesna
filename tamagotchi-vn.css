@@ -248,6 +248,33 @@ body.winter-world .grid-pattern {
   opacity: 1 !important;
   filter: none !important;
 }
+.winter-persistent-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-persistent-flake {
+  position: absolute;
+  left: var(--x);
+  top: -30px;
+  color: rgba(238, 249, 255, .92);
+  font-family: Arial, sans-serif;
+  font-size: var(--size);
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(151, 210, 245, .95);
+  animation: winter-persistent-fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes winter-persistent-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: .95; }
+  92% { opacity: .95; }
+  100% { transform: translate3d(var(--drift), 105vh, 0) rotate(260deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-persistent-snow { display: none; }
+}
 body.winter-world .our-tide,
 body.winter-world .hero h1 {
   color: #5799c2 !important;
