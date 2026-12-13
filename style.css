@@ -6518,9 +6518,14 @@ body.summer-world .toolbar button.active {
 body.summer-world .hero { background-color: #fffef0; }
 body.summer-world .grid-pattern {
   background-color: #8ebd42 !important;
+  background-image:
+    repeating-linear-gradient(90deg, #f7f8d6 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(0deg, #f7f8d6 0 10px, transparent 10px 24px) !important;
   opacity: 1 !important;
-  filter: sepia(.15) saturate(1.45) hue-rotate(8deg) !important;
-  background-image: none !important;
+  filter: none !important;
+  mask-composite: intersect !important;
+  -webkit-mask-composite: source-in !important;
+  background-size: 24px 24px !important;
 }
 body.summer-world .pet-widget { background: #f5f8dc !important; color: #29451f !important; }
 body.summer-world .pet-screen,

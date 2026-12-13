@@ -144,9 +144,12 @@ body.summer-world .section-card {
 body.summer-world .hero { background: #fffef0 !important; border-color: #477b2b !important; }
 body.summer-world .grid-pattern {
   background-color: #8ebd42 !important;
-  background-image: none !important;
+  background-image:
+    repeating-linear-gradient(90deg, #f7f8d6 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(0deg, #f7f8d6 0 10px, transparent 10px 24px) !important;
   opacity: 1 !important;
   filter: none !important;
+  background-size: 24px 24px !important;
 }
 body.summer-world .our-tide,
 body.summer-world .hero h1 {
