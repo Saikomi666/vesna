@@ -24,6 +24,55 @@
     return '';
   }).join('');
 
+  // Проверка кода подключается сразу, отдельно от остальной логики разделов.
+  // Обрабатываем и клик по кнопке, и Enter в поле ввода.
+  let codeCheckInFlight = false;
+  async function submitAccessCode(event) {
+    event?.preventDefault();
+    if (codeCheckInFlight) return;
+    const input = $('#nhAccessCode');
+    const out = $('#nhCodeResult');
+    if (!input || !out) return;
+    const code = input.value.trim();
+    if (!code) {
+      out.textContent = '> ВВЕДИ КОД ДОСТУПА.';
+      input.focus();
+      return;
+    }
+    if (!loggedIn()) {
+      out.textContent = '> СНАЧАЛА ВОЙДИ В СВОЙ АККАУНТ.';
+      return;
+    }
+    codeCheckInFlight = true;
+    const button = $('#nhCodeForm button[type="submit"]');
+    if (button) { button.disabled = true; button.textContent = 'ПРОВЕРКА...'; }
+    out.textContent = '> VERIFYING...';
+    try {
+      const client = db();
+      if (!client || typeof client.rpc !== 'function') throw new Error('Не удалось подключиться к Supabase.');
+      const { data, error } = await client.rpc('nh_redeem_code', { p_code: code });
+      if (error) throw error;
+      if (!data || data.ok !== true) {
+        out.textContent = '> КОД НЕ ПРИНЯТ. ПРОВЕРЬ ЕГО И ПОПРОБУЙ ЕЩЁ РАЗ.';
+        return;
+      }
+      out.textContent = '> ACCESS GRANTED. ДОСЬЕ ДОБАВЛЕНО В РАЗДЕЛ «УЛИКИ».';
+      input.value = '';
+      await loadClues();
+    } catch (error) {
+      console.error('Ошибка проверки кода доступа:', error);
+      out.textContent = '> ОШИБКА ПРОВЕРКИ: ' + (error?.message || 'неизвестная ошибка');
+    } finally {
+      codeCheckInFlight = false;
+      if (button) { button.disabled = false; button.textContent = 'EXECUTE ↵'; }
+    }
+  }
+  const codeForm = $('#nhCodeForm');
+  if (codeForm) {
+    codeForm.addEventListener('submit', submitAccessCode);
+    codeForm.querySelector('button[type="submit"]')?.addEventListener('click', submitAccessCode);
+  }
+
   async function uploadFiles(files, mode='image') {
     const urls = [];
     for (const file of Array.from(files || [])) {
@@ -433,13 +482,6 @@
 
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.nh-news-open')){e.preventDefault();openNewsDetail(e.target.dataset.newsId);}});
   $('#nhAddClue')?.addEventListener('click',()=>openEditor({kind:'clue'}));
-  $('#nhCodeForm')?.addEventListener('submit',async e=>{
-    e.preventDefault();const input=$('#nhAccessCode');const out=$('#nhCodeResult');const code=input.value.trim();if(!code)return;
-    if(!loggedIn()){out.textContent='ТРЕБУЕТСЯ ВХОД В АККАУНТ.';return;}
-    out.textContent='> VERIFYING...';const {data,error}=await db().rpc('nh_redeem_code',{p_code:code});
-    if(error||!data?.ok){out.innerHTML='<span class="nh-error">ОШИБКА СИСТЕМЫ ♡</span>';input.value='';return;}
-    out.textContent='> ACCESS GRANTED. ДОСЬЕ ДОБАВЛЕНО В РАЗДЕЛ «УЛИКИ».';input.value='';loadClues();
-  });
   const keys='1234567890QWERTYUIOPASDFGHJKLZXCVBNM';$('#nhFakeKeys')?.insertAdjacentHTML('beforeend',keys.split('').map(k=>`<span>${k}</span>`).join('')+'<span>SPACE</span><span>↵</span>');
   window.nhLoadSection=(page)=>{if(page==='home')loadHome();if(page==='info')loadInfo();if(page==='crew')loadCrew();if(page==='news')loadNews($('#nhNewsGrid'));if(page==='clues')loadClues();};
   window.addEventListener('load',()=>{loadHome();loadClues();});
