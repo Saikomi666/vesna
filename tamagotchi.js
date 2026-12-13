@@ -27,6 +27,7 @@
   // Режим проверки сохраняется отдельно и не меняет игровой возраст.
   let devAgeOverride = null;
   let devEvolutionPreview = false;
+  let devThemeBeforeTest = null;
   let farewellAudio = null;
   let farewellFadeTimer = null;
 
@@ -73,10 +74,20 @@
   function getDevTestKey(userId = null) {
     return `nh_tamagotchi_day75_test_${userId || 'guest'}_v1`;
   }
-  function setDevDayTest(enabled) {
+  function getDevThemeKey(userId = null) {
+    return `nh_tamagotchi_day75_theme_before_${userId || 'guest'}_v1`;
+  }
+  function setDevDayTest(enabled, themeBeforeTest = themeUnlocked) {
     try {
-      if (enabled) localStorage.setItem(getDevTestKey(activeUserId), '1');
-      else localStorage.removeItem(getDevTestKey(activeUserId));
+      if (enabled) {
+        localStorage.setItem(getDevTestKey(activeUserId), '1');
+        localStorage.setItem(getDevThemeKey(activeUserId), themeBeforeTest ? '1' : '0');
+        devThemeBeforeTest = !!themeBeforeTest;
+      } else {
+        localStorage.removeItem(getDevTestKey(activeUserId));
+        localStorage.removeItem(getDevThemeKey(activeUserId));
+        devThemeBeforeTest = null;
+      }
     } catch (e) {
       console.warn('Не удалось сохранить режим проверки дня 75:', e);
     }
@@ -121,9 +132,15 @@
     storageKey = getUserKey(userId);
 
     let localState = null;
+    let hasDevThemeSnapshot = false;
     try {
       themeUnlocked = localStorage.getItem(getThemeKey(userId)) === '1';
       devAgeOverride = localStorage.getItem(getDevTestKey(userId)) === '1' ? 75 : null;
+      const savedThemeBeforeTest = localStorage.getItem(getDevThemeKey(userId));
+      hasDevThemeSnapshot = savedThemeBeforeTest !== null;
+      devThemeBeforeTest = devAgeOverride === 75
+        ? (savedThemeBeforeTest === null ? themeUnlocked : savedThemeBeforeTest === '1')
+        : null;
       localState = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (localState?.memoryCodeShown) themeUnlocked = true;
       // Однократный перенос старой локальной версии для этого же пользователя.
@@ -165,6 +182,7 @@
     }
 
     if (version !== loadVersion) return;
+    if (devAgeOverride === 75 && !hasDevThemeSnapshot) devThemeBeforeTest = themeUnlocked;
     state = loadedState;
     if (state && !PETS[state.type]) state.type = 'autumn';
     if (state && state.sleeping && !state.sleepUntil) {
@@ -530,16 +548,19 @@
     if (!state) return;
     if (devAgeOverride !== null || devEvolutionPreview) {
       devAgeOverride = null;
+      const themeToRestore = devThemeBeforeTest ?? themeUnlocked;
       setDevDayTest(false);
       devEvolutionPreview = false;
+      themeUnlocked = themeToRestore;
       setAutumnTheme(themeUnlocked);
       restorePetWidgetAfterDevTest();
       render();
+      saveState();
       $('petActionStatus').textContent = 'ТЕСТ ЗАВЕРШЁН. НАСТОЯЩИЙ ПРОГРЕСС ВОССТАНОВЛЕН.';
       return;
     }
     devAgeOverride = 75;
-    setDevDayTest(true);
+    setDevDayTest(true, themeUnlocked);
     setAutumnTheme(true);
     restorePetWidgetAfterDevTest();
     render();
