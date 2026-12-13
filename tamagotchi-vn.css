@@ -163,8 +163,8 @@ body.winter-world .toolbar button {
 }
 body.winter-world .hero { background: #fff !important; border-color: #8fc9ed !important; }
 body.winter-world .grid-pattern {
-  background-color: #a9d8f1 !important;
-  opacity: .28 !important;
+  background-color: #78acd1 !important;
+  opacity: 1 !important;
   filter: none !important;
 }
 body.winter-world .our-tide,

@@ -632,7 +632,8 @@
     setDevDayTest(false);
     themeUnlocked = themeToRestore;
     selectedPet = state?.type || 'autumn';
-    setCurrentSeasonTheme(themeUnlocked);
+    if (!themeUnlocked) setSeasonTheme('none', false);
+    else setCurrentSeasonTheme(true);
     restorePetWidgetAfterDevTest();
     widget.querySelectorAll('.pet-choice').forEach(item => item.classList.toggle('selected', item.dataset.pet === selectedPet));
     render();
@@ -650,7 +651,7 @@
       return;
     }
     devAgeOverride = 75;
-    setAutumnTheme(false);
+    setSeasonTheme('none', false);
     restorePetWidgetAfterDevTest();
     render();
     $('petActionStatus').textContent = 'ТЕСТ: ДЕНЬ 75. ПРОГРЕСС НЕ ИЗМЕНЁН.';
@@ -809,7 +810,7 @@
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopFarewellMusic(); stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; devAgeOverride=null; devEvolutionPreview=false; themeUnlocked=false; setDevDayTest(false); setAutumnTheme(false); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; devEvolutionPreview=false; themeUnlocked=false; setDevDayTest(false); setSeasonTheme('none', false); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
