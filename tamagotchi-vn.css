@@ -100,6 +100,84 @@
   }
 }
 
+/* ==========================================================
+   SUMMER WORLD — green and sunny-yellow persistent palette
+========================================================== */
+html.summer-world,
+body.summer-world {
+  --lime: #8ebd42 !important;
+  --blue: #f2e98a !important;
+  --summer-accent: #477b2b !important;
+  --soft-pink: #f5f8dc !important;
+  --soft-lime: #e5efb9 !important;
+  --lime-mid: #b6d66b !important;
+  --lime-shadow: #426d27 !important;
+  background: #eaf1c9 !important;
+  color: #29451f !important;
+}
+body.summer-world .topbar,
+body.summer-world .nav,
+body.summer-world .percent,
+body.summer-world .paint-title,
+body.summer-world .profile,
+body.summer-world .nav button.active {
+  background-color: #8ebd42 !important;
+  color: #203b19 !important;
+  border-color: #477b2b !important;
+}
+body.summer-world .layout,
+body.summer-world .left,
+body.summer-world .right,
+body.summer-world .main,
+body.summer-world .lower,
+body.summer-world .paint,
+body.summer-world .paint-main,
+body.summer-world .paint-tools,
+body.summer-world .toolbar,
+body.summer-world .tool-box,
+body.summer-world .article-card,
+body.summer-world .news-card,
+body.summer-world .section-card {
+  background-color: #f5f8dc !important;
+  color: #29451f !important;
+}
+body.summer-world .hero { background: #fffef0 !important; border-color: #477b2b !important; }
+body.summer-world .grid-pattern {
+  background-color: #8ebd42 !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.summer-world .our-tide,
+body.summer-world .hero h1 {
+  color: #477b2b !important;
+  text-shadow: 2px 2px #d9e78a, 4px 4px #f5f8dc !important;
+}
+body.summer-world .nav button,
+body.summer-world button.profile,
+body.summer-world .pet-widget,
+body.summer-world .pet-main-button,
+body.summer-world .pet-reset-button {
+  background: #e5efb9 !important;
+  color: #29451f !important;
+  border-color: #477b2b !important;
+  text-shadow: none !important;
+}
+body.summer-world .nav button.active,
+body.summer-world .profile:hover,
+body.summer-world .nav button:hover {
+  background: #8ebd42 !important;
+  color: #203b19 !important;
+}
+body.summer-world .pet-widget,
+body.summer-world .pet-screen,
+body.summer-world .pet-room { background-color: #f5f8dc !important; color: #29451f !important; }
+body.summer-world .pet-screen,
+body.summer-world .pet-room { background-color: #e5efb9 !important; }
+body.summer-world .pet-meter { border-color: #6f9d35 !important; background: #fffef0 !important; }
+body.summer-world .pet-meter i { background: #8ebd42 !important; }
+body.summer-world .pet-stat:nth-child(2) .pet-meter i { background: #e5ca45 !important; }
+body.summer-world .pet-stat:nth-child(3) .pet-meter i { background: #b6d66b !important; }
 
 /* ==========================================================
    WINTER WORLD — persistent blue / ice / white palette

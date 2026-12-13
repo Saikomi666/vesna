@@ -52,8 +52,8 @@
       loaderSrc = 'loading-2.png';
       folderSrc = 'folder-2.png';
     } else if (active && season === 'summer') {
-      loaderSrc = 'loading-new.png';
-      folderSrc = 'folder-new.png';
+      loaderSrc = 'loading-3.png';
+      folderSrc = 'folder-3.png';
     }
     if (loaderImage) {
       if (!loaderImage.getAttribute('src')?.endsWith(loaderSrc)) loaderImage.setAttribute('src', loaderSrc);

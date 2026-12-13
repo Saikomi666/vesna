@@ -6415,45 +6415,45 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
    DEFAULT ROSE SITE PALETTE
    Keep Autumn and Winter themes separate.
 ========================================================== */
-:root:not(.autumn-world):not(.winter-world) {
+:root:not(.autumn-world):not(.winter-world):not(.summer-world) {
   --blue: #e7a6c4;
   --autumn-accent: #b94f7e;
   --soft-pink: #fff3f8;
 }
-body:not(.autumn-world):not(.winter-world) {
+body:not(.autumn-world):not(.winter-world):not(.summer-world) {
   --blue: #e7a6c4;
   --autumn-accent: #b94f7e;
   --soft-pink: #fff3f8;
 }
-body:not(.autumn-world):not(.winter-world) .grid-pattern {
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .grid-pattern {
   background-color: #e7a6c4 !important;
   opacity: 1 !important;
 }
-body:not(.autumn-world):not(.winter-world) .our-tide,
-body:not(.autumn-world):not(.winter-world) .hero h1,
-body:not(.autumn-world):not(.winter-world) .nh-page-head p,
-body:not(.autumn-world):not(.winter-world) .article-row .article-date,
-body:not(.autumn-world):not(.winter-world) .article-row .article-meta,
-body:not(.autumn-world):not(.winter-world) .pet-widget-head,
-body:not(.autumn-world):not(.winter-world) .pet-mood,
-body:not(.autumn-world):not(.winter-world) .pet-age,
-body:not(.autumn-world):not(.winter-world) .pet-action-status,
-body:not(.autumn-world):not(.winter-world) .pet-setup-title {
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .our-tide,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .hero h1,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-page-head p,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .article-row .article-date,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .article-row .article-meta,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-widget-head,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-mood,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-age,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-action-status,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-setup-title {
   color: #b94f7e !important;
 }
-body:not(.autumn-world):not(.winter-world) .nav button,
-body:not(.autumn-world):not(.winter-world) .article button,
-body:not(.autumn-world):not(.winter-world) .profile,
-body:not(.autumn-world):not(.winter-world) .pet-main-button,
-body:not(.autumn-world):not(.winter-world) .pet-reset-button,
-body:not(.autumn-world):not(.winter-world) .pet-story button {
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .nav button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .article button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .profile,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-main-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-reset-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-story button {
   background-color: #e7a6c4;
   text-shadow: 2px 2px #b94f7e;
 }
-body:not(.autumn-world):not(.winter-world) .nh-page,
-body:not(.autumn-world):not(.winter-world) .nh-admin-editor-window,
-body:not(.autumn-world):not(.winter-world) .social-dialog-button,
-body:not(.autumn-world):not(.winter-world) .private-message.mine {
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-page,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-admin-editor-window,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .social-dialog-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world) .private-message.mine {
   background-color: #fff3f8 !important;
 }
 
@@ -6516,7 +6516,12 @@ body.summer-world .toolbar button.active {
   background-color: #b6d66b !important;
 }
 body.summer-world .hero { background-color: #fffef0; }
-body.summer-world .grid-pattern { opacity: .16; filter: sepia(.35) saturate(1.3) hue-rotate(25deg); }
+body.summer-world .grid-pattern {
+  background-color: #8ebd42 !important;
+  opacity: 1 !important;
+  filter: sepia(.15) saturate(1.45) hue-rotate(8deg) !important;
+  background-image: none !important;
+}
 body.summer-world .pet-widget { background: #f5f8dc !important; color: #29451f !important; }
 body.summer-world .pet-screen,
 body.summer-world .pet-room { background-color: #e5efb9 !important; }

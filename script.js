@@ -1891,10 +1891,11 @@ function filterArticlesBySection(section) {
 
     if (folderImage) {
         // На главной используем персонажа, соответствующего активной теме.
-        // autumn-world — осень, winter-world — зима, остальные состояния — розовая тема.
+        // autumn-world — осень, winter-world — зима, summer-world — лето, остальные — розовая тема.
         const autumnTheme = document.body.classList.contains('autumn-world');
         const winterTheme = document.body.classList.contains('winter-world');
-        const homeFolder = autumnTheme ? 'folder.png' : winterTheme ? 'folder-2.png' : 'folder-new.png';
+        const summerTheme = document.body.classList.contains('summer-world');
+        const homeFolder = autumnTheme ? 'folder.png' : winterTheme ? 'folder-2.png' : summerTheme ? 'folder-3.png' : 'folder-new.png';
         folderImage.src = isHome ? homeFolder : `folder-${section}.png`;
         folderImage.alt = isHome ? 'Персонаж главной страницы' : `Папка раздела ${section.toUpperCase()}`;
         folderImage.onerror = () => {
