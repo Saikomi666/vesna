@@ -35,6 +35,20 @@
     const active = !!enabled;
     document.documentElement.classList.toggle('autumn-world', active);
     document.body.classList.toggle('autumn-world', active);
+
+    // Картинки в шапке переключаются вместе с сезонным оформлением.
+    // Осенние: loading.png и folder.png.
+    // После осени: loading-new.png и folder-new.png.
+    const loaderImage = document.querySelector('.hero-word .loader');
+    const folderImage = document.querySelector('.folder .folder-icon');
+    if (loaderImage) {
+      const nextSrc = active ? 'loading.png' : 'loading-new.png';
+      if (!loaderImage.getAttribute('src')?.endsWith(nextSrc)) loaderImage.setAttribute('src', nextSrc);
+    }
+    if (folderImage) {
+      const nextSrc = active ? 'folder.png' : 'folder-new.png';
+      if (!folderImage.getAttribute('src')?.endsWith(nextSrc)) folderImage.setAttribute('src', nextSrc);
+    }
   }
 
   const localDate = (d = new Date()) => {
