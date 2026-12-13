@@ -6331,12 +6331,12 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
   background-image:
     repeating-linear-gradient(
       90deg,
-      #d78a50 0 10px,
+      #80a8d7 0 10px,
       transparent 10px 24px
     ),
     repeating-linear-gradient(
       0deg,
-      #d78a50 0 10px,
+      #80a8d7 0 10px,
       transparent 10px 24px
     ) !important;
 
