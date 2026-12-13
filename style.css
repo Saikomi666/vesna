@@ -5567,7 +5567,7 @@ body.autumn-world .toolbar button {
   color: #3a241a;
 }
 body.autumn-world .hero {
-  background-color: #d28a4f;
+  background-color: #fff;
 }
 body.autumn-world .grid-pattern {
   opacity: .22;
@@ -5778,7 +5778,7 @@ body.autumn-world .right {
   color: #2b1b15 !important;
 }
 body.autumn-world .hero {
-  background: #d28a4f !important;
+  background: #fff !important;
   border-color: #3a241a !important;
 }
 body.autumn-world .grid-pattern {
@@ -6081,15 +6081,15 @@ html.autumn-world body .colors button:hover {
 .hero {
   height: 224px !important;
   padding: 22px clamp(22px,3vw,48px) !important;
-  background: #d8a06e !important;
+  background: #fff !important;
   border-bottom: 5px solid #553322 !important;
   box-shadow: inset 0 -7px 0 rgba(87,49,29,.10) !important;
 }
 .hero .grid-pattern {
   inset: 0 0 0 0 !important;
   opacity: .18 !important;
-  background-color: #d8a06e !important;
-  background-image: linear-gradient(90deg,rgba(255,239,213,.34) 1px,transparent 1px),linear-gradient(rgba(255,239,213,.34) 1px,transparent 1px) !important;
+  background-color: #c66b32 !important;
+  background-image: linear-gradient(90deg,rgba(255,255,255,.92) 0 10px,transparent 10px 24px),linear-gradient(rgba(255,255,255,.92) 0 10px,transparent 10px 24px) !important;
   background-size: 24px 24px !important;
   mask-image: linear-gradient(90deg,#000 0%,#000 65%,transparent 100%) !important;
 }
@@ -6225,39 +6225,7 @@ html.autumn-world body .colors button:hover {
 }
 
 
-/* ==========================================================
-   НОВЫЙ ГОРИЗОНТ — ЧИСТЫЙ СВЕТЛЫЙ БАННЕР + ВОССТАНОВЛЕННАЯ ПАЛИТРА
-   Белое поле между заголовком и папкой; синие пиксельные квадраты
-   сохранены. Палитра чата прокручивается по горизонтали и не обрезается.
-========================================================== */
-.hero {
-  background: #fff !important;
-  border-bottom: 2px solid #111 !important;
-  box-shadow: none !important;
-}
-
-.hero .grid-pattern {
-  inset: 8px 5px 5px 16px !important;
-  opacity: 1 !important;
-  filter: none !important;
-  background-color: #80a8d7 !important;
-  background-image:
-    repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 24px),
-    repeating-linear-gradient(0deg, #fff 0 10px, transparent 10px 24px) !important;
-  background-size: 24px 24px !important;
-  background-position: 0 0 !important;
-  background-repeat: repeat !important;
-  mask-image:
-    radial-gradient(ellipse 245px 156px at 88% 52%,
-      transparent 0%, transparent 70%, #000 100%),
-    linear-gradient(to right, #000 0%, #000 60%, transparent 95%, transparent 100%) !important;
-  mask-composite: intersect;
-}
-
-.hero h1 {
-  color: var(--blue) !important;
-  text-shadow: 2px 2px #fff !important;
-}
+/* Старое общее переопределение синего баннера удалено. */
 .hero h1::before {
   display: block !important;
   background: #fff !important;
@@ -6347,13 +6315,16 @@ html.autumn-world body .paint .colors button:hover {
 }
 
 
-/* FIX: после ухода Осени оставляем осенний цвет пиксельных квадратов,
-   но возвращаем белый фон баннера, как в обычном режиме. */
-body.autumn-world .hero {
+/* ==========================================================
+   FINAL HERO COLORS — Новый Горизонт
+   Белая подложка; пиксельные квадраты остаются оранжевыми.
+   Размеры и остальные элементы баннера не меняются.
+========================================================== */
+html.autumn-world body.autumn-world .main .hero {
   background: #fff !important;
 }
 
-body.autumn-world .hero .grid-pattern {
+html.autumn-world body.autumn-world .main .hero .grid-pattern {
   background-color: #c66b32 !important;
   background-image:
     repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 24px),
