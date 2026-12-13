@@ -62,6 +62,12 @@
   function setCurrentSeasonTheme(enabled = true) {
     setSeasonTheme(state?.type || 'autumn', enabled);
   }
+  function isRealSeasonUnlocked() {
+    return !!state && (
+      (!!state.memoryCodeShown && ['autumn','winter'].includes(state.type)) ||
+      (!!state.evolved && state.evolutionChoice === 'evolve' && ['autumn','winter'].includes(state.type))
+    );
+  }
 
   const localDate = (d = new Date()) => {
     const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
@@ -212,7 +218,12 @@
             : localState?.memoryCodeShown && !cloudState?.memoryCodeShown
             ? localState
             : cloudState;
-          themeUnlocked = themeUnlocked || !!data.theme_unlocked || !!data.state?.memoryCodeShown;
+          const dataState = data.state || null;
+          const dataUnlocked = !!dataState &&
+            (dataState.memoryCodeShown ||
+              (dataState.evolved && dataState.evolutionChoice === 'evolve')) &&
+            ['autumn','winter'].includes(dataState.type);
+          themeUnlocked = !!dataUnlocked;
         } else if (localState) {
           // Если облачной записи ещё нет, переносим найденный локальный прогресс в аккаунт.
           loadedState = localState;
@@ -231,14 +242,16 @@
     if (state) {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch(_) {}
     }
-    if (state?.memoryCodeShown && devAgeOverride !== 75) {
+    if (isRealSeasonUnlocked() && devAgeOverride !== 75) {
       themeUnlocked = true;
       devAgeOverride = null;
       devEvolutionPreview = false;
       setDevDayTest(false);
-    } else if (state?.memoryCodeShown) {
+    } else if (isRealSeasonUnlocked()) {
       themeUnlocked = true;
       devEvolutionPreview = false;
+    } else {
+      themeUnlocked = false;
     }
     setCurrentSeasonTheme(themeUnlocked && devAgeOverride !== 75);
     render();
@@ -636,7 +649,10 @@
     devAgeOverride = null;
     devEvolutionPreview = false;
     setDevDayTest(false);
-    themeUnlocked = themeToRestore;
+    themeUnlocked = !!savedState && !!themeToRestore && (
+      (!!savedState.memoryCodeShown && ['autumn','winter'].includes(savedState.type)) ||
+      (!!savedState.evolved && savedState.evolutionChoice === 'evolve' && ['autumn','winter'].includes(savedState.type))
+    );
     selectedPet = state?.type || 'autumn';
     if (!themeUnlocked) setSeasonTheme('none', false);
     else setCurrentSeasonTheme(true);
