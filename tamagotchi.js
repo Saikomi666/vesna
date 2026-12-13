@@ -152,7 +152,10 @@
         cloudReady = true;
         if (data) {
           // Даже пустая запись в облаке считается актуальной: сброс на другом устройстве не воскресит старого питомца.
-          loadedState = data.state || null;
+          const cloudState = data.state || null;
+          loadedState = localState?.memoryCodeShown && !cloudState?.memoryCodeShown
+            ? localState
+            : cloudState;
           themeUnlocked = themeUnlocked || !!data.theme_unlocked || !!data.state?.memoryCodeShown;
         } else if (localState) {
           // Если облачной записи ещё нет, переносим найденный локальный прогресс в аккаунт.
@@ -171,7 +174,12 @@
     if (state) {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch(_) {}
     }
-    if (state?.memoryCodeShown) themeUnlocked = true;
+    if (state?.memoryCodeShown) {
+      themeUnlocked = true;
+      devAgeOverride = null;
+      devEvolutionPreview = false;
+      setDevDayTest(false);
+    }
     setAutumnTheme(themeUnlocked || devAgeOverride === 75);
     render();
 
@@ -279,7 +287,7 @@
     $('petSetup').hidden = true;
     $('petActions').hidden = false;
     const actions = $('petActions');
-    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = true; });
+    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton').forEach(el => { el.hidden = true; });
     $('petStory').hidden = false;
     $('petStory').classList.add('pet-memory-code');
     $('petStory').textContent = 'Autumn_memory_for_you';
@@ -289,7 +297,15 @@
     if (head) head.hidden = true;
     widget.classList.remove('autumn-story-active');
     setAutumnTheme(true);
-    if (state && !devEvolutionPreview) {
+    if (state) {
+      if (devEvolutionPreview) {
+        state.evolved = true;
+        state.evolutionChoice = 'evolve';
+        state.sleepUntil = null;
+        devEvolutionPreview = false;
+        devAgeOverride = null;
+        setDevDayTest(false);
+      }
       themeUnlocked = true;
       state.memoryCodeShown = true;
       saveState();
@@ -422,7 +438,7 @@
       widget.classList.remove('has-story');
       return;
     }
-    if (state.memoryCodeShown && !devEvolutionPreview && devAgeOverride === null) { showMemoryCode(); return; }
+    if (state.memoryCodeShown && !devEvolutionPreview) { showMemoryCode(); return; }
     if (devAgeOverride === null && !devEvolutionPreview) updateDecay();
     const sleeping=isSleeping();
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
