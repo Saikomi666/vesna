@@ -6361,23 +6361,3 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
   filter: none !important;
   background-size: 24px 24px !important;
 }
-
-/* ИСПРАВЛЕНИЕ ЦВЕТА КВАДРАТОВ */
-body.autumn-world .hero .grid-pattern {
-    background-color: #c66b32 !important;
-
-    background-image:
-        repeating-linear-gradient(
-            90deg,
-            #fff 0 10px,
-            transparent 10px 24px
-        ),
-        repeating-linear-gradient(
-            0deg,
-            #fff 0 10px,
-            transparent 10px 24px
-        ) !important;
-
-    opacity: 1 !important;
-    filter: none !important;
-}
