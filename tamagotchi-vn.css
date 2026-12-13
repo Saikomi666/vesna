@@ -319,3 +319,66 @@ body.winter-world .pet-story { background: #f5fbff !important; border-color: #83
   background: rgba(12,35,57,.92) !important;
   color: #effaff !important;
 }
+
+/* Summer visual-novel finale: fresh green with warm golden light. */
+.summer-vn-scene {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(245,239,142,.28), transparent 53%),
+    linear-gradient(180deg, rgba(20,43,24,.97), rgba(43,83,39,.98)) !important;
+}
+.summer-vn-scene .autumn-vn-glow {
+  background: radial-gradient(circle, rgba(244,235,133,.62), rgba(130,190,69,.24) 46%, transparent 73%) !important;
+  filter: blur(10px);
+}
+.summer-vn-scene .autumn-vn-pet-form,
+.summer-vn-scene .autumn-vn-girl {
+  filter: drop-shadow(0 0 25px rgba(207,231,112,.62)) !important;
+}
+.summer-vn-scene .autumn-vn-dialogue {
+  border-color: #c4dc78 !important;
+  outline-color: rgba(245,239,142,.45) !important;
+  background: linear-gradient(135deg, rgba(30,61,29,.98), rgba(54,91,39,.98)) !important;
+  color: #fbffe9 !important;
+  box-shadow: 0 0 0 5px rgba(15,35,17,.4), 0 12px 45px rgba(0,0,0,.48) !important;
+}
+.summer-vn-scene .autumn-vn-name {
+  border-color: #e9e58b !important;
+  background: #83aa3d !important;
+  color: #172e17 !important;
+}
+.summer-vn-scene .autumn-vn-next {
+  border-color: #e9e58b !important;
+  background: #d7df79 !important;
+  color: #29451f !important;
+  box-shadow: 4px 4px 0 #1b381b !important;
+}
+.summer-vn-scene .autumn-vn-next:hover { background: #f0e98f !important; }
+.summer-vn-scene .autumn-vn-transform-caption {
+  color: #f4f0a0 !important;
+  text-shadow: 0 0 14px #b8d85c, 2px 2px #29451f !important;
+}
+.summer-vn-scene .autumn-vn-pet-form.is-turning-into-leaves {
+  filter: brightness(1.9) drop-shadow(0 0 34px #e9e58b) !important;
+}
+.summer-vn-scene .autumn-vn-exit-test {
+  border-color: #e9e58b !important;
+  background: rgba(30,61,29,.94) !important;
+  color: #fbffe9 !important;
+}
+.summer-vn-particle {
+  position: absolute;
+  left: var(--x);
+  top: -8vh;
+  color: rgba(237,245,150,.92);
+  font-size: clamp(13px, 2vw, 25px);
+  text-shadow: 0 0 12px rgba(224,235,115,.9);
+  animation: summer-particle-drift 9s ease-in-out var(--delay) infinite;
+  pointer-events: none;
+}
+@keyframes summer-particle-drift {
+  0% { opacity: 0; transform: translate3d(0,-5vh,0) scale(.65) rotate(0deg); }
+  14% { opacity: .95; }
+  55% { opacity: .8; }
+  100% { opacity: 0; transform: translate3d(var(--drift),110vh,0) scale(1.2) rotate(180deg); }
+}
+.summer-vn-scene.is-farewell .summer-vn-particle { animation-duration: 12s; }

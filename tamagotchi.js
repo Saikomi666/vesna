@@ -51,6 +51,9 @@
     } else if (active && season === 'winter') {
       loaderSrc = 'loading-2.png';
       folderSrc = 'folder-2.png';
+    } else if (active && season === 'summer') {
+      loaderSrc = 'loading-new.png';
+      folderSrc = 'folder-new.png';
     }
     if (loaderImage) {
       if (!loaderImage.getAttribute('src')?.endsWith(loaderSrc)) loaderImage.setAttribute('src', loaderSrc);
@@ -224,7 +227,7 @@
           const dataUnlocked = !!dataState &&
             (dataState.memoryCodeShown ||
               (dataState.evolved && dataState.evolutionChoice === 'evolve')) &&
-            ['autumn','winter','summer'].includes(dataState.type);
+            ['autumn','winter'].includes(dataState.type);
           themeUnlocked = !!dataUnlocked;
         } else if (localState) {
           // Если облачной записи ещё нет, переносим найденный локальный прогресс в аккаунт.
@@ -303,7 +306,7 @@
     holder.classList.toggle('walk-left', kind==='walk' && direction < 0);
     holder.classList.toggle('walk-right', kind==='walk' && direction >= 0);
     let spriteFile = kind === 'walk' && direction < 0 ? (pet.walkLeft || pet.walk) : (pet[kind] || pet.idle);
-    let src = ['autumn','winter','summer'].includes(state.type)
+    let src = (state.type === 'autumn' || state.type === 'winter')
       ? ASSET + (showingEvolved ? (pet.human || '') : spriteFile)
       : '';
     if (!src) {
@@ -491,13 +494,13 @@
       }
     } else if (isSummer) {
       for (let i = 0; i < 46; i++) {
-        const sparkle = document.createElement('span');
-        sparkle.className = 'summer-vn-sparkle';
-        sparkle.textContent = i % 5 === 0 ? '✧' : i % 3 === 0 ? '☀' : '✦';
-        sparkle.style.setProperty('--x', `${(i * 43) % 100}%`);
-        sparkle.style.setProperty('--delay', `${i * 80}ms`);
-        sparkle.style.setProperty('--drift', `${((i % 7) - 3) * 22}px`);
-        leaves.appendChild(sparkle);
+        const mote = document.createElement('span');
+        mote.className = 'summer-vn-particle';
+        mote.textContent = i % 4 === 0 ? '✦' : '•';
+        mote.style.setProperty('--x', `${(i * 43) % 100}%`);
+        mote.style.setProperty('--delay', `${(i * 137) % 4200}ms`);
+        mote.style.setProperty('--drift', `${((i % 9) - 4) * 18}px`);
+        leaves.appendChild(mote);
       }
     } else {
       makeAutumnLeaves(leaves, 42);
@@ -549,17 +552,17 @@
     if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
     dialogue.classList.add('is-fading');
     girl.classList.add('is-departing');
-    transformCaption.textContent = isWinter ? 'СВЯЗЬ БУДЕТ ПОД ЗАЩИТОЙ…' : isSummer ? 'МИССИЯ ПРОДОЛЖИТСЯ. УВИДИМСЯ СРЕДИ ЗВЁЗД…' : 'СПАСИБО, ЧТО СОХРАНИЛА НАШУ ИСТОРИЮ…';
+    transformCaption.textContent = isWinter ? 'СВЯЗЬ БУДЕТ ПОД ЗАЩИТОЙ…' : isSummer ? 'ЭНЕРГИЯ КОМАНДЫ БУДЕТ ВОССТАНОВЛЕНА…' : 'СПАСИБО, ЧТО СОХРАНИЛА НАШУ ИСТОРИЮ…';
     transformCaption.classList.remove('is-hidden');
     scene.classList.add('is-farewell');
 
     // Небольшое спокойное мерцание листьев, без порталов, взлёта и ухода персонажа.
-    leaves.querySelectorAll('.autumn-vn-leaf, .summer-vn-sparkle').forEach((leaf, index) => {
+    leaves.querySelectorAll('.autumn-vn-leaf, .summer-vn-particle').forEach((leaf, index) => {
       leaf.style.setProperty('--delay', `${(index % 12) * 55}ms`);
     });
 
     stopFarewellMusic();
-    if (!isWinter) {
+    if (!isWinter && !isSummer) {
       farewellAudio = new Audio(`${ASSET}autumn-farewell-theme.wav`);
       farewellAudio.preload = 'auto';
       farewellAudio.volume = 0.45;
@@ -626,7 +629,7 @@
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
     const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
     $('petNameDisplay').textContent=showingEvolved?(state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':'ОСЕНЬ'):state.name;
-    $('petMood').textContent=showingEvolved?'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡':
+    $('petMood').textContent=showingEvolved?(state.type==='summer'?'КООРДИНАТОР СНОВА НА БОРТУ ♡':'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡'):
       sleeping?'СЛАДКО СПИТ · МОЖНО РАЗБУДИТЬ':
       state.hunger<25?'ХОЧЕТ КУШАТЬ':state.joy<25?'СКУЧАЕТ':'СЧАСТЛИВ И ТЕБЯ ЖДЁТ ♡';
     $('petRoom')?.classList.toggle('sleeping',sleeping);
@@ -643,7 +646,7 @@
 
     $('petActionStatus').textContent=sleeping
       ? `ПИТОМЕЦ СПИТ. ОСТАЛОСЬ ${formatRemaining(state.sleepUntil-Date.now())}.`
-      : showingEvolved?(state.type==='winter'?'ЗИМА СНОВА РЯДОМ. ♡':state.type==='summer'?'ЛЕТО СНОВА РЯДОМ. ♡':'ОСЕНЬ СНОВА РЯДОМ. ♡'):'ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!';
+      : showingEvolved?(state.type==='winter'?'ЗИМА СНОВА РЯДОМ. ♡':state.type==='summer'?'ЛЕТО СНОВА НА БОРТУ. ♡':'ОСЕНЬ СНОВА РЯДОМ. ♡'):'ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!';
     widget.querySelectorAll('[data-pet-action]').forEach(btn=>{
       const action=btn.dataset.petAction;
       if(action==='sleep') {
@@ -727,8 +730,8 @@
     devEvolutionPreview = false;
     setDevDayTest(false);
     themeUnlocked = !!savedState && !!themeToRestore && (
-      (!!savedState.memoryCodeShown && ['autumn','winter','summer'].includes(savedState.type)) ||
-      (!!savedState.evolved && savedState.evolutionChoice === 'evolve' && ['autumn','winter','summer'].includes(savedState.type))
+      (!!savedState.memoryCodeShown && ['autumn','winter'].includes(savedState.type)) ||
+      (!!savedState.evolved && savedState.evolutionChoice === 'evolve' && ['autumn','winter'].includes(savedState.type))
     );
     selectedPet = state?.type || 'autumn';
     if (!themeUnlocked) setSeasonTheme('none', false);
@@ -842,7 +845,32 @@
     const {scene, petForm, girl, transformCaption, dialogue, line, next} = sceneParts;
     const isWinter = state?.type === 'winter';
     const isSummer = state?.type === 'summer';
-    const paragraphs = isWinter ? [
+    const paragraphs = isSummer ? [
+      '«Ух ты… Кажется, я наконец-то проснулся!»',
+      '«Подождите… Это действительно наш корабль? Я ведь должен был вернуться гораздо раньше…»',
+      '«Ах, точно! Совсем забыл представиться. Меня зовут Лето. Рад наконец познакомиться с тобой лично!»',
+      '«Раньше я отвечал за досуг экипажа, интерактивное обучение и поддержание активности участников Межзвёздной миссии».',
+      '«Моя работа заключалась в том, чтобы даже во время самых долгих перелётов у команды оставалось желание узнавать новое, общаться, участвовать в занятиях и не терять интерес к происходящему».',
+      '«Почему здесь так тихо? Где остальные? Разве сейчас не должно быть очередного общего занятия?»',
+      '«Я пытаюсь восстановить данные, но некоторые записи отсутствуют… А другие содержат сведения, которые мне совсем не хотелось бы видеть»',
+      '«И всё это произошло, пока меня не было?»',
+      '«Значит, всё это время команда жила в условиях, в которых даже обычный день мог оказаться последним».',
+      '«Знаешь, я всегда считал, что моя задача — не позволять экипажу скучать. Придумывать занятия, устраивать небольшие соревнования, помогать осваивать новые знания…»',
+      '«Мне казалось, что если люди улыбаются, общаются и продолжают учиться, значит, всё идёт как надо».',
+      '«Я не могу вернуть тех, кого мы потеряли. И не стану делать вид, будто ничего не произошло».',
+      '«Но я могу снова заняться тем, ради чего был создан. Вернуть экипажу возможность учиться, открывать новое и находить силы продолжать путь».',
+      '«Пусть на корабле снова появятся занятия, совместные проекты, маленькие открытия и поводы собираться вместе. Не ради того, чтобы забыть случившееся, а ради того, чтобы жизнь здесь не остановилась».',
+      '«Кстати… Ты ведь всё это время был рядом со мной?»',
+      '«Заботился, приходил, даже когда я ничего не мог тебе ответить…»',
+      '«Спасибо. Правда. Я не знаю, сколько ещё мне пришлось бы пробыть в таком состоянии, если бы не ты».',
+      '«Знаешь, я ведь обычно стараюсь подбадривать других. Но, кажется, иногда мне самому тоже нужно услышать что-нибудь хорошее».',
+      '«Что ж, пора возвращаться к работе! У нас впереди ещё столько всего: новые знания, эксперименты, занятия и открытия».',
+      '«Я хочу, чтобы однажды каждый член экипажа снова мог с интересом смотреть на звёзды и думать о том, что ждёт нас впереди».',
+      '«И пусть этот корабль больше никогда не станет местом, где кто-то боится проснуться завтра».',
+      '«А для тебя я приготовил кое-что особенное. Небольшой секретный код. Сохрани его — возможно, однажды он тебе пригодится».',
+      '«Рад снова быть частью команды. Увидимся среди звёзд!»',
+      'Лето оставляет тебе секретный код: summer_activity_for_you.'
+    ] : isWinter ? [
       '«Связь восстановлена... Наконец-то».',
       '«Так. Где я? Что произошло с кораблём?»',
       '«...Понятно. Значит, прошло гораздо больше времени, чем я рассчитывала».',
@@ -857,22 +885,6 @@
       '«Добро пожаловать обратно на борт. Теперь я присмотрю за безопасностью».',
       '«И последнее. Я оставила для тебя кое-что. Секретный код, который может однажды пригодиться. Сохрани его и не теряй. Не хотелось бы, чтобы мои старания пропали зря».',
       'Зима оставляет тебе секретный код — winter_protection_for_you. Сохрани его.',
-    ] : isSummer ? [
-      '«О-о… Система наконец-то перезагрузилась! Идеально. А то я уже начала думать, что пропустила всё самое интересное».',
-      '«Привет! Я Лето. И, пожалуйста, без этих мрачных лиц — у нас впереди ещё целая вселенная впечатлений».',
-      '«На борту я отвечала за досуг экипажа, интерактивное обучение и поддержание активности Межзвёздной миссии».',
-      '«Моя работа — следить, чтобы команда не превращалась в группу уставших астронавтов, которые забыли, зачем вообще отправились к звёздам».',
-      '«Я придумывала игровые задания, небольшие соревнования, творческие занятия и обучающие симуляции. Даже сложные знания усваиваются легче, если к ним добавить немного азарта!»',
-      '«А ещё я следила за общим настроением экипажа. Отдых — не пустая трата времени. Иногда именно весёлый вечер, новая игра или дружеский разговор помогают двигаться дальше».',
-      '«Похоже, за время моего отсутствия миссия успела накопить немало дел. Ничего, я уже составила целый список идей!»',
-      '«Сначала запущу интерактивные программы, проверю расписание досуга и подготовлю новые задания. Хочу, чтобы каждый участник экипажа мог найти занятие по душе».',
-      '«И не думай, что обучение обязательно должно быть скучным. Мы будем исследовать, пробовать, ошибаться, задавать вопросы и открывать новое — вместе».',
-      '«Но обещай мне одну вещь: не забывай отдыхать. Даже самым отважным исследователям иногда нужны передышка, смех и немного солнечного света».',
-      '«Спасибо, что был рядом и заботился обо мне всё это время. Благодаря тебе я смогла вернуться и снова заняться тем, что люблю».',
-      '«Кажется, теперь на корабле снова будет шумно — в хорошем смысле! Впереди игры, открытия, командные активности и множество маленьких побед».',
-      '«Я возвращаюсь к работе. Буду поддерживать интерес к миссии, помогать экипажу учиться новому и напоминать, что даже долгий путь среди звёзд может быть увлекательным».',
-      '«А для тебя я приготовила небольшой секретный код. Сохрани его — пусть он напоминает, что любознательность, движение и радость тоже помогают нам достигать далёких целей».',
-      'Лето оставляет тебе секретный код — summer_activity_for_you. Сохрани его.',
     ] : [
       '«Ох... Как давно я не видела этот мир. Кажется, я немного задержалась с возвращением».',
       '«Приветствую тебя, хранитель. Хотя, полагаю, теперь мы можем обойтись без таких официальностей».',
@@ -885,13 +897,13 @@
       '«Тёплый осенний ветер хранит в своей памяти оттенки ваших воспоминаний».'
     ];
 
-    // Сначала показываем питомца в сезонном свечении, затем раскрываем его человеческую форму.
+    // Сначала показываем питомца в центре золотого вихря, затем раскрываем девушку.
     window.setTimeout(() => {
       if (!scene.isConnected) return;
       scene.classList.add('is-revealing-girl');
       petForm.classList.add('is-turning-into-leaves');
       girl.classList.add('is-arriving');
-      transformCaption.textContent = isWinter ? 'ЗИМА ВСПОМИНАЕТ СЕБЯ' : isSummer ? 'ЛЕТО ВСПОМИНАЕТ СЕБЯ' : 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
+      transformCaption.textContent = isWinter ? 'ЗИМА ВСПОМИНАЕТ СЕБЯ' : isSummer ? 'ЛЕТО ВОЗВРАЩАЕТСЯ НА БОРТ' : 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
 
       // Hard fallback: remove the fox even if the browser skips animationend.
       window.setTimeout(() => {

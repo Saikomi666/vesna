@@ -6456,3 +6456,89 @@ body:not(.autumn-world):not(.winter-world) .social-dialog-button,
 body:not(.autumn-world):not(.winter-world) .private-message.mine {
   background-color: #fff3f8 !important;
 }
+
+/* ==========================================================
+   SUMMER WORLD — persistent green and sunny-yellow palette
+========================================================== */
+html.summer-world, body.summer-world {
+  --lime: #8ebd42;
+  --blue: #f2e98a;
+  --summer-accent: #477b2b;
+  --soft-pink: #f5f8dc;
+  --soft-lime: #e5efb9;
+  --lime-mid: #b6d66b;
+  --lime-shadow: #426d27;
+  background: #eaf1c9;
+  color: #29451f;
+}
+body.summer-world .topbar,
+body.summer-world .nav,
+body.summer-world .percent,
+body.summer-world .paint-title,
+body.summer-world .profile,
+body.summer-world .top-logout,
+body.summer-world .nav button.active {
+  background-color: #8ebd42 !important;
+  color: #203b19 !important;
+}
+body.summer-world .left,
+body.summer-world .right,
+body.summer-world .main,
+body.summer-world .lower,
+body.summer-world .paint,
+body.summer-world .paint-main,
+body.summer-world .paint-tools,
+body.summer-world .toolbar,
+body.summer-world .tool-box,
+body.summer-world .article-card,
+body.summer-world .news-card,
+body.summer-world .section-card {
+  background-color: #f5f8dc !important;
+}
+body.summer-world .nav button,
+body.summer-world button.profile,
+body.summer-world .paint-title,
+body.summer-world .paint-window,
+body.summer-world .pet-widget,
+body.summer-world .article-card,
+body.summer-world .news-card {
+  border-color: #477b2b !important;
+}
+body.summer-world .nav button:not(.active),
+body.summer-world .paint button:not(.colors button),
+body.summer-world .toolbar button {
+  background-color: #e5efb9 !important;
+  color: #29451f !important;
+}
+body.summer-world .nav button:hover,
+body.summer-world .toolbar button:hover,
+body.summer-world .toolbar button.active {
+  background-color: #b6d66b !important;
+}
+body.summer-world .hero { background-color: #fffef0; }
+body.summer-world .grid-pattern { opacity: .16; filter: sepia(.35) saturate(1.3) hue-rotate(25deg); }
+body.summer-world .pet-widget { background: #f5f8dc !important; color: #29451f !important; }
+body.summer-world .pet-screen,
+body.summer-world .pet-room { background-color: #e5efb9 !important; }
+body.summer-world .pet-name,
+body.summer-world .pet-stat,
+body.summer-world .pet-setup-title { color: #426d27 !important; }
+body.summer-world .pet-mood,
+body.summer-world .pet-age,
+body.summer-world .pet-action-status,
+body.summer-world .pet-visit { color: #648d32 !important; }
+body.summer-world .pet-meter { border-color: #6f9d35 !important; background: #fffef0 !important; }
+body.summer-world .pet-meter i { background: #8ebd42 !important; }
+body.summer-world .pet-stat:nth-child(2) .pet-meter i { background: #e5ca45 !important; }
+body.summer-world .pet-stat:nth-child(3) .pet-meter i { background: #b6d66b !important; }
+body.summer-world .pet-choice { background: #f5f8dc !important; border-color: #6f9d35 !important; box-shadow: 2px 2px 0 #b6d66b !important; }
+body.summer-world .pet-choice.selected { background: #e5efb9 !important; outline-color: #8ebd42 !important; }
+body.summer-world .pet-main-button,
+body.summer-world .pet-reset-button,
+body.summer-world .pet-story button {
+  background: #b6d66b !important; color: #29451f !important;
+  border-color: #477b2b !important; box-shadow: 2px 2px 0 #8ebd42 !important;
+}
+body.summer-world .pet-reset-button { background: #fffef0 !important; }
+body.summer-world .pet-story { background: #f5f8dc !important; border-color: #8ebd42 !important; color: #29451f !important; }
+body.summer-world .percent { color: #fffef0 !important; text-shadow: 2px 2px #426d27 !important; }
