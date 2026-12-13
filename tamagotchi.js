@@ -28,6 +28,7 @@
   let devAgeOverride = null;
   let devEvolutionPreview = false;
   let devThemeBeforeTest = null;
+  let devStateBeforeTest = null;
   let farewellAudio = null;
   let farewellFadeTimer = null;
 
@@ -77,23 +78,34 @@
   function getDevThemeKey(userId = null) {
     return `nh_tamagotchi_day75_theme_before_${userId || 'guest'}_v1`;
   }
+  function getDevSnapshotKey(userId = null) {
+    return `nh_tamagotchi_day75_snapshot_${userId || 'guest'}_v1`;
+  }
   function setDevDayTest(enabled, themeBeforeTest = themeUnlocked) {
     try {
       if (enabled) {
-        localStorage.setItem(getDevTestKey(activeUserId), '1');
+        const savedState = state ? JSON.parse(JSON.stringify(state)) : null;
+        const testSnapshot = {state:savedState, themeUnlocked:!!themeBeforeTest};
+        localStorage.setItem(getDevSnapshotKey(activeUserId), JSON.stringify(testSnapshot));
         localStorage.setItem(getDevThemeKey(activeUserId), themeBeforeTest ? '1' : '0');
+        localStorage.setItem(getDevTestKey(activeUserId), '1');
         devThemeBeforeTest = !!themeBeforeTest;
+        devStateBeforeTest = savedState;
       } else {
         localStorage.removeItem(getDevTestKey(activeUserId));
         localStorage.removeItem(getDevThemeKey(activeUserId));
+        localStorage.removeItem(getDevSnapshotKey(activeUserId));
         devThemeBeforeTest = null;
+        devStateBeforeTest = null;
       }
+      return true;
     } catch (e) {
       console.warn('Не удалось сохранить режим проверки дня 75:', e);
+      return false;
     }
   }
 
-  function saveState() {
+  function saveState({localOnly = devAgeOverride === 75} = {}) {
     const snapshot = state ? JSON.parse(JSON.stringify(state)) : null;
     try {
       if (snapshot) localStorage.setItem(storageKey, JSON.stringify(snapshot));
@@ -105,7 +117,7 @@
     }
 
     // Облачное сохранение выполняется только после загрузки состояния именно этого аккаунта.
-    if (!activeUserId || !cloudReady ||
+    if (localOnly || !activeUserId || !cloudReady ||
         typeof currentUser === 'undefined' || currentUser?.id !== activeUserId ||
         typeof supabaseClient === 'undefined') return;
 
@@ -141,6 +153,21 @@
       devThemeBeforeTest = devAgeOverride === 75
         ? (savedThemeBeforeTest === null ? themeUnlocked : savedThemeBeforeTest === '1')
         : null;
+      let savedDevSnapshot = null;
+      const savedDevSnapshotText = localStorage.getItem(getDevSnapshotKey(userId));
+      if (savedDevSnapshotText) {
+        try {
+          savedDevSnapshot = JSON.parse(savedDevSnapshotText);
+        } catch (error) {
+          console.warn('Не удалось прочитать сохранение теста дня 75:', error);
+        }
+      }
+      devStateBeforeTest = devAgeOverride === 75 && savedDevSnapshot?.state && typeof savedDevSnapshot.state === 'object'
+        ? savedDevSnapshot.state
+        : null;
+      if (devAgeOverride === 75 && typeof savedDevSnapshot?.themeUnlocked === 'boolean') {
+        devThemeBeforeTest = savedDevSnapshot.themeUnlocked;
+      }
       localState = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (localState?.memoryCodeShown) themeUnlocked = true;
       // Однократный перенос старой локальной версии для этого же пользователя.
@@ -170,7 +197,9 @@
         if (data) {
           // Даже пустая запись в облаке считается актуальной: сброс на другом устройстве не воскресит старого питомца.
           const cloudState = data.state || null;
-          loadedState = localState?.memoryCodeShown && !cloudState?.memoryCodeShown
+          loadedState = devAgeOverride === 75 && localState
+            ? localState
+            : localState?.memoryCodeShown && !cloudState?.memoryCodeShown
             ? localState
             : cloudState;
           themeUnlocked = themeUnlocked || !!data.theme_unlocked || !!data.state?.memoryCodeShown;
@@ -192,11 +221,14 @@
     if (state) {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch(_) {}
     }
-    if (state?.memoryCodeShown) {
+    if (state?.memoryCodeShown && devAgeOverride !== 75) {
       themeUnlocked = true;
       devAgeOverride = null;
       devEvolutionPreview = false;
       setDevDayTest(false);
+    } else if (state?.memoryCodeShown) {
+      themeUnlocked = true;
+      devEvolutionPreview = false;
     }
     setAutumnTheme(themeUnlocked || devAgeOverride === 75);
     render();
@@ -306,6 +338,11 @@
     $('petActions').hidden = false;
     const actions = $('petActions');
     actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton').forEach(el => { el.hidden = true; });
+    const devExitButton = $('petDevDayButton');
+    if (devExitButton && devAgeOverride === 75) {
+      devExitButton.hidden = false;
+      devExitButton.textContent = 'ВЫЙТИ ИЗ ТЕСТА 75 ДНЯ';
+    }
     $('petStory').hidden = false;
     $('petStory').classList.add('pet-memory-code');
     $('petStory').textContent = 'Autumn_memory_for_you';
@@ -321,8 +358,6 @@
         state.evolutionChoice = 'evolve';
         state.sleepUntil = null;
         devEvolutionPreview = false;
-        devAgeOverride = null;
-        setDevDayTest(false);
       }
       themeUnlocked = true;
       state.memoryCodeShown = true;
@@ -388,6 +423,14 @@
     dialogue.append(name, line, next);
 
     scene.append(glow, leaves, petForm, girl, transformCaption, dialogue);
+    if (devAgeOverride === 75) {
+      const exitTest = document.createElement('button');
+      exitTest.className = 'autumn-vn-exit-test';
+      exitTest.type = 'button';
+      exitTest.textContent = 'ВЫЙТИ ИЗ ТЕСТА 75 ДНЯ';
+      exitTest.addEventListener('click', exitDevDayTest);
+      scene.appendChild(exitTest);
+    }
     document.body.appendChild(scene);
     return {scene, leaves, petForm, girl, transformCaption, dialogue, line, next};
   }
@@ -420,6 +463,7 @@
     }
 
     window.setTimeout(() => {
+      if (!scene.isConnected) return;
       scene.classList.add('is-dissolving');
       const startedAt = Date.now();
       const initialVolume = farewellAudio?.volume ?? 0;
@@ -438,6 +482,7 @@
         }
       }, 70);
       window.setTimeout(() => {
+        if (!scene.isConnected) return;
         scene.remove();
         showMemoryCode();
       }, 1900);
@@ -526,8 +571,7 @@
     },duration);
   }
 
-  // Кнопка разработчика нужна только для локальной проверки финального дня.
-  // Она временно подменяет отображаемый возраст и не записывает его в localStorage.
+  // Тестовый возраст отделён от даты рождения и отменяется без потери прогресса.
   const devButton = document.createElement('button');
   devButton.type = 'button';
   devButton.id = 'petDevDayButton';
@@ -543,24 +587,49 @@
     $('petScreen').hidden = false;
     $('petActions').hidden = false;
     $('petActions').querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
+    const exitButton = $('petDevDayButton');
+    if (exitButton) exitButton.hidden = false;
+  }
+  function exitDevDayTest() {
+    if (devAgeOverride !== 75 && !devEvolutionPreview) return;
+    stopFarewellMusic();
+    stopRoam();
+    if (animationTimer) { clearTimeout(animationTimer); animationTimer = null; }
+
+    const savedState = devStateBeforeTest;
+    const themeToRestore = devThemeBeforeTest ?? false;
+    if (savedState) {
+      state = JSON.parse(JSON.stringify(savedState));
+    } else if (state) {
+      state.memoryCodeShown = false;
+      state.evolved = false;
+      state.evolutionChoice = null;
+      state.sleepUntil = null;
+    }
+
+    devAgeOverride = null;
+    devEvolutionPreview = false;
+    setDevDayTest(false);
+    themeUnlocked = themeToRestore;
+    selectedPet = state?.type || 'autumn';
+    setAutumnTheme(themeUnlocked);
+    restorePetWidgetAfterDevTest();
+    widget.querySelectorAll('.pet-choice').forEach(item => item.classList.toggle('selected', item.dataset.pet === selectedPet));
+    render();
+    saveState();
+    $('petActionStatus').textContent = 'ТЕСТ ЗАВЕРШЁН. НАСТОЯЩИЙ ПРОГРЕСС ВОССТАНОВЛЕН.';
   }
   devButton.addEventListener('click', () => {
     if (!state) return;
     if (devAgeOverride !== null || devEvolutionPreview) {
-      devAgeOverride = null;
-      const themeToRestore = devThemeBeforeTest ?? themeUnlocked;
-      setDevDayTest(false);
-      devEvolutionPreview = false;
-      themeUnlocked = themeToRestore;
-      setAutumnTheme(themeUnlocked);
-      restorePetWidgetAfterDevTest();
-      render();
-      saveState();
-      $('petActionStatus').textContent = 'ТЕСТ ЗАВЕРШЁН. НАСТОЯЩИЙ ПРОГРЕСС ВОССТАНОВЛЕН.';
+      exitDevDayTest();
+      return;
+    }
+    if (!setDevDayTest(true, themeUnlocked)) {
+      $('petActionStatus').textContent = 'НЕ УДАЛОСЬ СОХРАНИТЬ ТЕСТ. ОСВОБОДИ МЕСТО В БРАУЗЕРЕ И ПОПРОБУЙ СНОВА.';
       return;
     }
     devAgeOverride = 75;
-    setDevDayTest(true, themeUnlocked);
     setAutumnTheme(true);
     restorePetWidgetAfterDevTest();
     render();
@@ -661,6 +730,7 @@
 
     // Сначала показываем питомца в центре золотого вихря, затем раскрываем девушку.
     window.setTimeout(() => {
+      if (!scene.isConnected) return;
       scene.classList.add('is-revealing-girl');
       petForm.classList.add('is-turning-into-leaves');
       girl.classList.add('is-arriving');
@@ -682,6 +752,7 @@
     };
 
     window.setTimeout(() => {
+      if (!scene.isConnected) return;
       transformCaption.classList.add('is-hidden');
       dialogue.hidden = false;
       scene.classList.remove('is-transforming');
