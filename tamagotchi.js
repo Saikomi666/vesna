@@ -332,6 +332,19 @@
     const today=localDate();
     const previous=state.lastVisitDay || localDate(new Date(state.createdAt));
     const elapsed=Math.max(0,dayNumber(today)-dayNumber(previous));
+    if (elapsed >= 3 && !state.evolved) {
+      stopFarewellMusic();
+      stopRoam();
+      if (animationTimer) {
+        clearTimeout(animationTimer);
+        animationTimer = null;
+      }
+      state = null;
+      themeUnlocked = false;
+      setSeasonTheme('none', false);
+      saveState();
+      return false;
+    }
     if (elapsed>0) {
       state.hunger=clamp(state.hunger-elapsed*13);
       state.joy=clamp(state.joy-elapsed*10);
@@ -344,6 +357,7 @@
       state.sleepUntil=null;
       saveState();
     }
+    return true;
   }
 
   function stopFarewellMusic() {
@@ -583,6 +597,16 @@
     }
     if (state.memoryCodeShown && !devEvolutionPreview) { showMemoryCode(); return; }
     if (devAgeOverride === null && !devEvolutionPreview) updateDecay();
+    if (!state) {
+      setup.hidden=false; actions.hidden=true; stats.hidden=true;
+      $('petSprite').innerHTML=`<span class="pet-fallback-sprite">${PETS[selectedPet].egg}</span>`;
+      $('petNameDisplay').textContent='ЖДЁТ ТЕБЯ';
+      $('petMood').textContent='ПИТОМЕЦ УШЁЛ · НАЧНИ НОВУЮ ИСТОРИЮ';
+      $('petRoom')?.classList.remove('sleeping');
+      $('petSleepOverlay').hidden=true;
+      widget.classList.remove('has-story','memory-reveal','autumn-story-active');
+      return;
+    }
     const sleeping=isSleeping();
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
     const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
@@ -733,11 +757,15 @@
     if(action==='sleep') {
       if(isSleeping()) {
         state.sleepUntil=null;
+      state.lastVisitDay=localDate();
+      state.lastVisit=localDate();
         saveState(); render();
         $('petActionStatus').textContent='ПИТОМЕЦ ПРОСНУЛСЯ! ДОБРОЕ УТРО ♡';
         startRoam();
       } else {
         state.sleepUntil=Date.now()+SLEEP_MS;
+      state.lastVisitDay=localDate();
+      state.lastVisit=localDate();
         saveState(); render();
         $('petActionStatus').textContent='СПОКОЙНОЙ НОЧИ! ПИТОМЕЦ БУДЕТ СПАТЬ 8 ЧАСОВ.';
       }
