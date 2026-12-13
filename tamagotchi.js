@@ -449,7 +449,8 @@
     $('petEvolution').hidden=showingEvolved||age<75;
     $('petKeepButton').hidden=showingEvolved;
     $('petEvolveButton').hidden=showingEvolved;
-    $('petVisit').hidden=showingEvolved||sleeping||Math.floor(Date.now()/86400000)%4!==0;
+    const visit = $('petVisit');
+    if (visit) visit.hidden=showingEvolved||sleeping||Math.floor(Date.now()/86400000)%4!==0;
     if(state.evolved) $('petResetButton').textContent='НАЧАТЬ НОВУЮ ИСТОРИЮ';
     const devButton = $('petDevDayButton');
     if (devButton) {
