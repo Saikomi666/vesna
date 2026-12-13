@@ -24,7 +24,7 @@
   let animationTimer = null;
   let roamTimer = null;
   let walkDirection = 1;
-  // Временный режим разработчика: не меняет дату создания и сохранённый прогресс.
+  // Режим проверки сохраняется отдельно и не меняет игровой возраст.
   let devAgeOverride = null;
   let devEvolutionPreview = false;
   let farewellAudio = null;
@@ -70,6 +70,17 @@
   function getThemeKey(userId = null) {
     return `nh_autumn_theme_${userId || 'guest'}_v1`;
   }
+  function getDevTestKey(userId = null) {
+    return `nh_tamagotchi_day75_test_${userId || 'guest'}_v1`;
+  }
+  function setDevDayTest(enabled) {
+    try {
+      if (enabled) localStorage.setItem(getDevTestKey(activeUserId), '1');
+      else localStorage.removeItem(getDevTestKey(activeUserId));
+    } catch (e) {
+      console.warn('Не удалось сохранить режим проверки дня 75:', e);
+    }
+  }
 
   function saveState() {
     const snapshot = state ? JSON.parse(JSON.stringify(state)) : null;
@@ -112,6 +123,7 @@
     let localState = null;
     try {
       themeUnlocked = localStorage.getItem(getThemeKey(userId)) === '1';
+      devAgeOverride = localStorage.getItem(getDevTestKey(userId)) === '1' ? 75 : null;
       localState = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (localState?.memoryCodeShown) themeUnlocked = true;
       // Однократный перенос старой локальной версии для этого же пользователя.
@@ -141,7 +153,7 @@
         if (data) {
           // Даже пустая запись в облаке считается актуальной: сброс на другом устройстве не воскресит старого питомца.
           loadedState = data.state || null;
-          themeUnlocked = !!data.theme_unlocked || !!data.state?.memoryCodeShown;
+          themeUnlocked = themeUnlocked || !!data.theme_unlocked || !!data.state?.memoryCodeShown;
         } else if (localState) {
           // Если облачной записи ещё нет, переносим найденный локальный прогресс в аккаунт.
           loadedState = localState;
@@ -160,7 +172,7 @@
       try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch(_) {}
     }
     if (state?.memoryCodeShown) themeUnlocked = true;
-    setAutumnTheme(themeUnlocked);
+    setAutumnTheme(themeUnlocked || devAgeOverride === 75);
     render();
 
     if (userId && cloudReady && (localState || themeUnlocked)) {
@@ -226,6 +238,7 @@
     if (!name) return;
     const now=new Date().toISOString();
     devAgeOverride=null;
+    setDevDayTest(false);
     state={type:selectedPet,name,createdAt:now,lastVisit:localDate(),lastAction:{},
       hunger:82,joy:82,care:82,totalCareDays:1,lastVisitDay:localDate(),
       evolutionChoice:null,evolved:false,sleepUntil:null};
@@ -428,6 +441,11 @@
     $('petJoyBar').style.width=`${clamp(state.joy)}%`;
     $('petCareBar').style.width=`${clamp(state.care)}%`;
     const age=petAge();
+    if (devAgeOverride === null && age >= 75 && !themeUnlocked) {
+      themeUnlocked = true;
+      setAutumnTheme(true);
+      saveState();
+    }
     $('petAge').textContent=showingEvolved?'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡':age>=75?'ДЕНЬ 75 · ВЫБОР':`ДЕНЬ ${age} / 75`;
 
     $('petActionStatus').textContent=sleeping
@@ -496,6 +514,7 @@
     if (!state) return;
     if (devAgeOverride !== null || devEvolutionPreview) {
       devAgeOverride = null;
+      setDevDayTest(false);
       devEvolutionPreview = false;
       setAutumnTheme(themeUnlocked);
       restorePetWidgetAfterDevTest();
@@ -504,6 +523,8 @@
       return;
     }
     devAgeOverride = 75;
+    setDevDayTest(true);
+    setAutumnTheme(true);
     restorePetWidgetAfterDevTest();
     render();
     $('petActionStatus').textContent = 'ТЕСТ: ДЕНЬ 75. ПРОГРЕСС НЕ ИЗМЕНЁН.';
@@ -644,7 +665,7 @@
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopFarewellMusic(); stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(themeUnlocked); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; devEvolutionPreview=false; setDevDayTest(false); setAutumnTheme(themeUnlocked); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
