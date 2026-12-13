@@ -306,7 +306,7 @@
     holder.classList.toggle('walk-left', kind==='walk' && direction < 0);
     holder.classList.toggle('walk-right', kind==='walk' && direction >= 0);
     let spriteFile = kind === 'walk' && direction < 0 ? (pet.walkLeft || pet.walk) : (pet[kind] || pet.idle);
-    let src = (state.type === 'autumn' || state.type === 'winter')
+    let src = (['autumn','winter','summer'].includes(state.type))
       ? ASSET + (showingEvolved ? (pet.human || '') : spriteFile)
       : '';
     if (!src) {
