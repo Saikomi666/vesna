@@ -6240,10 +6240,10 @@ html.autumn-world body .colors button:hover {
   inset: 8px 5px 5px 16px !important;
   opacity: 1 !important;
   filter: none !important;
-  background-color: #fff !important;
+  background-color: #80a8d7 !important;
   background-image:
-    repeating-linear-gradient(90deg, #80a8d7 0 14px, transparent 14px 24px),
-    repeating-linear-gradient(0deg, #80a8d7 0 14px, transparent 14px 24px) !important;
+    repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(0deg, #fff 0 10px, transparent 10px 24px) !important;
   background-size: 24px 24px !important;
   background-position: 0 0 !important;
   background-repeat: repeat !important;
