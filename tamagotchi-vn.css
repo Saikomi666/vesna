@@ -99,3 +99,223 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* ==========================================================
+   WINTER WORLD — persistent blue / ice / white palette
+========================================================== */
+html.winter-world,
+body.winter-world {
+  --lime: #8fc9ed !important;
+  --blue: #dceefa !important;
+  --soft-pink: #f5fbff !important;
+  --soft-lime: #c8e7f8 !important;
+  --lime-mid: #a9d8f1 !important;
+  --lime-shadow: #477fa6 !important;
+  background: #dceefa !important;
+  color: #17364b !important;
+}
+body.winter-world { background: #dceefa !important; color: #17364b !important; }
+body.winter-world .topbar,
+body.winter-world .nav,
+body.winter-world .percent,
+body.winter-world .paint-title,
+body.winter-world .profile,
+body.winter-world .top-logout,
+body.winter-world .nav button.active {
+  background-color: #8fc9ed !important;
+  border-color: #315d7b !important;
+}
+body.winter-world .layout,
+body.winter-world .left,
+body.winter-world .right,
+body.winter-world .main,
+body.winter-world .lower,
+body.winter-world .articles,
+body.winter-world .article,
+body.winter-world .paint,
+body.winter-world .paint-main,
+body.winter-world .paint-tools,
+body.winter-world .toolbar,
+body.winter-world .tool-box,
+body.winter-world .article-card,
+body.winter-world .news-card,
+body.winter-world .section-card {
+  background-color: #f5fbff !important;
+  color: #17364b !important;
+}
+body.winter-world .nav button,
+body.winter-world button.profile,
+body.winter-world .paint-title,
+body.winter-world .paint-window,
+body.winter-world .pet-widget,
+body.winter-world .article-card,
+body.winter-world .news-card,
+body.winter-world .article,
+body.winter-world .section-card {
+  border-color: #315d7b !important;
+}
+body.winter-world .nav button:not(.active),
+body.winter-world .paint button:not(.colors button),
+body.winter-world .toolbar button {
+  background-color: #dceefa !important;
+  color: #17364b !important;
+}
+body.winter-world .hero { background: #fff !important; border-color: #8fc9ed !important; }
+body.winter-world .grid-pattern {
+  background-color: #a9d8f1 !important;
+  opacity: .28 !important;
+  filter: none !important;
+}
+body.winter-world .our-tide,
+body.winter-world .hero h1 {
+  color: #5799c2 !important;
+  text-shadow: 2px 2px #dceefa, 4px 4px #b4dcef !important;
+}
+body.winter-world .profile,
+body.winter-world .top-logout,
+body.winter-world .nav button,
+body.winter-world .article button,
+body.winter-world .pet-main-button,
+body.winter-world .pet-reset-button {
+  background: #dceefa !important;
+  color: #17364b !important;
+  border-color: #315d7b !important;
+  box-shadow: inset 0 0 0 2px #fff, 3px 3px 0 #83b8d8 !important;
+  text-shadow: none !important;
+}
+body.winter-world .nav button.active,
+body.winter-world .article button:hover,
+body.winter-world .profile:hover {
+  background: #8fc9ed !important;
+  color: #102b3d !important;
+}
+body.winter-world .paint,
+body.winter-world .paint-main,
+body.winter-world .paint-tools,
+body.winter-world .toolbar,
+body.winter-world .tool-box,
+body.winter-world .paint-status,
+body.winter-world .colors {
+  background-color: #dceefa !important;
+  border-color: #83b8d8 !important;
+}
+body.winter-world .paint-title {
+  background: #8fc9ed !important;
+  color: #17364b !important;
+  border-color: #315d7b !important;
+}
+body.winter-world .toolbar button {
+  background: #f5fbff !important;
+  color: #17364b !important;
+  border-color: #477fa6 !important;
+}
+body.winter-world .toolbar button:hover,
+body.winter-world .toolbar button.active {
+  background: #83b8d8 !important;
+  color: #102b3d !important;
+}
+body.winter-world .article-row p,
+body.winter-world .paint-status { color: #315d7b !important; }
+body.winter-world .percent {
+  color: #fff !important;
+  text-shadow: 2px 2px #477fa6 !important;
+}
+body.winter-world .pet-widget {
+  background: #f5fbff !important;
+  color: #17364b !important;
+}
+body.winter-world .pet-screen,
+body.winter-world .pet-room {
+  background-color: #dceefa !important;
+}
+body.winter-world .pet-main-button,
+body.winter-world .pet-reset-button { border-color: #477fa6 !important; }
+
+/* Winter visual-novel finale: icy glow and softly falling snow. */
+.winter-vn-scene {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(198,235,255,.32), transparent 52%),
+    linear-gradient(180deg, rgba(7,22,39,.97), rgba(19,54,82,.98)) !important;
+}
+.winter-vn-scene .autumn-vn-glow {
+  background: radial-gradient(circle, rgba(211,244,255,.58), rgba(103,178,220,.2) 45%, transparent 73%) !important;
+  filter: blur(9px);
+}
+.winter-vn-scene .autumn-vn-pet-form,
+.winter-vn-scene .autumn-vn-girl {
+  filter: drop-shadow(0 0 25px rgba(177,226,255,.62)) !important;
+}
+.winter-vn-scene .autumn-vn-dialogue {
+  border-color: #a9d8f1 !important;
+  outline-color: rgba(224,246,255,.45) !important;
+  background: linear-gradient(135deg, rgba(12,35,57,.97), rgba(30,70,99,.97)) !important;
+  color: #f2fbff !important;
+  box-shadow: 0 0 0 5px rgba(4,17,30,.4), 0 12px 45px rgba(0,0,0,.48) !important;
+}
+.winter-vn-scene .autumn-vn-name {
+  border-color: #bde8ff !important;
+  background: #477fa6 !important;
+  color: #fff !important;
+}
+.winter-vn-scene .autumn-vn-next {
+  border-color: #d9f2ff !important;
+  background: #83bfe2 !important;
+  color: #102b3d !important;
+  box-shadow: 4px 4px 0 #091d30 !important;
+}
+.winter-vn-scene .autumn-vn-next:hover { background: #b4e2f8 !important; }
+.winter-vn-snowflake {
+  position: absolute;
+  left: var(--x);
+  top: -8vh;
+  color: rgba(231,248,255,.9);
+  font-size: clamp(12px, 2vw, 25px);
+  text-shadow: 0 0 10px rgba(180,226,255,.8);
+  animation: winter-snow-fall 8s linear var(--delay) infinite;
+  pointer-events: none;
+}
+@keyframes winter-snow-fall {
+  0% { opacity: 0; transform: translate3d(0,-5vh,0) rotate(0deg); }
+  12% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--drift),110vh,0) rotate(220deg); }
+}
+.winter-vn-scene.is-farewell .winter-vn-snowflake { animation-duration: 13s; }
+
+/* Winter recoloring for the tamagotchi's persistent panels and status bars. */
+body.winter-world .pet-name { color: #244b66 !important; }
+body.winter-world .pet-mood,
+body.winter-world .pet-age,
+body.winter-world .pet-action-status,
+body.winter-world .pet-visit { color: #477fa6 !important; }
+body.winter-world .pet-stat { color: #244b66 !important; }
+body.winter-world .pet-meter { border-color: #477fa6 !important; background: #f5fbff !important; }
+body.winter-world .pet-meter i { background: #78b9df !important; }
+body.winter-world .pet-stat:nth-child(2) .pet-meter i { background: #a6d9f2 !important; }
+body.winter-world .pet-stat:nth-child(3) .pet-meter i { background: #b8cfe0 !important; }
+body.winter-world .pet-choice { background: #f5fbff !important; border-color: #477fa6 !important; box-shadow: 2px 2px 0 #83b8d8 !important; }
+body.winter-world .pet-choice.selected { background: #c8e7f8 !important; outline-color: #5799c2 !important; }
+body.winter-world .pet-setup-title { color: #315d7b !important; }
+body.winter-world .pet-setup input { background: #fff !important; border-color: #83b8d8 !important; color: #17364b !important; }
+body.winter-world .pet-main-button,
+body.winter-world .pet-reset-button,
+body.winter-world .pet-story button {
+  background: #83bfe2 !important;
+  color: #102b3d !important;
+  border-color: #315d7b !important;
+  box-shadow: 2px 2px 0 #477fa6 !important;
+}
+body.winter-world .pet-reset-button { background: #f5fbff !important; }
+body.winter-world .pet-story { background: #f5fbff !important; border-color: #83b8d8 !important; color: #17364b !important; }
+.winter-vn-scene .autumn-vn-transform-caption {
+  color: #e6f7ff !important;
+  text-shadow: 0 0 12px #8fc9ed, 2px 2px #17364b !important;
+}
+.winter-vn-scene .autumn-vn-pet-form.is-turning-into-leaves {
+  filter: brightness(2.2) drop-shadow(0 0 34px #c9efff) !important;
+}
+.winter-vn-scene .autumn-vn-exit-test {
+  border-color: #bde8ff !important;
+  background: rgba(12,35,57,.92) !important;
+  color: #effaff !important;
+}
