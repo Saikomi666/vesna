@@ -352,6 +352,46 @@
     if (head) head.hidden = true;
     widget.classList.remove('autumn-story-active');
     setAutumnTheme(true);
+    let themeExitButton = $('petThemeExitButton');
+    if (!themeExitButton) {
+      themeExitButton = document.createElement('button');
+      themeExitButton.type = 'button';
+      themeExitButton.id = 'petThemeExitButton';
+      themeExitButton.className = 'pet-reset-button';
+      themeExitButton.textContent = 'ВЫЙТИ ИЗ ОСЕННЕЙ ТЕМЫ';
+      themeExitButton.addEventListener('click', () => {
+        if (!state) return;
+        stopFarewellMusic();
+        stopRoam();
+        if (animationTimer) {
+          clearTimeout(animationTimer);
+          animationTimer = null;
+        }
+        themeUnlocked = false;
+        state.memoryCodeShown = false;
+        state.evolved = false;
+        state.evolutionChoice = 'keep';
+        state.sleepUntil = null;
+        setAutumnTheme(false);
+        setDevDayTest(false);
+        devAgeOverride = null;
+        devEvolutionPreview = false;
+        saveState();
+        $('petStory').hidden = true;
+        $('petStory').classList.remove('pet-memory-code');
+        themeExitButton.hidden = true;
+        widget.classList.remove('memory-reveal','has-story','autumn-story-active');
+        const memoryHead = widget.querySelector('.pet-widget-head');
+        if (memoryHead) memoryHead.hidden = false;
+        $('petScreen').hidden = false;
+        $('petStats').hidden = false;
+        $('petActions').querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
+        render();
+        $('petActionStatus').textContent = 'ОСЕННЯЯ ТЕМА ВЫКЛЮЧЕНА.';
+      });
+      actions.appendChild(themeExitButton);
+    }
+    themeExitButton.hidden = false;
     if (state) {
       if (devEvolutionPreview) {
         state.evolved = true;
@@ -520,11 +560,6 @@
     $('petJoyBar').style.width=`${clamp(state.joy)}%`;
     $('petCareBar').style.width=`${clamp(state.care)}%`;
     const age=petAge();
-    if (devAgeOverride === null && age >= 75 && !themeUnlocked) {
-      themeUnlocked = true;
-      setAutumnTheme(true);
-      saveState();
-    }
     $('petAge').textContent=showingEvolved?'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡':age>=75?'ДЕНЬ 75 · ВЫБОР':`ДЕНЬ ${age} / 75`;
 
     $('petActionStatus').textContent=sleeping
@@ -581,6 +616,8 @@
     document.querySelector('.autumn-vn-scene')?.remove();
     $('petStory').hidden = true;
     $('petStory').classList.remove('pet-memory-code');
+    const themeExitButton = $('petThemeExitButton');
+    if (themeExitButton) themeExitButton.hidden = true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active');
     const head = widget.querySelector('.pet-widget-head');
     if (head) head.hidden = false;
@@ -773,9 +810,11 @@
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopFarewellMusic(); stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; devAgeOverride=null; devEvolutionPreview=false; setDevDayTest(false); setAutumnTheme(themeUnlocked); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; devEvolutionPreview=false; themeUnlocked=false; setDevDayTest(false); setAutumnTheme(false); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
+    const themeExitButton=$('petThemeExitButton');
+    if(themeExitButton) themeExitButton.hidden=true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
   });
 
