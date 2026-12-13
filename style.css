@@ -5714,6 +5714,11 @@ body.autumn-world .percent { color: #fff7eb; text-shadow: 2px 2px #754126; }
 .autumn-vn-scene.is-dissolving { opacity: 0; }
 @keyframes autumn-glow-pulse { from {opacity:.55; transform:translate(-50%,-50%) scale(.82)} to {opacity:1; transform:translate(-50%,-50%) scale(1.16)} }
 @keyframes autumn-pet-awaken { 0% {opacity:0; transform:translateX(-50%) scale(.4); filter:brightness(1)} 45% {opacity:1; transform:translateX(-50%) scale(1.2); filter:brightness(2.4) drop-shadow(0 0 35px #ffc45f)} 100% {opacity:1; transform:translateX(-50%) scale(1); filter:brightness(1.6) drop-shadow(0 0 28px #ffc45f)} }
+body.autumn-world .hero .grid-pattern {
+  background-color: #c66b32 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
 @keyframes autumn-girl-reveal { 0% {opacity:0; transform:translateX(-50%) translateY(36px) scale(.84); filter:brightness(2.2) drop-shadow(0 0 50px #ffc45f)} 45% {opacity:1; transform:translateX(-50%) translateY(-12px) scale(1.03)} 100% {opacity:1; transform:translateX(-50%) translateY(0) scale(1); filter:drop-shadow(0 0 28px rgba(255,177,76,.45)} }
 @keyframes autumn-pet-dissolve { 0% {opacity:1; filter:brightness(1)} 35% {opacity:1; filter:brightness(3) blur(1px)} 100% {opacity:0; transform:translateX(-50%) translateY(-65px) scale(.25); filter:brightness(3) blur(12px)} }
 @keyframes autumn-vn-leaf-flight { 0% {opacity:0; transform:translate3d(0,0,0) rotate(0) scale(.45)} 12% {opacity:1} 55% {opacity:.95; transform:translate3d(var(--drift),-48vh,0) rotate(var(--spin)) scale(1.1)} 100% {opacity:0; transform:translate3d(calc(var(--drift) * -1),-110vh,0) rotate(calc(var(--spin) * 1.4)) scale(.5)} }
