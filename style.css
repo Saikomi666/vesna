@@ -2,7 +2,7 @@
 html:not(.pet-theme-ready) .hero-word .loader,
 html:not(.pet-theme-ready) .hero .folder-icon,
 html:not(.pet-theme-ready) #petScreen{visibility:hidden}
-:root{--lime:#a9d21d;--blue:#8fc4e5;--black:#050505;--gray:#555;--autumn-accent:#397fa8;--soft-pink:#eaf5fc;--soft-lime:#e1efb5;--lime-mid:#b9dc52;--lime-shadow:#526c10}
+:root{--lime:#a9d21d;--blue:#e7a6c4;--black:#050505;--gray:#555;--autumn-accent:#b94f7e;--soft-pink:#fff3f8;--soft-lime:#e1efb5;--lime-mid:#b9dc52;--lime-shadow:#526c10}
 *{box-sizing:border-box}
 body{margin:0;background:#555;color:#050505;font-family:'Press Start 2P',monospace}
 button{font-family:inherit;cursor:pointer}
@@ -6412,47 +6412,47 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
 
 
 /* ==========================================================
-   BLUE SITE PALETTE — remove remaining pink accents outside Autumn mode
-   Keep the separate warm Autumn theme unchanged.
+   DEFAULT ROSE SITE PALETTE
+   Keep Autumn and Winter themes separate.
 ========================================================== */
-:root:not(.autumn-world) {
-  --blue: #8fc4e5;
-  --autumn-accent: #397fa8;
-  --soft-pink: #eaf5fc;
+:root:not(.autumn-world):not(.winter-world) {
+  --blue: #e7a6c4;
+  --autumn-accent: #b94f7e;
+  --soft-pink: #fff3f8;
 }
-body:not(.autumn-world) {
-  --blue: #8fc4e5;
-  --autumn-accent: #397fa8;
-  --soft-pink: #eaf5fc;
+body:not(.autumn-world):not(.winter-world) {
+  --blue: #e7a6c4;
+  --autumn-accent: #b94f7e;
+  --soft-pink: #fff3f8;
 }
-body:not(.autumn-world) .grid-pattern {
-  background-color: #b7d9ed !important;
+body:not(.autumn-world):not(.winter-world) .grid-pattern {
+  background-color: #e7a6c4 !important;
   opacity: 1 !important;
 }
-body:not(.autumn-world) .our-tide,
-body:not(.autumn-world) .hero h1,
-body:not(.autumn-world) .nh-page-head p,
-body:not(.autumn-world) .article-row .article-date,
-body:not(.autumn-world) .article-row .article-meta,
-body:not(.autumn-world) .pet-widget-head,
-body:not(.autumn-world) .pet-mood,
-body:not(.autumn-world) .pet-age,
-body:not(.autumn-world) .pet-action-status,
-body:not(.autumn-world) .pet-setup-title {
-  color: #397fa8 !important;
+body:not(.autumn-world):not(.winter-world) .our-tide,
+body:not(.autumn-world):not(.winter-world) .hero h1,
+body:not(.autumn-world):not(.winter-world) .nh-page-head p,
+body:not(.autumn-world):not(.winter-world) .article-row .article-date,
+body:not(.autumn-world):not(.winter-world) .article-row .article-meta,
+body:not(.autumn-world):not(.winter-world) .pet-widget-head,
+body:not(.autumn-world):not(.winter-world) .pet-mood,
+body:not(.autumn-world):not(.winter-world) .pet-age,
+body:not(.autumn-world):not(.winter-world) .pet-action-status,
+body:not(.autumn-world):not(.winter-world) .pet-setup-title {
+  color: #b94f7e !important;
 }
-body:not(.autumn-world) .nav button,
-body:not(.autumn-world) .article button,
-body:not(.autumn-world) .profile,
-body:not(.autumn-world) .pet-main-button,
-body:not(.autumn-world) .pet-reset-button,
-body:not(.autumn-world) .pet-story button {
-  background-color: #8fc4e5;
-  text-shadow: 2px 2px #397fa8;
+body:not(.autumn-world):not(.winter-world) .nav button,
+body:not(.autumn-world):not(.winter-world) .article button,
+body:not(.autumn-world):not(.winter-world) .profile,
+body:not(.autumn-world):not(.winter-world) .pet-main-button,
+body:not(.autumn-world):not(.winter-world) .pet-reset-button,
+body:not(.autumn-world):not(.winter-world) .pet-story button {
+  background-color: #e7a6c4;
+  text-shadow: 2px 2px #b94f7e;
 }
-body:not(.autumn-world) .nh-page,
-body:not(.autumn-world) .nh-admin-editor-window,
-body:not(.autumn-world) .social-dialog-button,
-body:not(.autumn-world) .private-message.mine {
-  background-color: #eaf5fc !important;
+body:not(.autumn-world):not(.winter-world) .nh-page,
+body:not(.autumn-world):not(.winter-world) .nh-admin-editor-window,
+body:not(.autumn-world):not(.winter-world) .social-dialog-button,
+body:not(.autumn-world):not(.winter-world) .private-message.mine {
+  background-color: #fff3f8 !important;
 }
