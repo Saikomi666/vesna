@@ -578,7 +578,10 @@
       return;
     }
     state.evolutionChoice='evolve'; state.evolved=true; state.sleepUntil=null;
-    state.lastVisitDay=localDate(); saveState(); render();
+    state.lastVisitDay=localDate();
+    themeUnlocked=true;
+    setAutumnTheme(true);
+    saveState(); render();
     $('petActionStatus').textContent='Тогда... давай вспомним всё вместе. ♡';
     showAutumnStory();
   });
