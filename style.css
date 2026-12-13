@@ -6345,3 +6345,22 @@ html.autumn-world body .paint .colors button:hover {
     height: 23px !important;
   }
 }
+
+
+/* FIX: после ухода Осени оставляем осенний цвет пиксельных квадратов,
+   но возвращаем белый фон баннера, как в обычном режиме. */
+body.autumn-world .hero {
+  background: #fff !important;
+}
+
+body.autumn-world .hero .grid-pattern {
+  background-color: #c66b32 !important;
+  background-image:
+    repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(0deg, #fff 0 10px, transparent 10px 24px) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
