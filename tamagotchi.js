@@ -115,7 +115,7 @@
     if (userId && typeof supabaseClient !== 'undefined') {
       const { data, error } = await supabaseClient
         .from('nh_tamagotchi_states')
-        .select('state')
+        .select('state, theme_unlocked')
         .eq('user_id', userId)
         .maybeSingle();
 
