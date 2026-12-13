@@ -1,4 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+html:not(.pet-theme-ready) .hero-word .loader,
+html:not(.pet-theme-ready) .hero .folder-icon,
+html:not(.pet-theme-ready) #petScreen{visibility:hidden}
 :root{--lime:#a9d21d;--blue:#e7a6c4;--black:#050505;--gray:#555;--autumn-accent:#b94f7e;--soft-pink:#fff3f8;--soft-lime:#e1efb5;--lime-mid:#b9dc52;--lime-shadow:#526c10}
 *{box-sizing:border-box}
 body{margin:0;background:#555;color:#050505;font-family:'Press Start 2P',monospace}

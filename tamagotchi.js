@@ -26,7 +26,6 @@
   let walkDirection = 1;
   // Временный режим разработчика: не меняет дату создания и сохранённый прогресс.
   let devAgeOverride = null;
-  let devCountTimer = null;
   let devEvolutionPreview = false;
   let farewellAudio = null;
   let farewellFadeTimer = null;
@@ -49,6 +48,7 @@
       const nextSrc = active ? 'folder.png' : 'folder-new.png';
       if (!folderImage.getAttribute('src')?.endsWith(nextSrc)) folderImage.setAttribute('src', nextSrc);
     }
+    document.documentElement.classList.add('pet-theme-ready');
   }
 
   const localDate = (d = new Date()) => {
@@ -202,12 +202,13 @@
     const holder=$('petSprite');
     if (!holder || !state) return;
     const pet=getPet();
-    holder.classList.toggle('is-guardian',!!state.evolved || devEvolutionPreview);
+    const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
+    holder.classList.toggle('is-guardian',showingEvolved);
     holder.classList.toggle('roaming',!!roaming);
     holder.classList.toggle('walk-left', kind==='walk' && direction < 0);
     holder.classList.toggle('walk-right', kind==='walk' && direction >= 0);
     let spriteFile = kind === 'walk' && direction < 0 ? (pet.walkLeft || pet.walk) : (pet[kind] || pet.idle);
-    let src=(state.evolved || devEvolutionPreview) ? ASSET+'autumn-human.gif' :
+    let src=showingEvolved ? ASSET+'autumn-human.gif' :
       state.type==='autumn' ? ASSET+spriteFile : '';
     if (!src) {
       holder.innerHTML=`<span class="pet-fallback-sprite">${pet.emoji||pet.egg}</span>`;
@@ -265,7 +266,7 @@
     $('petSetup').hidden = true;
     $('petActions').hidden = false;
     const actions = $('petActions');
-    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton').forEach(el => { el.hidden = true; });
+    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = true; });
     $('petStory').hidden = false;
     $('petStory').classList.add('pet-memory-code');
     $('petStory').textContent = 'Autumn_memory_for_you';
@@ -408,11 +409,11 @@
       widget.classList.remove('has-story');
       return;
     }
-    if (state.memoryCodeShown && !devEvolutionPreview) { showMemoryCode(); return; }
-    updateDecay();
+    if (state.memoryCodeShown && !devEvolutionPreview && devAgeOverride === null) { showMemoryCode(); return; }
+    if (devAgeOverride === null && !devEvolutionPreview) updateDecay();
     const sleeping=isSleeping();
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
-    const showingEvolved = !!state.evolved || devEvolutionPreview;
+    const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
     $('petNameDisplay').textContent=showingEvolved?'ОСЕНЬ':state.name;
     $('petMood').textContent=showingEvolved?'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡':
       sleeping?'СЛАДКО СПИТ · МОЖНО РАЗБУДИТЬ':
@@ -479,43 +480,32 @@
   devButton.id = 'petDevDayButton';
   devButton.className = 'pet-dev-button';
   devButton.textContent = 'DEV · ПРОВЕРИТЬ ДЕНЬ 75';
+  function restorePetWidgetAfterDevTest() {
+    document.querySelector('.autumn-vn-scene')?.remove();
+    $('petStory').hidden = true;
+    $('petStory').classList.remove('pet-memory-code');
+    widget.classList.remove('has-story','memory-reveal','autumn-story-active');
+    const head = widget.querySelector('.pet-widget-head');
+    if (head) head.hidden = false;
+    $('petScreen').hidden = false;
+    $('petActions').hidden = false;
+    $('petActions').querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
+  }
   devButton.addEventListener('click', () => {
     if (!state) return;
-    if (devCountTimer) { clearInterval(devCountTimer); devCountTimer = null; }
     if (devAgeOverride !== null || devEvolutionPreview) {
       devAgeOverride = null;
       devEvolutionPreview = false;
-      document.querySelector('.autumn-vn-scene')?.remove();
       setAutumnTheme(themeUnlocked);
-      $('petStory').hidden = true;
-      $('petStory').classList.remove('pet-memory-code');
-      widget.classList.remove('has-story','memory-reveal','autumn-story-active');
-      const head = widget.querySelector('.pet-widget-head'); if (head) head.hidden = false;
-      $('petScreen').hidden = false;
-      $('petActions').querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
+      restorePetWidgetAfterDevTest();
       render();
       $('petActionStatus').textContent = 'ТЕСТ ЗАВЕРШЁН. НАСТОЯЩИЙ ПРОГРЕСС ВОССТАНОВЛЕН.';
       return;
     }
-    devAgeOverride = Math.min(75, Math.max(1, Math.floor(
-      dayNumber(localDate()) - dayNumber(localDate(new Date(state.createdAt))) + 1
-    )));
+    devAgeOverride = 75;
+    restorePetWidgetAfterDevTest();
     render();
-    $('petActionStatus').textContent = 'ТЕСТ: СЧЁТЧИК УСКОРЕННО СЧИТАЕТ ДО 75 ДНЯ…';
-    devCountTimer = window.setInterval(() => {
-      if (!state || devAgeOverride >= 75) {
-        clearInterval(devCountTimer); devCountTimer = null;
-        render();
-        $('petActionStatus').textContent = 'ДЕНЬ 75! ПОЯВИЛСЯ ФИНАЛЬНЫЙ ЭТАП И ВЫБОР.';
-        return;
-      }
-      devAgeOverride = Math.min(75, devAgeOverride + 1);
-      render();
-      if (devAgeOverride >= 75) {
-        clearInterval(devCountTimer); devCountTimer = null;
-        $('petActionStatus').textContent = 'ДЕНЬ 75! ПОЯВИЛСЯ ФИНАЛЬНЫЙ ЭТАП И ВЫБОР.';
-      }
-    }, 22);
+    $('petActionStatus').textContent = 'ТЕСТ: ДЕНЬ 75. ПРОГРЕСС НЕ ИЗМЕНЁН.';
   });
   $('petActions').appendChild(devButton);
 
@@ -568,7 +558,7 @@
     }
   });
   $('petKeepButton').addEventListener('click',()=>{
-    if(!state||petAge()<75||state.evolved)return;
+    if(!state||petAge()<75||(state.evolved&&devAgeOverride===null))return;
     if (devAgeOverride === 75) {
       $('petActionStatus').textContent='ПРЕДПРОСМОТР: ВЫБОР «ОСТАВИТЬ ПИТОМЦА». ПРОГРЕСС НЕ ИЗМЕНЁН.';
       return;
@@ -578,7 +568,7 @@
     $('petAge').textContent='МОЖНО ВЕРНУТЬСЯ К ВЫБОРУ ♡';
   });
   $('petEvolveButton').addEventListener('click',()=>{
-    if(!state||petAge()<75||state.evolved)return;
+    if(!state||petAge()<75||(state.evolved&&devAgeOverride===null))return;
     if (devAgeOverride === 75) {
       devEvolutionPreview = true;
       render();
@@ -650,7 +640,7 @@
   $('petResetButton').addEventListener('click',()=>{
     if(!window.confirm('Начать новую историю? Текущий прогресс питомца будет заменён.'))return;
     stopFarewellMusic(); stopRoam(); if(animationTimer)clearTimeout(animationTimer);
-    state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(themeUnlocked); document.querySelector('.autumn-vn-scene')?.remove(); if(devCountTimer)clearInterval(devCountTimer); devCountTimer=null; saveState(); selectedPet='autumn'; $('petNameInput').value='';
+    state=null; devAgeOverride=null; devEvolutionPreview=false; setAutumnTheme(themeUnlocked); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
