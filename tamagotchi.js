@@ -361,15 +361,51 @@
     $('petSetup').hidden = true;
     $('petActions').hidden = false;
     const actions = $('petActions');
-    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton').forEach(el => { el.hidden = true; });
+    const isWinter = state?.type === 'winter';
+    actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton, #petSeasonExitButton').forEach(el => { el.hidden = true; });
     const devExitButton = $('petDevDayButton');
     if (devExitButton && devAgeOverride === 75) {
       devExitButton.hidden = false;
       devExitButton.textContent = 'ВЫЙТИ ИЗ ТЕСТА 75 ДНЯ';
     }
+    let seasonExitButton = $('petSeasonExitButton');
+    if (!seasonExitButton) {
+      seasonExitButton = document.createElement('button');
+      seasonExitButton.type = 'button';
+      seasonExitButton.id = 'petSeasonExitButton';
+      seasonExitButton.className = 'pet-reset-button';
+      seasonExitButton.addEventListener('click', () => {
+        if (!state) return;
+        stopFarewellMusic();
+        stopRoam();
+        if (animationTimer) {
+          clearTimeout(animationTimer);
+          animationTimer = null;
+        }
+        themeUnlocked = false;
+        state.memoryCodeShown = false;
+        state.evolved = false;
+        state.evolutionChoice = 'keep';
+        state.sleepUntil = null;
+        setSeasonTheme('none', false);
+        saveState();
+        $('petStory').hidden = true;
+        $('petStory').classList.remove('pet-memory-code');
+        seasonExitButton.hidden = true;
+        widget.classList.remove('memory-reveal','has-story','autumn-story-active');
+        const memoryHead = widget.querySelector('.pet-widget-head');
+        if (memoryHead) memoryHead.hidden = false;
+        $('petScreen').hidden = false;
+        $('petStats').hidden = false;
+        actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton').forEach(el => { el.hidden = false; });
+        render();
+      });
+      actions.appendChild(seasonExitButton);
+    }
+    seasonExitButton.textContent = isWinter ? 'ВЫЙТИ ИЗ ЗИМНЕЙ ТЕМЫ' : 'ВЫЙТИ ИЗ ОСЕННЕЙ ТЕМЫ';
+    seasonExitButton.hidden = devAgeOverride === 75;
     $('petStory').hidden = false;
     $('petStory').classList.add('pet-memory-code');
-    const isWinter = state?.type === 'winter';
     $('petStory').textContent = isWinter ? 'winter_protection_for_you' : 'Autumn_memory_for_you';
     widget.classList.add('memory-reveal');
     widget.classList.remove('has-story');
@@ -620,6 +656,8 @@
     document.querySelector('.autumn-vn-scene')?.remove();
     $('petStory').hidden = true;
     $('petStory').classList.remove('pet-memory-code');
+    const seasonExitButton = $('petSeasonExitButton');
+    if (seasonExitButton) seasonExitButton.hidden = true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active');
     const head = widget.querySelector('.pet-widget-head');
     if (head) head.hidden = false;
@@ -835,6 +873,8 @@
     state=null; devAgeOverride=null; devEvolutionPreview=false; themeUnlocked=false; setDevDayTest(false); setSeasonTheme('none', false); document.querySelector('.autumn-vn-scene')?.remove(); saveState(); selectedPet='autumn'; $('petNameInput').value='';
     widget.querySelectorAll('.pet-choice').forEach(item=>item.classList.toggle('selected',item.dataset.pet==='autumn'));
     $('petStartButton').disabled=true; $('petStory').hidden=true;
+    const seasonExitButton=$('petSeasonExitButton');
+    if(seasonExitButton) seasonExitButton.hidden=true;
     widget.classList.remove('has-story','memory-reveal','autumn-story-active'); const head=widget.querySelector('.pet-widget-head'); if(head)head.hidden=false; $('petResetButton').textContent='НАЧАТЬ ЗАНОВО'; render();
   });
 
