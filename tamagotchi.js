@@ -410,6 +410,7 @@
     const actions = $('petActions');
     const isWinter = state?.type === 'winter';
     const isSummer = state?.type === 'summer';
+    const isSpring = state?.type === 'spring';
     actions.querySelectorAll('.pet-actions-row, .pet-action-status, .pet-visit, .pet-evolution, #petResetButton, #petDevDayButton, #petSeasonExitButton').forEach(el => { el.hidden = true; });
     const devExitButton = $('petDevDayButton');
     if (devExitButton && devAgeOverride === 75) {
@@ -450,11 +451,11 @@
       });
       actions.appendChild(seasonExitButton);
     }
-    seasonExitButton.textContent = isWinter ? 'ВЫЙТИ ИЗ ЗИМНЕЙ ТЕМЫ' : isSummer ? 'ВЫЙТИ ИЗ ЛЕТНЕЙ ТЕМЫ' : 'ВЫЙТИ ИЗ ОСЕННЕЙ ТЕМЫ';
+    seasonExitButton.textContent = isWinter ? 'ВЫЙТИ ИЗ ЗИМНЕЙ ТЕМЫ' : isSummer ? 'ВЫЙТИ ИЗ ЛЕТНЕЙ ТЕМЫ' : isSpring ? 'ВЫЙТИ ИЗ ВЕСЕННЕЙ ТЕМЫ' : 'ВЫЙТИ ИЗ ОСЕННЕЙ ТЕМЫ';
     seasonExitButton.hidden = devAgeOverride === 75;
     $('petStory').hidden = false;
     $('petStory').classList.add('pet-memory-code');
-    $('petStory').textContent = isWinter ? 'winter_protection_for_you' : isSummer ? 'summer_activity_for_you' : 'Autumn_memory_for_you';
+    $('petStory').textContent = isWinter ? 'winter_protection_for_you' : isSummer ? 'summer_activity_for_you' : isSpring ? 'spring_memory_for_you' : 'Autumn_memory_for_you';
     widget.classList.add('memory-reveal');
     widget.classList.remove('has-story');
     const head = widget.querySelector('.pet-widget-head');

@@ -6413,47 +6413,47 @@ html.autumn-world body.autumn-world .main .hero .grid-pattern {
 
 /* ==========================================================
    DEFAULT ROSE SITE PALETTE
-   Keep Autumn and Winter themes separate.
+   Keep every seasonal theme separate from the default palette.
 ========================================================== */
-:root:not(.autumn-world):not(.winter-world):not(.summer-world) {
+:root:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) {
   --blue: #e7a6c4;
   --autumn-accent: #b94f7e;
   --soft-pink: #fff3f8;
 }
-body:not(.autumn-world):not(.winter-world):not(.summer-world) {
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) {
   --blue: #e7a6c4;
   --autumn-accent: #b94f7e;
   --soft-pink: #fff3f8;
 }
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .grid-pattern {
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .grid-pattern {
   background-color: #e7a6c4 !important;
   opacity: 1 !important;
 }
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .our-tide,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .hero h1,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-page-head p,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .article-row .article-date,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .article-row .article-meta,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-widget-head,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-mood,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-age,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-action-status,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-setup-title {
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .our-tide,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .hero h1,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .nh-page-head p,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .article-row .article-date,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .article-row .article-meta,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-widget-head,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-mood,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-age,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-action-status,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-setup-title {
   color: #b94f7e !important;
 }
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .nav button,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .article button,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .profile,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-main-button,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-reset-button,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .pet-story button {
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .nav button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .article button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .profile,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-main-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-reset-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .pet-story button {
   background-color: #e7a6c4;
   text-shadow: 2px 2px #b94f7e;
 }
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-page,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .nh-admin-editor-window,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .social-dialog-button,
-body:not(.autumn-world):not(.winter-world):not(.summer-world) .private-message.mine {
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .nh-page,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .nh-admin-editor-window,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .social-dialog-button,
+body:not(.autumn-world):not(.winter-world):not(.summer-world):not(.spring-world) .private-message.mine {
   background-color: #fff3f8 !important;
 }
 
@@ -6585,6 +6585,7 @@ body.spring-world .nav button.active {
   text-shadow: 2px 2px #fbd8e9 !important;
 }
 body.spring-world .left,
+body.spring-world .layout,
 body.spring-world .right,
 body.spring-world .main,
 body.spring-world .lower,
@@ -6603,6 +6604,41 @@ body.spring-world .social-dialog-button,
 body.spring-world .private-message.mine {
   background-color: #fff0f7 !important;
   color: #54243e !important;
+}
+body.spring-world .layout,
+body.spring-world .left,
+body.spring-world .right,
+body.spring-world .main,
+body.spring-world .lower,
+body.spring-world .paint,
+body.spring-world .paint-main,
+body.spring-world .paint-tools,
+body.spring-world .toolbar,
+body.spring-world .tool-box,
+body.spring-world .article-card,
+body.spring-world .news-card,
+body.spring-world .section-card,
+body.spring-world .pet-widget {
+  border-color: #c65b91 !important;
+}
+body.spring-world input,
+body.spring-world textarea,
+body.spring-world select {
+  background-color: #fff7fb !important;
+  border-color: #c65b91 !important;
+  color: #54243e !important;
+}
+body.spring-world .swatches button {
+  border-color: #c65b91 !important;
+}
+body.spring-world .swatches button:nth-child(1) { background: #fff7fb !important; }
+body.spring-world .swatches button:nth-child(2) { background: #ffe8f2 !important; }
+body.spring-world .swatches button:nth-child(3) { background: #f9d5e7 !important; }
+body.spring-world .swatches button:nth-child(4) { background: #f3b4d2 !important; }
+body.spring-world .swatches button:nth-child(5) { background: #ed8fbd !important; }
+body.spring-world .swatches button:nth-child(6) { background: #e879ad !important; }
+body.spring-world .swatches button.selected {
+  outline-color: #a94378 !important;
 }
 body.spring-world .nav button,
 body.spring-world button.profile,
