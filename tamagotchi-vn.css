@@ -260,6 +260,31 @@ body.winter-world .grid-pattern {
   opacity: 1 !important;
   filter: none !important;
 }
+.spring-persistent-sakura {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spring-persistent-petal {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  width: var(--size);
+  height: calc(var(--size) * 1.35);
+  border-radius: 80% 12% 72% 24%;
+  background: linear-gradient(145deg, #fff7fb 0%, #ffc7df 48%, #e879ad 100%);
+  box-shadow: 0 0 8px rgba(214, 91, 153, .52);
+  opacity: 0;
+  animation: spring-persistent-fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes spring-persistent-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: .9; }
+  92% { opacity: .9; }
+  100% { transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); opacity: 0; }
+}
 .winter-persistent-snow {
   position: fixed;
   inset: 0;
@@ -285,6 +310,10 @@ body.winter-world .grid-pattern {
   100% { transform: translate3d(var(--drift), 105vh, 0) rotate(260deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .spring-persistent-petal {
+    animation-duration: 22s !important;
+    opacity: .65;
+  }
   .winter-persistent-flake {
     animation-duration: 20s !important;
     opacity: .7;

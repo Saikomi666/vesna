@@ -43,6 +43,7 @@
     document.documentElement.classList.toggle('spring-world', active && season === 'spring');
     document.body.classList.toggle('spring-world', active && season === 'spring');
     updatePersistentSnow(active && season === 'winter');
+    updatePersistentSakura(active && season === 'spring');
 
     const loaderImage = document.querySelector('.hero-word .loader');
     const folderImage = document.querySelector('.folder .folder-icon');
@@ -90,6 +91,31 @@
       snow.appendChild(flake);
     }
     document.body.appendChild(snow);
+  }
+  function updatePersistentSakura(enabled) {
+    let sakura = document.getElementById('springPersistentSakura');
+    if (!enabled) {
+      sakura?.remove();
+      return;
+    }
+    if (sakura) return;
+
+    sakura = document.createElement('div');
+    sakura.id = 'springPersistentSakura';
+    sakura.className = 'spring-persistent-sakura';
+    sakura.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 36; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'spring-persistent-petal';
+      petal.style.setProperty('--x', `${(i * 37) % 100}%`);
+      petal.style.setProperty('--delay', `${-((i * 390) % 9000)}ms`);
+      petal.style.setProperty('--duration', `${9000 + (i % 8) * 950}ms`);
+      petal.style.setProperty('--drift', `${((i % 11) - 5) * 25}px`);
+      petal.style.setProperty('--spin', `${240 + (i % 5) * 90}deg`);
+      petal.style.setProperty('--size', `${10 + (i % 7) * 2}px`);
+      sakura.appendChild(petal);
+    }
+    document.body.appendChild(sakura);
   }
   function setAutumnTheme(enabled) { setSeasonTheme('autumn', enabled); }
   function setCurrentSeasonTheme(enabled = true) {
