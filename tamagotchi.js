@@ -4,6 +4,13 @@
   const $ = id => document.getElementById(id);
   const widget = $('petWidget');
   if (!widget) return;
+  const mobilePetToggle = $('petMobileToggle');
+  const petSidebar = widget.closest('.left');
+  mobilePetToggle?.addEventListener('click', () => {
+    const expanded = mobilePetToggle.getAttribute('aria-expanded') !== 'true';
+    mobilePetToggle.setAttribute('aria-expanded', String(expanded));
+    petSidebar?.classList.toggle('pet-open', expanded);
+  });
 
   const ASSET = 'pet-assets/';
   const PETS = {

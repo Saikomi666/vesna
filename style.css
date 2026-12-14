@@ -5053,7 +5053,7 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 
 @media (max-width: 760px) {
   html, body { width:100%; max-width:100%; overflow-x:hidden; }
-  body { min-width:320px; }
+  body { min-width:0; }
   .topbar {
     position:relative; height:auto; min-height:54px; padding:7px 9px;
     gap:7px; flex-wrap:wrap; overflow:visible;
@@ -6798,5 +6798,132 @@ body.spring-world .top-logout { box-shadow: inset 0 0 0 3px #fff0f7 !important; 
     font-size: clamp(15px, 4vw, 24px) !important;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+.pet-mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .layout > .left {
+    flex-wrap: wrap;
+  }
+
+  .layout > .left > .trash {
+    position: static;
+    order: 1;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    margin: 0;
+  }
+
+  .layout > .left > .pet-mobile-toggle {
+    display: flex;
+    order: 2;
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 2px solid #050505;
+    background: var(--blue);
+    box-shadow: 3px 3px 0 var(--autumn-accent);
+    color: #050505;
+    font: 8px 'Press Start 2P', monospace;
+    text-align: left;
+  }
+
+  .layout > .left > .pet-mobile-toggle .pet-mobile-toggle-icon {
+    font: 18px/1 monospace;
+    transition: transform .15s ease;
+  }
+
+  .layout > .left > .pet-mobile-toggle[aria-expanded="true"] .pet-mobile-toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .layout > .left > .pet-widget {
+    display: none !important;
+    order: 3;
+    flex: 0 1 100%;
+    width: 100%;
+    max-width: 360px !important;
+    margin: 10px auto 0 !important;
+    padding: 10px;
+  }
+
+  .layout > .left.pet-open > .pet-widget {
+    display: block !important;
+  }
+
+  .layout > .left > .pet-widget .pet-name,
+  .layout > .left > .pet-widget .pet-stat,
+  .layout > .left > .pet-widget .pet-age,
+  .layout > .left > .pet-widget .pet-mood,
+  .layout > .left > .pet-widget .pet-action-status,
+  .layout > .left > .pet-widget .pet-setup-title,
+  .layout > .left > .pet-widget .pet-story,
+  .layout > .left > .pet-widget .pet-evolution-title {
+    font-size: 8px !important;
+  }
+
+  .layout > .left > .pet-widget .pet-choice {
+    width: 42px;
+    height: 40px;
+    font-size: 19px;
+  }
+
+  .layout > .left > .pet-widget .pet-actions-row button {
+    width: 48px;
+    height: 42px;
+  }
+
+  .layout > .left > .pet-widget .pet-main-button,
+  .layout > .left > .pet-widget .pet-reset-button {
+    min-height: 40px;
+    font-size: 8px !important;
+  }
+
+  .layout > .left > .pet-widget .pet-setup input {
+    min-height: 38px;
+    font-size: 14px;
+  }
+
+  .nav button {
+    min-height: 40px;
+    font-size: clamp(9px, 2.6vw, 12px) !important;
+  }
+}
+
+@media (min-width: 421px) and (max-width: 760px) {
+  .nav button:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .nh-code-key-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .nh-code-key {
+    min-height: 40px;
+    padding: 8px 2px !important;
+    font-size: 10px !important;
+  }
+
+  .nh-code-key-row:last-child .nh-code-key:nth-child(3),
+  .nh-code-key-row:last-child .nh-code-key:last-child {
+    grid-column: span 2;
   }
 }
