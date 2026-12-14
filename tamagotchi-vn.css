@@ -243,6 +243,18 @@ body.winter-world .toolbar button {
   color: #17364b !important;
 }
 body.winter-world .hero { background: #fff !important; border-color: #8fc9ed !important; }
+body.winter-world .swatches button {
+  border-color: #315d7b !important;
+}
+body.winter-world .swatches button:nth-child(1) { background: #fff !important; }
+body.winter-world .swatches button:nth-child(2) { background: #f5fbff !important; }
+body.winter-world .swatches button:nth-child(3) { background: #dceefa !important; }
+body.winter-world .swatches button:nth-child(4) { background: #c8e7f8 !important; }
+body.winter-world .swatches button:nth-child(5) { background: #a9d8f1 !important; }
+body.winter-world .swatches button:nth-child(6) { background: #8fc9ed !important; }
+body.winter-world .swatches button.selected {
+  outline-color: #315d7b !important;
+}
 body.winter-world .grid-pattern {
   background-color: #78acd1 !important;
   opacity: 1 !important;
@@ -273,7 +285,10 @@ body.winter-world .grid-pattern {
   100% { transform: translate3d(var(--drift), 105vh, 0) rotate(260deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .winter-persistent-snow { display: none; }
+  .winter-persistent-flake {
+    animation-duration: 20s !important;
+    opacity: .7;
+  }
 }
 body.winter-world .our-tide,
 body.winter-world .hero h1 {
