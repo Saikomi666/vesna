@@ -5329,6 +5329,7 @@ body[data-active-page="public-profile"] #nhHomeNews { display: none !important; 
 }
 .pet-main-button:disabled {opacity:.45;cursor:not-allowed}
 .pet-actions-row {display:flex;justify-content:center;gap:7px;margin:8px 0}
+.pet-actions-row[hidden],.pet-action-status[hidden] {display:none!important}
 .pet-actions-row button {
     width:42px;height:34px;padding:0;border:2px solid #050505;background:#fff;
     box-shadow:2px 2px 0 var(--blue);font-size:18px;
@@ -6639,6 +6640,12 @@ body.spring-world .swatches button:nth-child(5) { background: #ed8fbd !important
 body.spring-world .swatches button:nth-child(6) { background: #e879ad !important; }
 body.spring-world .swatches button.selected {
   outline-color: #a94378 !important;
+}
+body.spring-world .pet-dev-button {
+  background: #f3b4d2 !important;
+  border-color: #c65b91 !important;
+  color: #54243e !important;
+  text-shadow: none !important;
 }
 body.spring-world .nav button,
 body.spring-world button.profile,

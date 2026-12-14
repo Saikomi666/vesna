@@ -666,8 +666,12 @@
       return;
     }
     const sleeping=isSleeping();
-    setup.hidden=true; actions.hidden=false; stats.hidden=false;
     const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
+    const springForever = showingEvolved && state.type === 'spring';
+    setup.hidden=true; actions.hidden=false; stats.hidden=springForever;
+    const petActionsRow = actions.querySelector('.pet-actions-row');
+    if (petActionsRow) petActionsRow.hidden=springForever;
+    $('petActionStatus').hidden=springForever;
     $('petNameDisplay').textContent=showingEvolved?(state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':state.type==='spring'?'ВЕСНА':'ОСЕНЬ'):state.name;
     $('petMood').textContent=showingEvolved?(state.type==='summer'?'КООРДИНАТОР СНОВА НА БОРТУ ♡':state.type==='spring'?'ТЕПЕРЬ Я МОГУ ПРОСТО БЫТЬ СОБОЙ ♡':'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡'):
       sleeping?'СЛАДКО СПИТ · МОЖНО РАЗБУДИТЬ':
@@ -869,6 +873,7 @@
     if(!state||petAge()<75||(state.evolved&&devAgeOverride===null))return;
     if (devAgeOverride === 75) {
       devEvolutionPreview = true;
+      setCurrentSeasonTheme(true);
       render();
       $('petActionStatus').textContent=`ПРЕДПРОСМОТР ФИНАЛА: ${state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':state.type==='spring'?'ВЕСНА':'ОСЕНЬ'} ВЕРНУЛАСЬ. ПРОГРЕСС НЕ ИЗМЕНЁН.`;
       showAutumnStory();
