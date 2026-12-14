@@ -5,43 +5,6 @@
   pointer-events: none !important;
 }
 
-.autumn-vn-exit-test {
-  position: fixed;
-  z-index: 30;
-  top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
-  max-width: calc(100vw - 24px);
-  padding: 11px 14px;
-  border: 1px solid rgba(255, 224, 178, .75);
-  border-radius: 4px;
-  background: rgba(32, 23, 18, .9);
-  color: #fff1d9;
-  font: 10px 'Press Start 2P', monospace;
-  line-height: 1.6;
-  cursor: pointer;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, .45);
-}
-.autumn-vn-exit-test:hover,
-.autumn-vn-exit-test:focus-visible {
-  background: #754126;
-  outline: 2px solid #fff1d9;
-  outline-offset: 2px;
-}
-
-#petWidget.memory-reveal .pet-dev-button {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px;
-  border: 1px solid rgba(255, 224, 178, .75);
-  background: #38281f;
-  color: #fff1d9;
-  font: 9px 'Press Start 2P', monospace;
-  line-height: 1.6;
-  cursor: pointer;
-}
-#petWidget.memory-reveal .pet-dev-button[hidden] { display: none !important; }
-
 @keyframes autumn-girl-reveal {
   0% {
     opacity: 0;
@@ -466,12 +429,6 @@ body.winter-world .pet-story { background: #f5fbff !important; border-color: #83
 .winter-vn-scene .autumn-vn-pet-form.is-turning-into-leaves {
   filter: brightness(2.2) drop-shadow(0 0 34px #c9efff) !important;
 }
-.winter-vn-scene .autumn-vn-exit-test {
-  border-color: #bde8ff !important;
-  background: rgba(12,35,57,.92) !important;
-  color: #effaff !important;
-}
-
 /* Summer visual-novel finale: fresh green with warm golden light. */
 .summer-vn-scene {
   background:
@@ -511,11 +468,6 @@ body.winter-world .pet-story { background: #f5fbff !important; border-color: #83
 }
 .summer-vn-scene .autumn-vn-pet-form.is-turning-into-leaves {
   filter: brightness(1.9) drop-shadow(0 0 34px #e9e58b) !important;
-}
-.summer-vn-scene .autumn-vn-exit-test {
-  border-color: #e9e58b !important;
-  background: rgba(30,61,29,.94) !important;
-  color: #fbffe9 !important;
 }
 .summer-vn-particle {
   position: absolute;

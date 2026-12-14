@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>НОВЫЙ ГОРИЗОНТ</title>
-    <link rel="stylesheet" href="style.css?v=spring-theme-4">
-    <link rel="stylesheet" href="tamagotchi-vn.css?v=spring-theme-4">
+    <link rel="stylesheet" href="style.css?v=spring-theme-21">
+    <link rel="stylesheet" href="tamagotchi-vn.css?v=spring-theme-21">
 </head>
 
 <body>
@@ -102,7 +102,7 @@
                     <button type="button" id="petEvolveButton" class="pet-main-button pet-evolve-button">ПОМОЧЬ ВСПОМНИТЬ</button>
                 </div>
                 <div class="pet-story" id="petStory" hidden aria-live="polite"></div>
-                <button type="button" id="petResetButton" class="pet-reset-button">НАЧАТЬ ЗАНОВО</button>
+                <button type="button" id="petResetButton" class="pet-reset-button" hidden>НАЧАТЬ ЗАНОВО</button>
             </div>
         </section>
 
@@ -358,7 +358,36 @@
         </section>
         <section class="nh-page" id="nh-page-dev" hidden>
             <div class="nh-page-head"><p>DEVELOPER CONSOLE / 06</p><h2>КОД</h2><span>ВВЕДИТЕ КОД ДОСТУПА ДЛЯ ПОЛУЧЕНИЯ ДОСЬЕ</span></div>
-            <div class="nh-console"><div class="nh-console-top">● ● ● <span>LV01://ACCESS_TERMINAL</span> SECURE</div><form id="nhCodeForm"><p>&gt; WAITING FOR AUTHORIZATION CODE_</p><label for="nhAccessCode">ACCESS_CODE =</label><div><input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80"><button type="submit">EXECUTE ↵</button></div><output id="nhCodeResult"></output></form></div>
+            <div class="nh-console">
+                <div class="nh-console-top"><span>● ● ●</span><span>LV01://ACCESS_TERMINAL</span><span>SECURE · NODE 06</span></div>
+                <div class="nh-console-body">
+                    <aside class="nh-code-screen" aria-label="Экран состояния терминала">
+                        <div class="nh-code-screen-top"><span>LV–01 / SYSTEM</span><span class="nh-screen-led">● ONLINE</span></div>
+                        <pre class="nh-screen-log">&gt; BOOT: COMPLETE
+&gt; ARCHIVE LINK: STABLE
+&gt; DOSSIER INDEX: LOCKED
+&gt; INPUT REQUIRED<span class="nh-screen-cursor">_</span></pre>
+                        <div class="nh-screen-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="nh-screen-status"><span>AUTHORIZATION</span><strong id="nhConsoleScreenStatus" aria-live="polite">LOCKED</strong></div>
+                        <div class="nh-screen-footer"><span>MEMORY BANK</span><span>WAITING FOR KEY</span></div>
+                    </aside>
+                    <form id="nhCodeForm" class="nh-code-form">
+                        <p class="nh-code-prompt">&gt; WAITING FOR AUTHORIZATION CODE_</p>
+                        <div class="nh-code-meta"><span>SECURITY PROTOCOL: ACTIVE</span><span>ONE-TIME ACCESS</span></div>
+                        <label for="nhAccessCode">ACCESS_CODE =</label>
+                        <div class="nh-code-input-row">
+                            <input id="nhAccessCode" placeholder="ВВЕДИТЕ КОД..." maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit">EXECUTE ↵</button>
+                        </div>
+                        <section class="nh-code-keyboard-panel" aria-label="Виртуальная клавиатура">
+                            <div class="nh-code-keyboard-head"><span>VIRTUAL INPUT</span><span>QWERTY / EN</span></div>
+                            <div id="nhCodeKeyboard" class="nh-code-keyboard"></div>
+                        </section>
+                        <p class="nh-code-note">КОД ВЫДАЁТ ДОСТУП К ЗАПИСИ В АРХИВЕ И ПОЯВЛЯЕТСЯ В РАЗДЕЛЕ «УЛИКИ».</p>
+                        <output id="nhCodeResult" aria-live="polite"></output>
+                    </form>
+                </div>
+            </div>
         </section>
 
         <!-- ЛИЧНЫЙ ПРОФИЛЬ -->
@@ -634,9 +663,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js?v=spring-theme-4"></script>
-<script src="sections.js"></script>
-<script src="tamagotchi.js?v=spring-theme-4"></script>
+<script src="script.js?v=spring-theme-21"></script>
+<script src="sections.js?v=spring-theme-21"></script>
+<script src="tamagotchi.js?v=spring-theme-21"></script>
 
 </body>
 </html>

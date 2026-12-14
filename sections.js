@@ -27,6 +27,10 @@
   // Проверка кода подключается сразу, отдельно от остальной логики разделов.
   // Обрабатываем и клик по кнопке, и Enter в поле ввода.
   let codeCheckInFlight = false;
+  const setConsoleScreenStatus = (status) => {
+    const screenStatus = $('#nhConsoleScreenStatus');
+    if (screenStatus) screenStatus.textContent = status;
+  };
   async function submitAccessCode(event) {
     event?.preventDefault();
     if (codeCheckInFlight) return;
@@ -36,17 +40,21 @@
     const code = input.value.trim();
     if (!code) {
       out.textContent = '> ВВЕДИ КОД ДОСТУПА.';
+      setConsoleScreenStatus('INPUT REQUIRED');
       input.focus();
       return;
     }
     if (!loggedIn()) {
       out.textContent = '> СНАЧАЛА ВОЙДИ В СВОЙ АККАУНТ.';
+      setConsoleScreenStatus('AUTH REQUIRED');
       return;
     }
     codeCheckInFlight = true;
     const button = $('#nhCodeForm button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = 'ПРОВЕРКА...'; }
+    $('#nhCodeKeyboard')?.querySelectorAll('button').forEach(key => { key.disabled = true; });
     out.textContent = '> VERIFYING...';
+    setConsoleScreenStatus('VERIFYING');
     try {
       const client = db();
       if (!client || typeof client.rpc !== 'function') throw new Error('Не удалось подключиться к Supabase.');
@@ -54,23 +62,103 @@
       if (error) throw error;
       if (!data || data.ok !== true) {
         out.textContent = '> КОД НЕ ПРИНЯТ. ПРОВЕРЬ ЕГО И ПОПРОБУЙ ЕЩЁ РАЗ.';
+        setConsoleScreenStatus('ACCESS DENIED');
         return;
       }
       out.textContent = '> ACCESS GRANTED. ДОСЬЕ ДОБАВЛЕНО В РАЗДЕЛ «УЛИКИ».';
+      setConsoleScreenStatus('ACCESS GRANTED');
       input.value = '';
       await loadClues();
     } catch (error) {
       console.error('Ошибка проверки кода доступа:', error);
       out.textContent = '> ОШИБКА ПРОВЕРКИ: ' + (error?.message || 'неизвестная ошибка');
+      setConsoleScreenStatus('CONNECTION ERROR');
     } finally {
       codeCheckInFlight = false;
       if (button) { button.disabled = false; button.textContent = 'EXECUTE ↵'; }
+      $('#nhCodeKeyboard')?.querySelectorAll('button').forEach(key => { key.disabled = false; });
     }
   }
   const codeForm = $('#nhCodeForm');
   if (codeForm) {
     codeForm.addEventListener('submit', submitAccessCode);
-    codeForm.querySelector('button[type="submit"]')?.addEventListener('click', submitAccessCode);
+  }
+
+  const codeKeyboard = $('#nhCodeKeyboard');
+  if (codeKeyboard && codeForm) {
+    const letterKeys = (letters) => Array.from(letters, value => ({label:value,value}));
+    const rows = [
+      letterKeys('1234567890'),
+      letterKeys('QWERTYUIOP'),
+      letterKeys('ASDFGHJKL'),
+      [
+        {label:'SHIFT',action:'shift'},
+        ...letterKeys('ZXCVBNM'),
+        {label:'⌫',action:'backspace',ariaLabel:'Удалить символ'}
+      ],
+      [
+        {label:'-',value:'-'},{label:'_',value:'_'},{label:'SPACE',action:'space'},
+        {label:'.',value:'.'},{label:'CLR',action:'clear',ariaLabel:'Очистить код'},
+        {label:'ENTER ↵',action:'submit'}
+      ]
+    ];
+    let lowerCase = false;
+    rows.forEach(keys => {
+      const row = document.createElement('div');
+      row.className = 'nh-code-key-row';
+      keys.forEach(key => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'nh-code-key';
+        button.textContent = key.label;
+        if (key.value !== undefined) button.dataset.codeValue = key.value;
+        if (key.action) button.dataset.codeAction = key.action;
+        if (/^[A-Z]$/.test(key.value || '')) button.dataset.codeLetter = key.value;
+        if (key.ariaLabel) button.setAttribute('aria-label', key.ariaLabel);
+        if (key.action === 'shift') button.setAttribute('aria-pressed', 'false');
+        row.appendChild(button);
+      });
+      codeKeyboard.appendChild(row);
+    });
+    codeKeyboard.addEventListener('click', event => {
+      const button = event.target.closest('.nh-code-key');
+      if (!button || button.disabled) return;
+      const input = $('#nhAccessCode');
+      const action = button.dataset.codeAction;
+      if (action === 'shift') {
+        lowerCase = !lowerCase;
+        button.classList.toggle('is-active', lowerCase);
+        button.setAttribute('aria-pressed', String(lowerCase));
+        codeKeyboard.querySelectorAll('[data-code-letter]').forEach(letter => {
+          letter.textContent = lowerCase ? letter.dataset.codeLetter.toLowerCase() : letter.dataset.codeLetter;
+        });
+        input.focus();
+        return;
+      }
+      if (action === 'submit') {
+        codeForm.requestSubmit();
+        return;
+      }
+      if (action === 'clear') {
+        input.value = '';
+        input.focus();
+        return;
+      }
+
+      let start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      if (action === 'backspace' && start === end && start > 0) start--;
+      if (action === 'backspace') {
+        input.setRangeText('', start, end, 'end');
+      } else {
+        const value = action === 'space' ? ' ' : button.dataset.codeValue;
+        if (!value) return;
+        const insertedValue = lowerCase && /^[A-Z]$/.test(value) ? value.toLowerCase() : value;
+        if (input.maxLength > 0 && input.value.length - (end - start) + insertedValue.length > input.maxLength) return;
+        input.setRangeText(insertedValue, start, end, 'end');
+      }
+      input.focus();
+    });
   }
 
   async function uploadFiles(files, mode='image') {
