@@ -505,3 +505,86 @@ body.winter-world .pet-story { background: #f5fbff !important; border-color: #83
   100% { opacity: 0; transform: translate3d(var(--drift),110vh,0) scale(1.2) rotate(180deg); }
 }
 .summer-vn-scene.is-farewell .summer-vn-particle { animation-duration: 12s; }
+
+/* Spring transformation — soft pink light and falling petals */
+.spring-vn-scene {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.96) 0%, rgba(255,224,239,.92) 28%, rgba(245,165,204,.96) 68%, #d96fa5 100%) !important;
+  color: #71304f !important;
+}
+.spring-vn-scene .autumn-vn-glow {
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,191,221,.62) 38%, rgba(231,112,169,.18) 65%, transparent 76%) !important;
+  filter: blur(8px);
+  animation: spring-glow-bloom 3.2s ease-in-out infinite alternate;
+}
+.spring-vn-scene .autumn-vn-pet-form,
+.spring-vn-scene .autumn-vn-girl {
+  filter: drop-shadow(0 0 28px rgba(255,255,255,.8)) drop-shadow(0 0 35px rgba(221,91,157,.48)) !important;
+}
+.spring-vn-scene .autumn-vn-pet-form {
+  image-rendering: pixelated;
+}
+.spring-vn-scene .autumn-vn-transform-caption {
+  color: #fff7fb !important;
+  text-shadow: 0 0 14px #d65b99, 0 0 30px #fff !important;
+  animation: spring-caption-glow 1.5s ease-in-out infinite alternate !important;
+}
+.spring-vn-scene .autumn-vn-dialogue {
+  background: linear-gradient(135deg, rgba(255,247,251,.97), rgba(255,225,239,.97)) !important;
+  border: 3px solid #d65b99 !important;
+  outline: 2px solid rgba(255,255,255,.75) !important;
+  box-shadow: 0 0 0 5px rgba(177,70,122,.16), 0 12px 45px rgba(126,40,82,.2) !important;
+  color: #71304f !important;
+}
+.spring-vn-scene .autumn-vn-name {
+  background: #d65b99 !important;
+  border-color: #fff0f7 !important;
+  color: #fff !important;
+}
+.spring-vn-scene .autumn-vn-line {
+  color: #71304f !important;
+  text-shadow: none !important;
+}
+.spring-vn-scene .autumn-vn-next {
+  background: #e879ad !important;
+  border-color: #b94f7e !important;
+  color: #fff !important;
+  box-shadow: 4px 4px 0 #b94f7e !important;
+}
+.spring-vn-scene .autumn-vn-next:hover { background: #d65b99 !important; }
+.spring-vn-petal {
+  position: absolute;
+  left: var(--x);
+  bottom: -55px;
+  z-index: 7;
+  color: #fff7fb;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.2vw, 30px);
+  text-shadow: 0 0 9px #e879ad, 0 0 17px rgba(255,255,255,.9);
+  opacity: 0;
+  animation: spring-petal-fall 7.5s ease-in var(--delay) infinite;
+  pointer-events: none;
+}
+.spring-vn-scene.is-dissolving {
+  opacity: 0 !important;
+  filter: blur(12px) !important;
+  transition: opacity .9s ease, filter .9s ease !important;
+}
+@keyframes spring-glow-bloom {
+  from { opacity: .58; transform: translate(-50%,-50%) scale(.78); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1.18); }
+}
+@keyframes spring-caption-glow {
+  from { opacity: .72; text-shadow: 0 0 10px #d65b99; }
+  to { opacity: 1; text-shadow: 0 0 24px #d65b99, 0 0 34px #fff; }
+}
+@keyframes spring-petal-fall {
+  0% { opacity: 0; transform: translate3d(0,-12vh,0) rotate(0) scale(.7); }
+  12% { opacity: .95; }
+  72% { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(var(--drift),-112vh,0) rotate(320deg) scale(1.15); }
+}
+@media (max-width: 700px) {
+  .spring-vn-scene .autumn-vn-girl { max-width: 96vw; }
+  .spring-vn-scene .autumn-vn-dialogue { background: rgba(255,247,251,.98) !important; }
+}

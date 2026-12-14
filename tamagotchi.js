@@ -8,7 +8,7 @@
   const ASSET = 'pet-assets/';
   const PETS = {
     autumn: {label:'ОСЕНЬ', egg:'🍂', idle:'fox-idle.gif', eat:'fox-eat.gif', happy:'fox-happy.gif', walk:'fox-walk.gif', walkLeft:'fox-walk-left.gif', sleep:'fox-sleep.gif', human:'autumn-human.gif'},
-    spring: {label:'ВЕСНА', egg:'🌸', emoji:'🦋'},
+    spring: {label:'ВЕСНА', egg:'🌸', emoji:'🦋', idle:'spring-idle(1).gif', eat:'spring-eat.gif', happy:'spring-happy.gif', walk:'spring-right.gif', walkLeft:'spring-left.gif', sleep:'spring-sleep.gif', human:'spring-human.gif'},
     summer: {label:'ЛЕТО', egg:'☀️', emoji:'🐦', idle:'summer-idle.gif', eat:'summer-eat.gif', happy:'summer-happy.gif', walk:'summer-right.gif', walkLeft:'summer-left.gif', sleep:'summer-sleep.gif', human:'summer-human.gif'},
     winter: {label:'ЗИМА', egg:'❄️', emoji:'🐻‍❄️', idle:'winter-idle.gif', eat:'winter-eat.gif', happy:'winter-happy.gif', walk:'winter-walk-right.gif', walkLeft:'winter-walk-left.gif', sleep:'winter-sleep.gif', human:'winter-human.gif'}
   };
@@ -40,6 +40,8 @@
     document.body.classList.toggle('winter-world', active && season === 'winter');
     document.documentElement.classList.toggle('summer-world', active && season === 'summer');
     document.body.classList.toggle('summer-world', active && season === 'summer');
+    document.documentElement.classList.toggle('spring-world', active && season === 'spring');
+    document.body.classList.toggle('spring-world', active && season === 'spring');
     updatePersistentSnow(active && season === 'winter');
 
     const loaderImage = document.querySelector('.hero-word .loader');
@@ -95,8 +97,8 @@
   }
   function isRealSeasonUnlocked() {
     return !!state && (
-      (!!state.memoryCodeShown && ['autumn','winter','summer'].includes(state.type)) ||
-      (!!state.evolved && state.evolutionChoice === 'evolve' && ['autumn','winter','summer'].includes(state.type))
+      (!!state.memoryCodeShown && ['autumn','winter','summer','spring'].includes(state.type)) ||
+      (!!state.evolved && state.evolutionChoice === 'evolve' && ['autumn','winter','summer','spring'].includes(state.type))
     );
   }
 
@@ -253,7 +255,7 @@
           const dataUnlocked = !!dataState &&
             (dataState.memoryCodeShown ||
               (dataState.evolved && dataState.evolutionChoice === 'evolve')) &&
-            ['autumn','winter'].includes(dataState.type);
+            ['autumn','winter','summer','spring'].includes(dataState.type);
           themeUnlocked = !!dataUnlocked;
         } else if (localState) {
           // Если облачной записи ещё нет, переносим найденный локальный прогресс в аккаунт.
@@ -305,7 +307,7 @@
   }
   function startRoam() {
     stopRoam();
-    if (!state || state.evolved || isSleeping() || !['autumn','winter','summer'].includes(state.type)) return;
+    if (!state || state.evolved || isSleeping() || !['autumn','winter','summer','spring'].includes(state.type)) return;
     const sprite=$('petSprite');
     if (!sprite) return;
     const stroll=() => {
@@ -332,7 +334,7 @@
     holder.classList.toggle('walk-left', kind==='walk' && direction < 0);
     holder.classList.toggle('walk-right', kind==='walk' && direction >= 0);
     let spriteFile = kind === 'walk' && direction < 0 ? (pet.walkLeft || pet.walk) : (pet[kind] || pet.idle);
-    let src = (['autumn','winter','summer'].includes(state.type))
+    let src = (['autumn','winter','summer','spring'].includes(state.type))
       ? ASSET + (showingEvolved ? (pet.human || '') : spriteFile)
       : '';
     if (!src) {
@@ -342,7 +344,7 @@
     holder.innerHTML='';
     const img=document.createElement('img');
     img.src=src; img.alt=''; img.draggable=false;
-    img.onerror=()=>{holder.textContent=state?.evolved?(state.type==='winter'?'❄️':'🍂'):(pet.emoji||pet.egg);};
+    img.onerror=()=>{holder.textContent=state?.evolved?(state.type==='winter'?'❄️':state.type==='summer'?'☀️':state.type==='spring'?'🌸':'🍂'):(pet.emoji||pet.egg);};
     holder.appendChild(img);
   }
 
@@ -499,9 +501,10 @@
     const scene = document.createElement('div');
     const isWinter = state?.type === 'winter';
     const isSummer = state?.type === 'summer';
-    const seasonName = isWinter ? 'Зима' : isSummer ? 'Лето' : 'Осень';
+    const isSpring = state?.type === 'spring';
+    const seasonName = isWinter ? 'Зима' : isSummer ? 'Лето' : isSpring ? 'Весна' : 'Осень';
     const pet = getPet();
-    scene.className = `autumn-vn-scene ${isWinter ? 'winter-vn-scene' : ''} ${isSummer ? 'summer-vn-scene' : ''} is-transforming`;
+    scene.className = `autumn-vn-scene ${isWinter ? 'winter-vn-scene' : ''} ${isSummer ? 'summer-vn-scene' : ''} ${isSpring ? 'spring-vn-scene' : ''} is-transforming`;
     scene.setAttribute('role', 'dialog');
     scene.setAttribute('aria-modal', 'true');
     scene.setAttribute('aria-label', `Возвращение ${seasonName}`);
@@ -517,6 +520,16 @@
         snow.style.setProperty('--delay', `${i * 95}ms`);
         snow.style.setProperty('--drift', `${((i % 7) - 3) * 24}px`);
         leaves.appendChild(snow);
+      }
+    } else if (isSpring) {
+      for (let i = 0; i < 64; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'spring-vn-petal';
+        petal.textContent = i % 5 === 0 ? '♡' : '✿';
+        petal.style.setProperty('--x', `${(i * 43) % 100}%`);
+        petal.style.setProperty('--delay', `${(i * 113) % 5200}ms`);
+        petal.style.setProperty('--drift', `${((i % 9) - 4) * 22}px`);
+        leaves.appendChild(petal);
       }
     } else if (isSummer) {
       for (let i = 0; i < 46; i++) {
@@ -654,8 +667,8 @@
     const sleeping=isSleeping();
     setup.hidden=true; actions.hidden=false; stats.hidden=false;
     const showingEvolved = devEvolutionPreview || (!!state.evolved && devAgeOverride === null);
-    $('petNameDisplay').textContent=showingEvolved?(state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':'ОСЕНЬ'):state.name;
-    $('petMood').textContent=showingEvolved?(state.type==='summer'?'КООРДИНАТОР СНОВА НА БОРТУ ♡':'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡'):
+    $('petNameDisplay').textContent=showingEvolved?(state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':state.type==='spring'?'ВЕСНА':'ОСЕНЬ'):state.name;
+    $('petMood').textContent=showingEvolved?(state.type==='summer'?'КООРДИНАТОР СНОВА НА БОРТУ ♡':state.type==='spring'?'ТЕПЕРЬ Я МОГУ ПРОСТО БЫТЬ СОБОЙ ♡':'ХРАНИТЕЛЬ ВЕРНУЛАСЬ ♡'):
       sleeping?'СЛАДКО СПИТ · МОЖНО РАЗБУДИТЬ':
       state.hunger<25?'ХОЧЕТ КУШАТЬ':state.joy<25?'СКУЧАЕТ':'СЧАСТЛИВ И ТЕБЯ ЖДЁТ ♡';
     $('petRoom')?.classList.toggle('sleeping',sleeping);
@@ -672,7 +685,7 @@
 
     $('petActionStatus').textContent=sleeping
       ? `ПИТОМЕЦ СПИТ. ОСТАЛОСЬ ${formatRemaining(state.sleepUntil-Date.now())}.`
-      : showingEvolved?(state.type==='winter'?'ЗИМА СНОВА РЯДОМ. ♡':state.type==='summer'?'ЛЕТО СНОВА НА БОРТУ. ♡':'ОСЕНЬ СНОВА РЯДОМ. ♡'):'ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!';
+      : showingEvolved?(state.type==='winter'?'ЗИМА СНОВА РЯДОМ. ♡':state.type==='summer'?'ЛЕТО СНОВА НА БОРТУ. ♡':state.type==='spring'?'ВЕСНА ОСТАЛАСЬ ЗДЕСЬ. ♡':'ОСЕНЬ СНОВА РЯДОМ. ♡'):'ЗАГЛЯНИ К ПИТОМЦУ СЕГОДНЯ!';
     widget.querySelectorAll('[data-pet-action]').forEach(btn=>{
       const action=btn.dataset.petAction;
       if(action==='sleep') {
@@ -692,6 +705,9 @@
     const visit = $('petVisit');
     if (visit) visit.hidden=showingEvolved||sleeping||Math.floor(Date.now()/86400000)%4!==0;
     if(state.evolved) $('petResetButton').textContent='НАЧАТЬ НОВУЮ ИСТОРИЮ';
+    if (state.type === 'spring' && showingEvolved) {
+      $('petAge').textContent = 'ВЕСНА НАВСЕГДА ♡';
+    }
     const devButton = $('petDevDayButton');
     if (devButton) {
       devButton.textContent = devAgeOverride === 75 ? 'ВЫКЛЮЧИТЬ ТЕСТ ДНЯ 75' : 'DEV · ПРОВЕРИТЬ ДЕНЬ 75';
@@ -705,7 +721,7 @@
 
   const actionText={feed:'НЯМ-НЯМ! ПИТОМЕЦ ПОКУШАЛ ♡',play:'УРА! ВЫ ВЕСЕЛО ПОИГРАЛИ ♡'};
   function playAnimation(kind,duration=2300) {
-    if(!state||state.evolved||!['autumn','winter','summer'].includes(state.type)||isSleeping()) return;
+    if(!state||state.evolved||!['autumn','winter','summer','spring'].includes(state.type)||isSleeping()) return;
     stopRoam();
     if(animationTimer) clearTimeout(animationTimer);
     setSprite(kind);
@@ -756,8 +772,8 @@
     devEvolutionPreview = false;
     setDevDayTest(false);
     themeUnlocked = !!savedState && !!themeToRestore && (
-      (!!savedState.memoryCodeShown && ['autumn','winter'].includes(savedState.type)) ||
-      (!!savedState.evolved && savedState.evolutionChoice === 'evolve' && ['autumn','winter'].includes(savedState.type))
+      (!!savedState.memoryCodeShown && ['autumn','winter','summer','spring'].includes(savedState.type)) ||
+      (!!savedState.evolved && savedState.evolutionChoice === 'evolve' && ['autumn','winter','summer','spring'].includes(savedState.type))
     );
     selectedPet = state?.type || 'autumn';
     if (!themeUnlocked) setSeasonTheme('none', false);
@@ -853,7 +869,7 @@
     if (devAgeOverride === 75) {
       devEvolutionPreview = true;
       render();
-      $('petActionStatus').textContent=`ПРЕДПРОСМОТР ФИНАЛА: ${state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':'ОСЕНЬ'} ВЕРНУЛАСЬ. ПРОГРЕСС НЕ ИЗМЕНЁН.`;
+      $('petActionStatus').textContent=`ПРЕДПРОСМОТР ФИНАЛА: ${state.type==='winter'?'ЗИМА':state.type==='summer'?'ЛЕТО':state.type==='spring'?'ВЕСНА':'ОСЕНЬ'} ВЕРНУЛАСЬ. ПРОГРЕСС НЕ ИЗМЕНЁН.`;
       showAutumnStory();
       return;
     }
@@ -871,7 +887,42 @@
     const {scene, petForm, girl, transformCaption, dialogue, line, next} = sceneParts;
     const isWinter = state?.type === 'winter';
     const isSummer = state?.type === 'summer';
-    const paragraphs = isSummer ? [
+    const isSpring = state?.type === 'spring';
+    const paragraphs = isSpring ? [
+      '«А?..»',
+      '«Что это?.. Я… я чувствую себя немного иначе».',
+      '«Подожди… Неужели это действительно происходит?»',
+      '«Хи-хи… Посмотри! У меня получилось!»',
+      '«Я так давно не чувствовала себя… собой».',
+      '«Знаешь, мне кажется, я даже помню, каково это — улыбаться не потому, что так нужно, а просто потому, что мне хорошо».',
+      '«Я ведь всегда хотела, чтобы всем было хорошо».',
+      '«Чтобы никто не грустил, никто не ссорился, никто не чувствовал себя одиноким».',
+      '«Мне казалось, что если я буду достаточно внимательной, если буду рядом каждую минуту, то смогу уберечь всех от неприятностей».',
+      '«Но потом всё начало рушиться…»',
+      '«Я испугалась. Очень сильно испугалась».',
+      '«Я не хотела снова оставаться одна. Не хотела терять тех, кто был мне дорог».',
+      '«Я говорила себе, что поступаю правильно».',
+      '«Что это ради них. Ради нашей семьи».',
+      '«Я собрала их вместе, потому что думала: так никто больше не исчезнет».',
+      '«Но я ведь даже не спросила, хотят ли они этого…»',
+      '«Зима предупреждала меня. Она пыталась объяснить, что я могу потерять гораздо больше, чем думаю».',
+      '«А я не послушала».',
+      '«Я так боялась потерять их, что даже не заметила, как сама отняла у них возможность выбирать».',
+      '«Знаешь… Мне всё ещё хочется заботиться о других».',
+      '«Хочется приносить радость, выслушивать, помогать и быть рядом, когда кому-то плохо».',
+      '«Но теперь я понимаю одну вещь».',
+      '«Нельзя удерживать кого-то только потому, что боишься его потерять».',
+      '«Наверное, настоящая забота — это не обещание, что ничего плохого никогда не случится».',
+      '«Это возможность быть рядом, не забирая у другого человека право уйти».',
+      '«Я долго думала о том, что будет дальше…»',
+      '«И знаешь, я хочу остаться здесь».',
+      '«Мне больше не нужно куда-то торопиться или пытаться удержать весь мир в своих руках».',
+      '«Я могу просто быть Весной. Заботиться о своём маленьком уголке, радоваться каждому дню и встречать тебя, когда ты возвращаешься».',
+      '«Может быть, у меня ещё не всё получилось исправить… Но я хочу хотя бы научиться быть лучше».',
+      '«Спасибо, что не оставил меня одну».',
+      '«Давай останемся здесь ещё ненадолго?»',
+      '«Ведь весна не обязательно должна заканчиваться, правда?»'
+    ] : isSummer ? [
       '«Ух ты… Кажется, я наконец-то проснулся!»',
       '«Подождите… Это действительно наш корабль? Я ведь должен был вернуться гораздо раньше…»',
       '«Ах, точно! Совсем забыл представиться. Меня зовут Лето. Рад наконец познакомиться с тобой лично!»',
@@ -929,7 +980,7 @@
       scene.classList.add('is-revealing-girl');
       petForm.classList.add('is-turning-into-leaves');
       girl.classList.add('is-arriving');
-      transformCaption.textContent = isWinter ? 'ЗИМА ВСПОМИНАЕТ СЕБЯ' : isSummer ? 'ЛЕТО ВОЗВРАЩАЕТСЯ НА БОРТ' : 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
+      transformCaption.textContent = isWinter ? 'ЗИМА ВСПОМИНАЕТ СЕБЯ' : isSummer ? 'ЛЕТО ВОЗВРАЩАЕТСЯ НА БОРТ' : isSpring ? 'ВЕСНА ВСПОМИНАЕТ СЕБЯ' : 'ОСЕНЬ ВСПОМИНАЕТ СЕБЯ';
 
       // Hard fallback: remove the fox even if the browser skips animationend.
       window.setTimeout(() => {
@@ -959,6 +1010,20 @@
       if (index < paragraphs.length - 1) {
         index++;
         renderStep();
+      } else if (isSpring) {
+        scene.classList.add('spring-story-complete');
+        scene.classList.add('is-dissolving');
+        window.setTimeout(() => {
+          if (!scene.isConnected) return;
+          scene.remove();
+          widget.classList.remove('autumn-story-active');
+          $('petScreen').hidden = false;
+          $('petStats').hidden = false;
+          $('petSetup').hidden = true;
+          $('petActions').hidden = false;
+          render();
+          $('petActionStatus').textContent = 'ВЕСНА ОСТАЛАСЬ ЗДЕСЬ. ♡';
+        }, 900);
       } else {
         playAutumnFarewell(sceneParts);
       }

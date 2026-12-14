@@ -6552,3 +6552,129 @@ body.summer-world .pet-story button {
 body.summer-world .pet-reset-button { background: #fffef0 !important; }
 body.summer-world .pet-story { background: #f5f8dc !important; border-color: #8ebd42 !important; color: #29451f !important; }
 body.summer-world .percent { color: #fffef0 !important; text-shadow: 2px 2px #426d27 !important; }
+
+/* ==========================================================
+   SPRING WORLD — complete rose-pink theme
+   This palette is intentionally pink throughout: no lime,
+   green, yellow or autumn accents are used in Spring mode.
+========================================================== */
+html.spring-world,
+body.spring-world {
+  --lime: #f3a5c9 !important;
+  --blue: #f6b6d5 !important;
+  --black: #54243e !important;
+  --autumn-accent: #c65b91 !important;
+  --soft-pink: #fff0f7 !important;
+  --soft-lime: #f9d5e7 !important;
+  --lime-mid: #ed8fbd !important;
+  --lime-shadow: #a94378 !important;
+  --spring-accent: #d65b99 !important;
+  background: #fff0f7 !important;
+  color: #54243e !important;
+}
+body.spring-world .topbar,
+body.spring-world .nav,
+body.spring-world .percent,
+body.spring-world .paint-title,
+body.spring-world .profile,
+body.spring-world .top-logout,
+body.spring-world .nav button.active {
+  background-color: #ef9fc5 !important;
+  color: #54243e !important;
+  border-color: #54243e !important;
+  text-shadow: 2px 2px #fbd8e9 !important;
+}
+body.spring-world .left,
+body.spring-world .right,
+body.spring-world .main,
+body.spring-world .lower,
+body.spring-world .paint,
+body.spring-world .paint-main,
+body.spring-world .paint-tools,
+body.spring-world .toolbar,
+body.spring-world .tool-box,
+body.spring-world .article-card,
+body.spring-world .news-card,
+body.spring-world .section-card,
+body.spring-world .nh-page,
+body.spring-world .nh-admin-editor-window,
+body.spring-world .pet-widget,
+body.spring-world .social-dialog-button,
+body.spring-world .private-message.mine {
+  background-color: #fff0f7 !important;
+  color: #54243e !important;
+}
+body.spring-world .nav button,
+body.spring-world button.profile,
+body.spring-world .paint-title,
+body.spring-world .paint-window,
+body.spring-world .pet-widget,
+body.spring-world .article-card,
+body.spring-world .news-card,
+body.spring-world .section-card,
+body.spring-world .toolbar button {
+  border-color: #c65b91 !important;
+}
+body.spring-world .nav button:not(.active),
+body.spring-world .paint button:not(.colors button),
+body.spring-world .toolbar button {
+  background-color: #f9d5e7 !important;
+  color: #54243e !important;
+}
+body.spring-world .nav button:hover,
+body.spring-world .toolbar button:hover,
+body.spring-world .toolbar button.active {
+  background-color: #f3b4d2 !important;
+}
+body.spring-world .hero,
+body.spring-world .article-row,
+body.spring-world .folder,
+body.spring-world .section-content {
+  background-color: #fff7fb !important;
+}
+body.spring-world .grid-pattern,
+body.spring-world .hero .grid-pattern {
+  background-color: #efa3c8 !important;
+  background-image:
+    repeating-linear-gradient(90deg, #ffe8f2 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(0deg, #ffe8f2 0 10px, transparent 10px 24px) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  background-size: 24px 24px !important;
+}
+body.spring-world .our-tide,
+body.spring-world .hero h1,
+body.spring-world .nh-page-head p,
+body.spring-world .article-row .article-date,
+body.spring-world .article-row .article-meta,
+body.spring-world .pet-widget-head,
+body.spring-world .pet-name,
+body.spring-world .pet-mood,
+body.spring-world .pet-age,
+body.spring-world .pet-action-status,
+body.spring-world .pet-setup-title,
+body.spring-world .pet-stat {
+  color: #b94f7e !important;
+}
+body.spring-world .pet-screen,
+body.spring-world .pet-room { background-color: #f9d5e7 !important; }
+body.spring-world .pet-meter { border-color: #c65b91 !important; background: #fff7fb !important; }
+body.spring-world .pet-meter i { background: #ed8fbd !important; }
+body.spring-world .pet-stat:nth-child(2) .pet-meter i { background: #e879ad !important; }
+body.spring-world .pet-stat:nth-child(3) .pet-meter i { background: #f3b4d2 !important; }
+body.spring-world .pet-choice { background: #fff0f7 !important; border-color: #c65b91 !important; box-shadow: 2px 2px 0 #ed8fbd !important; }
+body.spring-world .pet-choice.selected { background: #f9d5e7 !important; outline-color: #d65b99 !important; }
+body.spring-world .pet-main-button,
+body.spring-world .pet-reset-button,
+body.spring-world .pet-story button {
+  background: #ef9fc5 !important;
+  color: #54243e !important;
+  border-color: #c65b91 !important;
+  box-shadow: 2px 2px 0 #d65b99 !important;
+  text-shadow: none !important;
+}
+body.spring-world .pet-reset-button { background: #fff7fb !important; }
+body.spring-world .pet-story { background: #fff0f7 !important; border-color: #ed8fbd !important; color: #54243e !important; }
+body.spring-world .percent { color: #fff7fb !important; text-shadow: 2px 2px #a94378 !important; }
+body.spring-world .profile,
+body.spring-world .top-logout { box-shadow: inset 0 0 0 3px #fff0f7 !important; }
