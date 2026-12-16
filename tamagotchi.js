@@ -398,35 +398,53 @@
     devAgeOverride=null;
     setDevDayTest(false);
     state={type:selectedPet,name,createdAt:now,lastVisit:localDate(),lastAction:{},
-      hunger:82,joy:82,care:82,totalCareDays:1,lastVisitDay:localDate(),
+      hunger:82,joy:82,care:82,careMissedDays:0,lastCareDay:localDate(),careMissedReachedAt:null,totalCareDays:1,lastVisitDay:localDate(),
       evolutionChoice:null,evolved:false,sleepUntil:null};
     saveState(); render();
+  }
+
+  function registerCareAction() {
+    if (!state) return;
+    const today=localDate();
+    state.care=100;
+    state.careMissedDays=0;
+    state.careMissedReachedAt=null;
+    state.lastCareDay=today;
+    state.lastVisitDay=today;
+    state.lastVisit=today;
   }
 
   function updateDecay() {
     if (!state) return;
     const today=localDate();
-    const previous=state.lastVisitDay || localDate(new Date(state.createdAt));
+    const previous=state.lastCareDay || state.lastVisitDay || localDate(new Date(state.createdAt));
     const elapsed=Math.max(0,dayNumber(today)-dayNumber(previous));
-    if (elapsed >= 3 && !state.evolved) {
-      stopFarewellMusic();
-      stopRoam();
-      if (animationTimer) {
-        clearTimeout(animationTimer);
-        animationTimer = null;
-      }
-      state = {petLeft: true, leftPetType: state.type};
-      themeUnlocked = false;
-      setSeasonTheme('none', false);
-      saveState();
-      return false;
-    }
     if (elapsed>0) {
       state.hunger=clamp(state.hunger-elapsed*13);
       state.joy=clamp(state.joy-elapsed*10);
       state.care=clamp(state.care-elapsed*9);
+      state.careMissedDays=Math.min(3,elapsed);
       state.lastVisitDay=today; state.lastVisit=today;
       state.totalCareDays=(state.totalCareDays||1)+1;
+
+      if (elapsed >= 3) {
+        if (!state.careMissedReachedAt) state.careMissedReachedAt=today;
+        else if (dayNumber(today)-dayNumber(state.careMissedReachedAt) >= 1 && !state.evolved) {
+          stopFarewellMusic();
+          stopRoam();
+          if (animationTimer) {
+            clearTimeout(animationTimer);
+            animationTimer = null;
+          }
+          state = {petLeft: true, leftPetType: state.type};
+          themeUnlocked = false;
+          setSeasonTheme('none', false);
+          saveState();
+          return false;
+        }
+      } else {
+        state.careMissedReachedAt=null;
+      }
       saveState();
     }
     if (state.sleepUntil && Date.now()>=state.sleepUntil) {
@@ -776,15 +794,13 @@
     if(action==='sleep') {
       if(isSleeping()) {
         state.sleepUntil=null;
-      state.lastVisitDay=localDate();
-      state.lastVisit=localDate();
+        registerCareAction();
         saveState(); render();
         $('petActionStatus').textContent='ПИТОМЕЦ ПРОСНУЛСЯ! ДОБРОЕ УТРО ♡';
         startRoam();
       } else {
         state.sleepUntil=Date.now()+SLEEP_MS;
-      state.lastVisitDay=localDate();
-      state.lastVisit=localDate();
+        registerCareAction();
         saveState(); render();
         $('petActionStatus').textContent='СПОКОЙНОЙ НОЧИ! ПИТОМЕЦ БУДЕТ СПАТЬ 8 ЧАСОВ.';
       }
@@ -794,9 +810,9 @@
     if(state.lastAction?.[action]===localDate()) return;
     if(action==='feed') state.hunger=clamp(state.hunger+28);
     if(action==='play') state.joy=clamp(state.joy+28);
+    registerCareAction();
     state.lastAction=state.lastAction||{};
     state.lastAction[action]=localDate();
-    state.lastVisitDay=localDate(); state.lastVisit=localDate();
     saveState(); render();
     $('petActionStatus').textContent=actionText[action]||'ПИТОМЕЦ РАД ТВОЕМУ ВИЗИТУ ♡';
     playAnimation(action==='feed'?'eat':'happy', action==='feed'?5200:2600);
