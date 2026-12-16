@@ -279,6 +279,46 @@
           sel.removeAllRanges(); sel.addRange(savedInfoRange);
         }
       };
+      const clearInfoCaretMarker = () => {
+        const marker = rich.querySelector('[data-nh-info-caret-marker]');
+        marker?.remove();
+      };
+      const captureInfoInsertionPoint = () => {
+        clearInfoCaretMarker();
+        restoreInfoCaret();
+        let sel = window.getSelection();
+        let range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+        if (!range || !rich.contains(range.startContainer)) {
+          rich.append(document.createElement('p'));
+          const p = rich.lastElementChild;
+          range = document.createRange();
+          range.selectNodeContents(p);
+          range.collapse(false);
+        }
+        const marker = document.createElement('span');
+        marker.dataset.nhInfoCaretMarker = 'true';
+        marker.className = 'nh-info-caret-marker';
+        marker.setAttribute('aria-hidden', 'true');
+        range.insertNode(marker);
+        const markerRange = document.createRange();
+        markerRange.setStartAfter(marker);
+        markerRange.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(markerRange);
+        savedInfoRange = markerRange.cloneRange();
+      };
+      const finishInfoInsertion = () => {
+        const marker = rich.querySelector('[data-nh-info-caret-marker]');
+        if (!marker) { rememberInfoCaret(); return; }
+        const range = document.createRange();
+        range.setStartAfter(marker);
+        range.collapse(true);
+        marker.remove();
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        savedInfoRange = range.cloneRange();
+      };
       const selectInfoImage = img => {
         if (selectedInfoImage) selectedInfoImage.classList.remove('nh-info-image-selected');
         selectedInfoImage = img || null;
@@ -301,21 +341,13 @@
         return p;
       };
       const insertNodeAtCaret = node => {
-        restoreInfoCaret();
-        let sel = window.getSelection();
-        let range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
-        if (!range || !rich.contains(range.startContainer)) {
-          rich.append(document.createElement('p'));
-          const p = rich.lastElementChild; range = document.createRange(); range.selectNodeContents(p); range.collapse(false);
-          sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        const marker = rich.querySelector('[data-nh-info-caret-marker]');
+        if (marker) {
+          marker.before(node);
+          return;
         }
-        const block = ensureTextParagraph(range);
-        range = window.getSelection().getRangeAt(0);
-        if (block && block.tagName === 'P' && block.childNodes.length === 1 && block.firstChild.tagName === 'BR') block.replaceChildren();
-        range.insertNode(node);
-        range.setStartAfter(node); range.collapse(true);
-        sel.removeAllRanges(); sel.addRange(range);
-        rememberInfoCaret();
+        captureInfoInsertionPoint();
+        rich.querySelector('[data-nh-info-caret-marker]')?.before(node);
       };
       // Declare caret helpers BEFORE wiring toolbar events; otherwise the first
       // opening of the editor can hit the temporal-dead-zone ReferenceError.
@@ -384,9 +416,9 @@
         rememberInfoCaret();
       }));
       modal.querySelector('#nhInfoInsertImage').addEventListener('mousedown', rememberInfoCaret);
-      modal.querySelector('#nhInfoInsertImage').addEventListener('click', () => { rememberInfoCaret(); modal.querySelector('#nhInfoImageFile').click(); });
+      modal.querySelector('#nhInfoInsertImage').addEventListener('click', () => { rememberInfoCaret(); captureInfoInsertionPoint(); modal.querySelector('#nhInfoImageFile').click(); });
       modal.querySelector('#nhInfoInsertMedia').addEventListener('mousedown', rememberInfoCaret);
-      modal.querySelector('#nhInfoInsertMedia').addEventListener('click', () => { rememberInfoCaret(); modal.querySelector('#nhInfoMediaFile').click(); });
+      modal.querySelector('#nhInfoInsertMedia').addEventListener('click', () => { rememberInfoCaret(); captureInfoInsertionPoint(); modal.querySelector('#nhInfoMediaFile').click(); });
       modal.querySelector('#nhInfoImageFile').addEventListener('change', async e => {
         const files = Array.from(e.target.files || []);
         try {
@@ -402,7 +434,7 @@
           });
           modal.querySelector('#nhEditorStatus').textContent = 'ИЗОБРАЖЕНИЕ ДОБАВЛЕНО. НАЖМИ НА НЕГО, ЧТОБЫ ИЗМЕНИТЬ РАЗМЕР, ОБТЕКАНИЕ ИЛИ УДАЛИТЬ.';
         } catch (err) { modal.querySelector('#nhEditorStatus').textContent = 'ОШИБКА ЗАГРУЗКИ: ' + (err.message || err); }
-        finally { e.target.value = ''; }
+        finally { finishInfoInsertion(); e.target.value = ''; }
       });
       modal.querySelector('#nhInfoMediaFile').addEventListener('change', async e => {
         const files = Array.from(e.target.files || []);
@@ -413,12 +445,12 @@
           urls.forEach(url => { const video = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url); const node = document.createElement(video ? 'video' : 'audio'); node.controls = true; node.src = url; node.style.maxWidth = '100%'; node.style.display = 'block'; node.style.margin = '12px 0'; insertNodeAtCaret(node); });
           modal.querySelector('#nhEditorStatus').textContent = 'МЕДИАФАЙЛ ДОБАВЛЕН.';
         } catch (err) { modal.querySelector('#nhEditorStatus').textContent = 'ОШИБКА ЗАГРУЗКИ: ' + (err.message || err); }
-        finally { e.target.value = ''; }
+        finally { finishInfoInsertion(); e.target.value = ''; }
       });
       // Keep old images editable after reopening the information editor.
       rich.addEventListener('click', e => { if (e.target?.tagName === 'IMG') selectInfoImage(e.target); });
-      modal.querySelector('#nhEditorCancel').addEventListener('click', () => modal.hidden = true);
-      modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+      modal.querySelector('#nhEditorCancel').addEventListener('click', () => { clearInfoCaretMarker(); modal.hidden = true; });
+      modal.addEventListener('click', e => { if (e.target === modal) { clearInfoCaretMarker(); modal.hidden = true; } });
       const showPreview = () => {
         const preview = modal.querySelector('#nhEditorPreview'); preview.replaceChildren();
         Array.from(modal.querySelector('#nhEditorImages').files || []).slice(0,8).forEach(file => { const img=document.createElement('img'); img.src=URL.createObjectURL(file); preview.append(img); });
@@ -481,6 +513,7 @@
     if (kind !== 'clue' && !isAdmin()) return;
     if (kind === 'clue' && !loggedIn()) return;
     const title = $('#nhEditorTitle').value.trim();
+    $('#nhInfoRichEditor')?.querySelector('[data-nh-info-caret-marker]')?.remove();
     const body = (kind==='info' ? $('#nhInfoRichEditor').innerHTML : $('#nhEditorBody').value).trim();
     const code = $('#nhEditorCode').value.trim();
     const role = $('#nhEditorRole').value.trim(), height = $('#nhEditorHeight').value.trim(), weight = $('#nhEditorWeight').value.trim();

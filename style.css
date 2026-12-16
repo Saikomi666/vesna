@@ -4983,6 +4983,14 @@ button{font-family:inherit;cursor:pointer}
 .nh-info-content p { overflow-wrap: anywhere; }
 .nh-info-toolbar [data-image-align="left"],
 .nh-info-toolbar [data-image-align="right"] { white-space: nowrap; }
+.nh-info-caret-marker {
+  display: inline;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
 .nh-info-toolbar .nh-color-label {
   min-height: 34px;
   border: 2px solid #111;
