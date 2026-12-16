@@ -4983,6 +4983,55 @@ button{font-family:inherit;cursor:pointer}
 .nh-info-content p { overflow-wrap: anywhere; }
 .nh-info-toolbar [data-image-align="left"],
 .nh-info-toolbar [data-image-align="right"] { white-space: nowrap; }
+.nh-info-toolbar .nh-caption-label {
+  min-height: 34px;
+  border: 2px solid #111;
+  background: #fff;
+  padding: 4px 7px;
+}
+.nh-info-toolbar .nh-caption-label input {
+  width: 190px;
+  max-width: 32vw;
+  border: 1px solid #111;
+  padding: 5px 6px;
+  background: #fff;
+}
+.nh-info-image-figure {
+  display: block;
+  width: 75%;
+  max-width: 100%;
+  margin: 12px auto;
+}
+.nh-info-image-figure img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+.nh-info-image-figure figcaption {
+  padding: 7px 4px 2px;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+.nh-info-rich-editor figure.nh-info-image-figure,
+.nh-info-content figure.nh-info-image-figure {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.nh-info-rich-editor figure.nh-info-image-figure[style*="float: left"],
+.nh-info-content figure.nh-info-image-figure[style*="float: left"] {
+  float: left;
+  margin: 5px 18px 12px 0;
+}
+.nh-info-rich-editor figure.nh-info-image-figure[style*="float: right"],
+.nh-info-content figure.nh-info-image-figure[style*="float: right"] {
+  float: right;
+  margin: 5px 0 12px 18px;
+}
 .nh-info-caret-marker {
   display: inline;
   width: 0;

@@ -252,7 +252,7 @@
           <div id="nhEditorTitleWrap"><label for="nhEditorTitle">НАЗВАНИЕ МАТЕРИАЛА</label><input id="nhEditorTitle" maxlength="160" required></div>
           <div id="nhEditorCharacterFields" hidden><label for="nhEditorRole">РОД ДЕЯТЕЛЬНОСТИ</label><input id="nhEditorRole" maxlength="160"><label for="nhEditorHeight">РОСТ</label><input id="nhEditorHeight" maxlength="40"><label for="nhEditorWeight">ВЕС</label><input id="nhEditorWeight" maxlength="40"></div>
           <div id="nhEditorBodyWrap"><label id="nhEditorBodyLabel" for="nhEditorBody">ПОДРОБНОЕ ОПИСАНИЕ</label>
-          <div id="nhInfoToolbar" hidden class="nh-info-toolbar"><button type="button" data-cmd="bold"><b>Ж</b></button><button type="button" data-cmd="italic"><i>К</i></button><button type="button" data-cmd="underline"><u>Ч</u></button><button type="button" data-align="left">ВЛЕВО</button><button type="button" data-align="center">ЦЕНТР</button><button type="button" data-align="right">ВПРАВО</button><button type="button" data-cmd="insertUnorderedList">• СПИСОК</button><button type="button" data-cmd="insertOrderedList">1. СПИСОК</button><button type="button" data-block="h2">ЗАГОЛОВОК</button><button type="button" data-block="p">ОБЫЧНЫЙ ТЕКСТ</button><label class="nh-color-label" title="Цвет выделенного текста">ЦВЕТ ТЕКСТА <input id="nhInfoTextColor" type="color" value="#111111"></label><label class="nh-color-label" title="Цвет фона выделенного текста">ЦВЕТ ФОНА <input id="nhInfoTextBackground" type="color" value="#ffffff"></label><button type="button" id="nhInfoClearFormat">СБРОСИТЬ ФОРМАТ</button><button type="button" id="nhInfoInsertImage">+ КАРТИНКА</button><button type="button" id="nhInfoDeleteImage">УДАЛИТЬ КАРТИНКУ</button><label>РАЗМЕР <select id="nhInfoImageSize"><option value="25%">25%</option><option value="50%">50%</option><option value="75%">75%</option><option value="100%">100%</option></select></label><button type="button" data-image-align="left">ОБТЕКАНИЕ СЛЕВА</button><button type="button" data-image-align="center">ПО ЦЕНТРУ</button><button type="button" data-image-align="right">ОБТЕКАНИЕ СПРАВА</button><button type="button" id="nhInfoInsertMedia">+ АУДИО / ВИДЕО</button></div>
+          <div id="nhInfoToolbar" hidden class="nh-info-toolbar"><button type="button" data-cmd="bold"><b>Ж</b></button><button type="button" data-cmd="italic"><i>К</i></button><button type="button" data-cmd="underline"><u>Ч</u></button><button type="button" data-align="left">ВЛЕВО</button><button type="button" data-align="center">ЦЕНТР</button><button type="button" data-align="right">ВПРАВО</button><button type="button" data-cmd="insertUnorderedList">• СПИСОК</button><button type="button" data-cmd="insertOrderedList">1. СПИСОК</button><button type="button" data-block="h2">ЗАГОЛОВОК</button><button type="button" data-block="p">ОБЫЧНЫЙ ТЕКСТ</button><label class="nh-color-label" title="Цвет выделенного текста">ЦВЕТ ТЕКСТА <input id="nhInfoTextColor" type="color" value="#111111"></label><label class="nh-color-label" title="Цвет фона выделенного текста">ЦВЕТ ФОНА <input id="nhInfoTextBackground" type="color" value="#ffffff"></label><button type="button" id="nhInfoClearFormat">СБРОСИТЬ ФОРМАТ</button><button type="button" id="nhInfoInsertImage">+ КАРТИНКА</button><button type="button" id="nhInfoDeleteImage">УДАЛИТЬ КАРТИНКУ</button><label class="nh-caption-label">ПОДПИСЬ <input id="nhInfoImageCaption" type="text" maxlength="180" placeholder="Подпись к картинке"></label><label>РАЗМЕР <select id="nhInfoImageSize"><option value="25%">25%</option><option value="50%">50%</option><option value="75%">75%</option><option value="100%">100%</option></select></label><button type="button" data-image-align="left">ОБТЕКАНИЕ СЛЕВА</button><button type="button" data-image-align="center">ПО ЦЕНТРУ</button><button type="button" data-image-align="right">ОБТЕКАНИЕ СПРАВА</button><button type="button" id="nhInfoInsertMedia">+ АУДИО / ВИДЕО</button></div>
           <div id="nhInfoRichEditor" class="nh-info-rich-editor" contenteditable="true" hidden></div><textarea id="nhEditorBody"></textarea>
           <input id="nhInfoImageFile" type="file" accept="image/*" multiple hidden><input id="nhInfoMediaFile" type="file" accept="audio/*,video/*" multiple hidden></div>
           <label for="nhEditorImages">ФОТОГРАФИИ (ДО 8 ШТУК, ДО 5 МБ КАЖДАЯ)</label>
@@ -324,9 +324,12 @@
         selectedInfoImage = img || null;
         if (selectedInfoImage) {
           selectedInfoImage.classList.add('nh-info-image-selected');
-          const width = selectedInfoImage.style.width || '75%';
+          const figure = selectedInfoImage.closest('figure.nh-info-image-figure');
+          const width = figure?.style.width || selectedInfoImage.style.width || '75%';
           const size = modal.querySelector('#nhInfoImageSize');
           size.value = ['25%','50%','75%','100%'].includes(width) ? width : '75%';
+          const caption = figure?.querySelector(':scope > figcaption');
+          modal.querySelector('#nhInfoImageCaption').value = caption?.textContent || '';
         }
       };
       const ensureTextParagraph = range => {
@@ -382,21 +385,71 @@
         if (!selectedInfoImage) return;
         e.preventDefault();
         const range = document.caretRangeFromPoint?.(e.clientX, e.clientY) || (() => { const pos = document.caretPositionFromPoint?.(e.clientX, e.clientY); if (!pos) return null; const r = document.createRange(); r.setStart(pos.offsetNode, pos.offset); r.collapse(true); return r; })();
-        if (range && rich.contains(range.startContainer)) { range.insertNode(selectedInfoImage); selectInfoImage(selectedInfoImage); rememberInfoCaret(); }
+        if (range && rich.contains(range.startContainer)) {
+          const block = selectedInfoImage.closest('figure.nh-info-image-figure') || selectedInfoImage;
+          range.insertNode(block);
+          selectInfoImage(selectedInfoImage);
+          rememberInfoCaret();
+        }
       });
       modal.querySelector('#nhInfoDeleteImage').addEventListener('click', () => {
         if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
-        const img = selectedInfoImage; const parent = img.parentElement; img.remove();
+        const img = selectedInfoImage;
+        const figure = img.closest('figure.nh-info-image-figure');
+        const parent = (figure || img).parentElement;
+        (figure || img).remove();
         if (parent && parent.tagName === 'P' && !parent.textContent.trim() && !parent.querySelector('img,video,audio')) parent.remove();
         selectedInfoImage = null; rememberInfoCaret();
       });
       modal.querySelector('#nhInfoImageSize').addEventListener('change', e => {
         if (!selectedInfoImage) { modal.querySelector('#nhEditorStatus').textContent = 'СНАЧАЛА НАЖМИ НА ФОТОГРАФИЮ, ЧТОБЫ ВЫБРАТЬ ЕЁ.'; return; }
-        // Сохраняем выбранный размер как часть HTML публикации.
-        selectedInfoImage.style.width = e.target.value;
-        selectedInfoImage.dataset.originalWidth = e.target.value;
-        selectedInfoImage.style.height = 'auto';
-        selectedInfoImage.style.maxWidth = '100%';
+        const width = e.target.value;
+        const figure = selectedInfoImage.closest('figure.nh-info-image-figure');
+        if (figure) {
+          figure.style.width = width;
+          selectedInfoImage.style.width = '100%';
+          selectedInfoImage.style.maxWidth = '100%';
+        } else {
+          selectedInfoImage.style.width = width;
+          selectedInfoImage.style.height = 'auto';
+          selectedInfoImage.style.maxWidth = '100%';
+        }
+        selectedInfoImage.dataset.originalWidth = width;
+      });
+      modal.querySelector('#nhInfoImageCaption').addEventListener('input', e => {
+        if (!selectedInfoImage) return;
+        const text = e.target.value.trim();
+        let figure = selectedInfoImage.closest('figure.nh-info-image-figure');
+        if (text) {
+          if (!figure) {
+            figure = document.createElement('figure');
+            figure.className = 'nh-info-image-figure';
+            figure.style.cssText = 'display:block;width:75%;max-width:100%;margin:12px auto;';
+            selectedInfoImage.replaceWith(figure);
+            figure.append(selectedInfoImage);
+            selectedInfoImage.style.cssText = 'display:block;width:100%;max-width:100%;height:auto;margin:0;';
+            const parent = figure.parentElement;
+            if (parent?.tagName === 'P' && !Array.from(parent.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) {
+              if (!parent.querySelector(':scope > :not(figure.nh-info-image-figure)') && parent.childNodes.length === 1) parent.replaceWith(figure);
+            }
+          }
+          let caption = figure.querySelector(':scope > figcaption');
+          if (!caption) {
+            caption = document.createElement('figcaption');
+            figure.append(caption);
+          }
+          caption.textContent = text;
+        } else {
+          const caption = figure?.querySelector(':scope > figcaption');
+          caption?.remove();
+          if (figure && !figure.querySelector('figcaption')) {
+            const img = figure.querySelector('img');
+            if (img) {
+              img.style.cssText = 'display:block;width:75%;max-width:100%;height:auto;margin:12px auto;';
+              figure.replaceWith(img);
+            }
+          }
+        }
       });
       modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('mousedown', rememberInfoCaret));
       modal.querySelectorAll('[data-image-align]').forEach(btn => btn.addEventListener('click', () => {
@@ -404,6 +457,23 @@
         const img = selectedInfoImage, side = btn.dataset.imageAlign;
         // Меняем только выравнивание. Выбранные 25/50/75/100% не перезаписываем.
         const width = img.style.width || img.dataset.originalWidth || modal.querySelector('#nhInfoImageSize').value || '75%';
+        const figure = img.closest('figure.nh-info-image-figure');
+        if (figure) {
+          figure.style.clear = 'none';
+          figure.style.float = side === 'center' ? 'none' : side;
+          figure.style.display = side === 'center' ? 'block' : 'inline-block';
+          figure.style.width = width;
+          figure.style.maxWidth = '100%';
+          figure.style.margin = side === 'left' ? '5px 18px 12px 0' : side === 'right' ? '5px 0 12px 18px' : '12px auto';
+          img.style.display = 'block';
+          img.style.width = '100%';
+          img.style.maxWidth = '100%';
+          img.style.height = 'auto';
+          img.style.margin = '0';
+          img.dataset.originalWidth = width;
+          rememberInfoCaret();
+          return;
+        }
         img.style.clear = 'none';
         img.style.float = side === 'center' ? 'none' : side;
         img.style.display = side === 'center' ? 'block' : 'inline-block';
