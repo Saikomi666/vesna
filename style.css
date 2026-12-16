@@ -4983,6 +4983,20 @@ button{font-family:inherit;cursor:pointer}
 .nh-info-content p { overflow-wrap: anywhere; }
 .nh-info-toolbar [data-image-align="left"],
 .nh-info-toolbar [data-image-align="right"] { white-space: nowrap; }
+.nh-info-toolbar .nh-color-label {
+  min-height: 34px;
+  border: 2px solid #111;
+  background: #fff;
+  padding: 4px 7px;
+}
+.nh-info-toolbar .nh-color-label input[type="color"] {
+  width: 28px;
+  height: 24px;
+  border: 1px solid #111;
+  padding: 1px;
+  background: #fff;
+  cursor: pointer;
+}
 
 
 /* v7 — надёжное скрытие публикаций на чужих профилях и новостной полосы вне ЧАТА */
